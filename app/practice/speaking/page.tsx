@@ -1,18 +1,18 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
-import Speaking from "@/components/Speaking";
+import SpeakingTabs from "@/components/SpeakingTabs";
 import { requireUser } from "@/lib/auth";
-import { SPEAKING } from "@/content/practice";
+import { SPEAKING, SPEAKING_QUESTIONS } from "@/content/practice";
 
 export default async function SpeakingPage() {
   const u = await requireUser();
-  const st = Math.min(u.stage ?? 0, 2);
+  const st = Math.min(u.stage ?? 0, 4);
   return (
     <Shell>
       <div className="topbar"><Link href="/practice" className="back">← Luyện</Link><span className="small muted">Câu mẫu chặng {st}</span></div>
       <h1>Luyện Nói</h1>
-      <p className="muted small">Nghe mẫu, bấm micro rồi đọc to. Máy so từng từ bạn nói với câu mẫu. Chạy tốt nhất trên Chrome hoặc Safari.</p>
-      <Speaking sentences={SPEAKING[st]} />
+      <p className="muted small">Đọc theo câu mẫu để luyện rõ từng từ, hoặc trả lời câu hỏi IELTS để được nhận xét. Chạy tốt nhất trên Chrome hoặc Safari.</p>
+      <SpeakingTabs sentences={SPEAKING[st]} questions={SPEAKING_QUESTIONS} defaultTab={st >= 3 ? "answer" : "read"} />
     </Shell>
   );
 }

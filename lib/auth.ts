@@ -15,6 +15,7 @@ export type User = {
   stage: number | null;
   placed_at: string | null;
   xp: number;
+  email_reminders: number;
 };
 
 const COOKIE = "sid";
@@ -57,7 +58,7 @@ export async function currentUser(): Promise<User | null> {
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;
   const u = one<User>(
-    `SELECT u.id, u.email, u.name, u.target_band, u.minutes_per_day, u.exam_date, u.reminder_time, u.stage, u.placed_at, u.xp
+    `SELECT u.id, u.email, u.name, u.target_band, u.minutes_per_day, u.exam_date, u.reminder_time, u.stage, u.placed_at, u.xp, u.email_reminders
      FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?`,
     t,
     new Date().toISOString(),

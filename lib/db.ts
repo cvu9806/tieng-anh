@@ -18,7 +18,9 @@ CREATE TABLE IF NOT EXISTS users (
   reminder_time TEXT,
   stage INTEGER,
   placed_at TEXT,
-  xp INTEGER NOT NULL DEFAULT 0
+  xp INTEGER NOT NULL DEFAULT 0,
+  email_reminders INTEGER NOT NULL DEFAULT 1,
+  last_reminded TEXT
 );
 CREATE TABLE IF NOT EXISTS sessions (
   token TEXT PRIMARY KEY,
@@ -97,6 +99,17 @@ CREATE TABLE IF NOT EXISTS speakings (
   score REAL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS password_resets (
+  token_hash TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL,
+  used INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS rate_limits (
+  key TEXT PRIMARY KEY,
+  count INTEGER NOT NULL,
+  window_start INTEGER NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards(user_id, due);
 CREATE INDEX IF NOT EXISTS idx_mistakes_user ON mistakes(user_id, resolved);
 `;
@@ -109,6 +122,7 @@ export function db(): DatabaseSync {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     const d = new DatabaseSync(file);
     d.exec(SCHEMA);
+    migrate(d);
     g.__db = d;
   }
   return g.__db;
@@ -118,3 +132,10 @@ type P = string | number | null;
 export const one = <T>(sql: string, ...p: P[]) => db().prepare(sql).get(...p) as T | undefined;
 export const all = <T>(sql: string, ...p: P[]) => db().prepare(sql).all(...p) as T[];
 export const run = (sql: string, ...p: P[]) => db().prepare(sql).run(...p);
+
+/** Thêm cột mới cho cơ sở dữ liệu đã tạo từ bản trước. */
+function migrate(d: DatabaseSync) {
+  const cols = new Set((d.prepare("PRAGMA table_info(users)").all() as { name: string }[]).map((c) => c.name));
+  if (!cols.has("email_reminders")) d.exec("ALTER TABLE users ADD COLUMN email_reminders INTEGER NOT NULL DEFAULT 1");
+  if (!cols.has("last_reminded")) d.exec("ALTER TABLE users ADD COLUMN last_reminded TEXT");
+}

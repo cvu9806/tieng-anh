@@ -92,3 +92,24 @@ test("chấm viết sơ bộ cho khoảng band hợp lệ", () => {
     "Hi everyone, I'm Lan and I work in marketing. I usually start work at eight thirty because I like quiet mornings. However, on Fridays I work from home, so please message me on Teams. In addition, I always check the sales report before lunch. For example, yesterday I found an error and fixed it quickly. Finally, I am happy to join this friendly team and I hope we can learn from each other.", 30);
   assert.ok(good.bandLow > short.bandLow);
 });
+
+import { speakingHeuristic } from "../lib/speakingFeedback.ts";
+import { humanDuration, weeksFor, hoursToTarget, remainingHours, stageForBand } from "../lib/plan.ts";
+
+test("nhận xét Speaking sơ bộ", () => {
+  const poor = speakingHeuristic("yes", 2);
+  const good = speakingHeuristic("Yes, definitely. I really enjoy my job because every day is different. For example, last week I organised a product launch for a new client in Hanoi.", 12);
+  assert.ok(good.bandLow > poor.bandLow);
+  assert.ok(good.points.find((p) => p.name === "Có lý do")?.ok);
+});
+
+test("ước tính thời gian lộ trình", () => {
+  assert.equal(remainingHours(0), 1200);
+  assert.equal(weeksFor(90, 15), 60); // 1,5 giờ/tuần
+  assert.equal(stageForBand(6.5), 5);
+  assert.equal(hoursToTarget(4, 6.5), 380);
+  assert.equal(hoursToTarget(6, 6.0), 0);
+  assert.equal(humanDuration(4), "4 tuần");
+  assert.equal(humanDuration(26), "6 tháng");
+  assert.equal(humanDuration(156), "3 năm");
+});

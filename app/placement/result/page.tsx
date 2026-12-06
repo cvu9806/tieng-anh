@@ -46,7 +46,8 @@ export default async function PlacementResult() {
       {!hasContent && (
         <div className="card"><p className="small" style={{ marginBottom: 0 }}>Nội dung chặng {s.id} đang được soạn. Trong lúc chờ, bạn có thể ôn các chặng trước trong Lộ trình và luyện Nói, Viết.</p></div>
       )}
-      <Link href="/today" className="btn block" style={{ marginTop: 16 }}>Vào học ngay</Link>
+      <a href="/reminder.ics" className="btn ghost block" style={{ marginTop: 16 }}>📅 Thêm nhắc học {u.reminder_time ?? "21:00"} mỗi ngày vào Lịch</a>
+      <Link href="/today" className="btn block" style={{ marginTop: 10 }}>Vào học ngay</Link>
       <Link href="/placement?retake=1" className="btn ghost block" style={{ marginTop: 10 }}>Làm lại bài xếp chặng</Link>
     </Shell>
   );

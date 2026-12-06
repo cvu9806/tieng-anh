@@ -1,6 +1,8 @@
 # Chặng · Web học tiếng Anh từ 0 đến IELTS 8.5+ (MVP)
 
-Bản MVP chạy được thật: nhiều người dùng, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ, kiểm tra cuối chặng, luyện Nói và Viết. Giao diện ưu tiên điện thoại (font Be Vietnam Pro, nền #F6F5F1, xanh #2449D8, cam #E07A2E).
+Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1) và Viết.
+
+Đưa lên mạng: xem [DEPLOY.md](DEPLOY.md) (Railway). Giao diện ưu tiên điện thoại (font Be Vietnam Pro, nền #F6F5F1, xanh #2449D8, cam #E07A2E).
 
 ## Chạy thử
 
@@ -11,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 7 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết
+npm test             # 9 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -21,6 +23,9 @@ Biến môi trường (xem `.env.example`):
 | `DATABASE_PATH` | File SQLite, mặc định `./data/app.db` |
 | `ANTHROPIC_API_KEY` | Không bắt buộc. Có thì chấm Viết bằng Claude, không có thì dùng bộ chấm sơ bộ theo quy tắc |
 | `ANTHROPIC_MODEL` | Mặc định `claude-opus-5-5` |
+| `APP_URL` | Địa chỉ công khai, dùng trong link email |
+| `RESEND_API_KEY`, `MAIL_FROM` | Gửi email quên mật khẩu, nhắc học. Bỏ trống thì email in ra log máy chủ (chạy trên máy: xem link đặt lại mật khẩu trong cửa sổ terminal) |
+| `CRON_SECRET` | Bảo vệ `POST /api/cron/reminders` (gọi mỗi giờ để gửi email nhắc) |
 | `INSECURE_COOKIES=1` | Chỉ dùng khi chạy `npm start` qua http không có https (thử trên máy) |
 
 ## Cấu trúc
@@ -28,7 +33,7 @@ Biến môi trường (xem `.env.example`):
 ```
 app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
 components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
-content/        nội dung học: 8 chặng, 13 bài mẫu chặng 0–2, ngân hàng câu xếp chặng, bài kiểm tra cuối chặng
+content/        nội dung học: 8 chặng, 21 bài mẫu chặng 0–4, ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–4
 lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
 tests/          test logic (node --test)
 ```
@@ -46,8 +51,8 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 
 ## Chưa làm trong MVP
 
-- Nội dung chặng 3–7 (mới có khung), bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
-- Chấm phát âm chi tiết và Speaking IELTS bằng AI (hiện so khớp từ bằng nhận dạng giọng của trình duyệt).
+- Nội dung chặng 5–7 (mới có khung), bài mẫu mỗi chặng còn ít; bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
+- Chấm phát âm chi tiết (cần dịch vụ chấm phát âm riêng). Nhận xét Nói hiện dựa trên bản ghi chữ.
 - Thanh toán, hạn mức gói miễn phí (trang Gói và giá chỉ để giới thiệu).
-- Gửi nhắc học (email, Zalo), quên mật khẩu, đăng nhập Google, giới hạn số lần đăng nhập sai.
+- Nhắc qua Zalo hoặc thông báo đẩy, đăng nhập Google.
 - Trang quản trị nội dung, giáo viên chấm bài.

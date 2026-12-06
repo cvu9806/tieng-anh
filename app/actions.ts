@@ -1,6 +1,10 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { clear, hit, isLimited } from "@/lib/rateLimit";
+import { sendMail } from "@/lib/mail";
+import { checkResetToken, consumeResetToken, createResetToken } from "@/lib/reset";
 import { revalidatePath } from "next/cache";
 import { one, run } from "@/lib/db";
 import { createSession, currentUser, destroySession, hashPassword, requireUser, verifyPassword } from "@/lib/auth";
@@ -15,7 +19,9 @@ import {
 } from "@/lib/learning";
 import type { Grade } from "@/lib/srs";
 import { gradeWritingHeuristic, type WritingFeedback } from "@/lib/writingHeuristic";
-import { gradeWritingAI } from "@/lib/writingAI";
+import { gradeSpeakingAI, gradeWritingAI } from "@/lib/writingAI";
+import { speakingHeuristic, type SpeakingFeedback } from "@/lib/speakingFeedback";
+import { SPEAKING_QUESTIONS } from "@/content/practice";
 
 export type FormState = { error?: string; email?: string; name?: string } | undefined;
 
@@ -27,21 +33,83 @@ export async function signup(_: FormState, fd: FormData): Promise<FormState> {
   const email = String(fd.get("email") ?? "").trim().toLowerCase();
   const password = String(fd.get("password") ?? "");
   const keep = { email, name };
+  const ip = await clientIp();
+  if (isLimited(`signup:ip:${ip}`, 10, 60 * 60_000)) return { ...keep, error: "Bạn tạo quá nhiều tài khoản. Thử lại sau một giờ." };
   if (!name) return { ...keep, error: "Bạn nhập tên giúp mình nhé." };
   if (!EMAIL_RE.test(email)) return { ...keep, error: "Email chưa đúng định dạng." };
   if (password.length < 8) return { ...keep, error: "Mật khẩu cần ít nhất 8 ký tự." };
   if (one("SELECT id FROM users WHERE email = ?", email)) return { ...keep, error: "Email này đã có tài khoản. Bạn đăng nhập nhé." };
+  hit(`signup:ip:${ip}`, 60 * 60_000);
   const r = run("INSERT INTO users (email, name, pass_hash) VALUES (?, ?, ?)", email, name, hashPassword(password));
   await createSession(Number(r.lastInsertRowid));
   redirect("/onboarding");
 }
 
+async function clientIp() {
+  const h = await headers();
+  return (h.get("x-forwarded-for")?.split(",")[0] ?? h.get("x-real-ip") ?? "local").trim();
+}
+
+const LOGIN_WINDOW = 15 * 60_000;
+
 export async function login(_: FormState, fd: FormData): Promise<FormState> {
   const email = String(fd.get("email") ?? "").trim().toLowerCase();
   const password = String(fd.get("password") ?? "");
+  const ip = await clientIp();
+  const kEmail = `login:email:${email}`;
+  const kIp = `login:ip:${ip}`;
+  if (isLimited(kEmail, 5, LOGIN_WINDOW) || isLimited(kIp, 20, LOGIN_WINDOW)) {
+    return { email, error: "Bạn đăng nhập sai quá nhiều lần. Thử lại sau 15 phút, hoặc dùng Quên mật khẩu." };
+  }
   const u = one<{ id: number; pass_hash: string }>("SELECT id, pass_hash FROM users WHERE email = ?", email);
-  if (!u || !verifyPassword(password, u.pass_hash)) return { email, error: "Email hoặc mật khẩu chưa đúng." };
+  if (!u || !verifyPassword(password, u.pass_hash)) {
+    hit(kEmail, LOGIN_WINDOW);
+    hit(kIp, LOGIN_WINDOW);
+    return { email, error: "Email hoặc mật khẩu chưa đúng." };
+  }
+  clear(kEmail);
   await createSession(u.id);
+  redirect("/today");
+}
+
+// ---------- Quên mật khẩu ----------
+export type ForgotState = { sent?: boolean; error?: string } | undefined;
+
+export async function requestReset(_: ForgotState, fd: FormData): Promise<ForgotState> {
+  const email = String(fd.get("email") ?? "").trim().toLowerCase();
+  if (!EMAIL_RE.test(email)) return { error: "Email chưa đúng định dạng." };
+  const ip = await clientIp();
+  if (isLimited(`reset:ip:${ip}`, 10, 60 * 60_000) || isLimited(`reset:email:${email}`, 3, 60 * 60_000)) {
+    return { error: "Bạn yêu cầu quá nhiều lần. Thử lại sau một giờ." };
+  }
+  hit(`reset:ip:${ip}`, 60 * 60_000);
+  hit(`reset:email:${email}`, 60 * 60_000);
+  const u = one<{ id: number; name: string }>("SELECT id, name FROM users WHERE email = ?", email);
+  if (u) {
+    const token = createResetToken(u.id);
+    const h = await headers();
+    const base = process.env.APP_URL || `${h.get("x-forwarded-proto") ?? "http"}://${h.get("host")}`;
+    try {
+      await sendMail(email, "Đặt lại mật khẩu",
+        `Chào ${u.name},\n\nBấm vào link dưới đây để đặt mật khẩu mới (hết hạn sau 30 phút):\n${base}/reset?token=${token}\n\nNếu bạn không yêu cầu, cứ bỏ qua email này.`);
+    } catch {
+      return { error: "Chưa gửi được email, bạn thử lại sau nhé." };
+    }
+  }
+  // Luôn trả lời giống nhau để không lộ email nào đã đăng ký.
+  return { sent: true };
+}
+
+export async function resetPassword(_: FormState, fd: FormData): Promise<FormState> {
+  const token = String(fd.get("token") ?? "");
+  const password = String(fd.get("password") ?? "");
+  const userId = checkResetToken(token);
+  if (!userId) return { error: "Link đã hết hạn hoặc đã dùng. Bạn yêu cầu link mới nhé." };
+  if (password.length < 8) return { error: "Mật khẩu cần ít nhất 8 ký tự." };
+  run("UPDATE users SET pass_hash = ? WHERE id = ?", hashPassword(password), userId);
+  consumeResetToken(token);
+  run("DELETE FROM sessions WHERE user_id = ?", userId);
+  await createSession(userId);
   redirect("/today");
 }
 
@@ -161,4 +229,22 @@ export async function updateProfile(fd: FormData) {
   const name = String(fd.get("name") ?? "").trim();
   if (name) run("UPDATE users SET name = ? WHERE id = ?", name.slice(0, 80), u.id);
   redirect("/settings?saved=1");
+}
+
+export async function setEmailReminders(fd: FormData) {
+  const u = await requireUser();
+  run("UPDATE users SET email_reminders = ? WHERE id = ?", fd.get("on") ? 1 : 0, u.id);
+  redirect("/settings?saved=1");
+}
+
+export async function gradeSpeakingAnswer(qIndex: number, transcript: string, seconds: number | null): Promise<SpeakingFeedback> {
+  const u = await requireUser();
+  const q = SPEAKING_QUESTIONS[qIndex];
+  if (!q) throw new Error("Không có câu hỏi này");
+  const clean = transcript.slice(0, 2000);
+  const secs = seconds && seconds > 0 && seconds < 600 ? Math.round(seconds) : null;
+  const fb = (await gradeSpeakingAI(q, clean, secs)) ?? speakingHeuristic(clean, secs);
+  run("INSERT INTO speakings (user_id, sentence, transcript, score) VALUES (?, ?, ?, ?)", u.id, q, clean, fb.bandLow / 9);
+  recordActivity(u.id, 8, 2);
+  return fb;
 }

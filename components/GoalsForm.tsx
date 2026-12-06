@@ -1,6 +1,7 @@
 import { saveGoals } from "@/app/actions";
+import PaceHint from "./PaceHint";
 
-export default function GoalsForm({ defaults, back }: { defaults?: { target_band: number | null; minutes_per_day: number | null; exam_date: string | null; reminder_time: string | null }; back?: string }) {
+export default function GoalsForm({ defaults, back, stage = 0 }: { stage?: number; defaults?: { target_band: number | null; minutes_per_day: number | null; exam_date: string | null; reminder_time: string | null }; back?: string }) {
   return (
     <form action={saveGoals} className="card">
       {back && <input type="hidden" name="back" value={back} />}
@@ -17,7 +18,9 @@ export default function GoalsForm({ defaults, back }: { defaults?: { target_band
           <option value="15">15 phút</option>
           <option value="30">30 phút</option>
           <option value="60">60 phút (nghiêm túc)</option>
+          <option value="90">90 phút (tăng tốc)</option>
         </select>
+        <PaceHint selectId="minutes_per_day" stage={stage} />
       </div>
       <div className="field">
         <label htmlFor="exam_date">Ngày thi dự kiến (không bắt buộc)</label>

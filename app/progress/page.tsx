@@ -4,7 +4,9 @@ import { requireUser } from "@/lib/auth";
 import { countCards, doneLessons, getStreak, lastDays, skillAccuracy, totals } from "@/lib/learning";
 import { STAGES, stageById } from "@/content/stages";
 import { LESSONS } from "@/content/lessons";
-import { all } from "@/lib/db";
+import { all, one } from "@/lib/db";
+import FinishLine from "@/components/FinishLine";
+import { addDays, dayOf } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -23,6 +25,9 @@ export default async function Progress() {
   const s = stageById(u.stage ?? 0);
   const writings = all<{ band_low: number; band_high: number; created_at: string }>(
     "SELECT band_low, band_high, created_at FROM writings WHERE user_id = ? ORDER BY id DESC LIMIT 3", u.id);
+  const r28 = one<{ m: number; d: number }>("SELECT COALESCE(SUM(minutes),0) AS m, COUNT(*) AS d FROM activity WHERE user_id = ? AND day > ? AND xp > 0", u.id, addDays(dayOf(), -28)) ?? { m: 0, d: 0 };
+  // Mỗi chặng hiện mới có bài mẫu, nên chưa trừ phần đã học trong chặng (tránh ước tính quá lạc quan).
+  const doneFraction = 0;
   const totalHours = STAGES.reduce((a, x) => a + x.hours, 0);
   const passedHours = STAGES.filter((x) => x.id < s.id).reduce((a, x) => a + x.hours, 0);
 
@@ -40,6 +45,9 @@ export default async function Progress() {
         <div className="progress"><span style={{ width: `${Math.max(3, (passedHours / totalHours) * 100)}%` }} /></div>
         <p className="tiny muted" style={{ marginTop: 6, marginBottom: 0 }}>Đã qua {passedHours}/{totalHours} giờ của lộ trình. Band hiển thị theo khoảng vì đây là ước tính, chưa phải điểm thi.</p>
       </div>
+
+      <FinishLine stage={s.id} targetBand={u.target_band ?? 6.5} goalMinutes={u.minutes_per_day ?? 15} minutes28={r28.m} activeDays28={r28.d}
+        doneFraction={doneFraction} examDate={u.exam_date} />
 
       <div className="grid2" style={{ marginTop: 12 }}>
         <div className="card"><p className="tag">Chuỗi</p><p className="stat" style={{ marginBottom: 0 }}>🔥 {streak}</p><p className="small muted" style={{ marginBottom: 0 }}>ngày liên tiếp</p></div>

@@ -1,0 +1,243 @@
+import type { Lesson } from "./types.ts";
+
+export const STAGE3: Lesson[] = [
+  {
+    id: "s3-u1-l1", stage: 3, unit: "Thương lượng và đề xuất", title: "Câu điều kiện loại 1 và 2", minutes: 15, skill: "grammar",
+    goal: "Đưa ra điều kiện khi thương lượng và nói về tình huống giả định.",
+    explain: [
+      { heading: "Loại 1: có thể xảy ra", body: "If + hiện tại đơn, will + động từ. If you sign today, we will give you a 10% discount. Dùng khi điều kiện hoàn toàn có thể xảy ra." },
+      { heading: "Loại 2: giả định, khó xảy ra", body: "If + quá khứ đơn, would + động từ. If I had more time, I would take an MBA. Với to be, dùng were cho mọi ngôi: If I were you, I would accept the offer." },
+      { heading: "Lỗi hay gặp", body: "Không dùng will trong vế if: If it will rain ✗ → If it rains ✓. Có thể đảo vế: We'll give you a discount if you sign today (không cần dấu phẩy)." },
+      { heading: "unless = if... not", body: "Unless we cut costs, we will miss the target = If we don't cut costs, ..." },
+    ],
+    examples: [
+      { en: "If you order 500 units, we'll cover the shipping.", vi: "Nếu anh đặt 500 sản phẩm, chúng tôi sẽ chịu phí vận chuyển." },
+      { en: "If we had a bigger budget, we would hire two more developers.", vi: "Nếu có ngân sách lớn hơn, chúng ta sẽ tuyển thêm hai lập trình viên." },
+      { en: "If I were you, I'd ask for a raise.", vi: "Nếu mình là bạn, mình sẽ xin tăng lương." },
+      { en: "Unless the client confirms by Friday, we'll postpone the launch.", vi: "Nếu khách không xác nhận trước thứ Sáu, chúng ta sẽ hoãn ra mắt." },
+    ],
+    vocab: [
+      { en: "discount", vi: "giảm giá, chiết khấu" },
+      { en: "budget", vi: "ngân sách" },
+      { en: "postpone", vi: "hoãn lại" },
+      { en: "unless", vi: "trừ khi, nếu không" },
+      { en: "ask for a raise", vi: "xin tăng lương" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "If you ___ the contract today, we will start next week.", options: ["sign", "will sign", "signed"], answer: 0, explain: "Loại 1: vế if dùng hiện tại đơn." },
+      { kind: "mcq", prompt: "If I ___ the CEO, I would change the policy.", options: ["am", "were", "will be"], answer: 1, explain: "Loại 2 với to be: were cho mọi ngôi." },
+      { kind: "mcq", prompt: "If we had more staff, we ___ faster.", options: ["will work", "would work", "work"], answer: 1, explain: "Loại 2: would + động từ." },
+      { kind: "fill", prompt: "___ we cut costs, we will miss the target. (trừ khi)", answers: ["unless"], explain: "Unless = if... not." },
+      { kind: "fill", prompt: "If the price ___ (go) up, customers will leave.", answers: ["goes"], explain: "Loại 1: hiện tại đơn, ngôi 3 số ít → goes." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["you,", "If", "I", "were", "I'd", "accept", "it"], answer: "If I were you, I'd accept it", explain: "Lời khuyên: If I were you, I'd..." },
+      { kind: "listen", audio: "If you can pay in advance, we'll reduce the price by five percent.", prompt: "Điều kiện để được giảm giá là gì?", options: ["Đặt số lượng lớn", "Trả tiền trước", "Ký hợp đồng 2 năm"], answer: 1, explain: "pay in advance = trả trước." },
+    ],
+  },
+  {
+    id: "s3-u1-l2", stage: 3, unit: "Thương lượng và đề xuất", title: "Câu bị động trong quy trình và báo cáo", minutes: 15, skill: "grammar",
+    goal: "Mô tả quy trình và báo cáo kết quả khi không cần nói ai làm.",
+    explain: [
+      { heading: "Cấu trúc", body: "be + quá khứ phân từ (V3). Hiện tại: The data is checked every week. Quá khứ: The report was sent yesterday. Hiện tại hoàn thành: The issue has been fixed." },
+      { heading: "Khi nào dùng?", body: "Khi hành động quan trọng hơn người làm, hoặc không biết ai làm. Rất hay gặp trong email công việc, quy trình, và IELTS Writing Task 1 (mô tả quy trình)." },
+      { heading: "Nói người làm", body: "Thêm by nếu cần: The app was designed by our Hanoi team." },
+    ],
+    examples: [
+      { en: "All invoices are approved by the finance team.", vi: "Mọi hóa đơn đều được phòng tài chính duyệt." },
+      { en: "The bug has been fixed.", vi: "Lỗi đã được sửa." },
+      { en: "The new office will be opened in March.", vi: "Văn phòng mới sẽ được khai trương vào tháng Ba." },
+    ],
+    vocab: [
+      { en: "approve", vi: "phê duyệt" },
+      { en: "invoice", vi: "hóa đơn" },
+      { en: "process", vi: "quy trình; xử lý" },
+      { en: "be delayed", vi: "bị chậm trễ" },
+      { en: "fix a bug", vi: "sửa lỗi phần mềm" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "The meeting ___ because the manager was sick.", options: ["cancelled", "was cancelled", "has cancel"], answer: 1, explain: "Cuộc họp không tự hủy → bị động quá khứ: was cancelled." },
+      { kind: "mcq", prompt: "Orders ___ within 24 hours.", options: ["are processed", "process", "are processing"], answer: 0, explain: "Quy trình chung → bị động hiện tại: are processed." },
+      { kind: "fill", prompt: "The issue has been ___ (fix).", answers: ["fixed"], explain: "has been + V3." },
+      { kind: "fill", prompt: "The new policy will ___ introduced next month.", answers: ["be"], explain: "Tương lai bị động: will be + V3." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["was", "The", "by", "designed", "logo", "Mai"], answer: "The logo was designed by Mai", explain: "by + người làm." },
+      { kind: "mcq", prompt: "Câu nào là bị động?", options: ["We sent the files.", "The files were sent.", "They are sending files."], answer: 1, explain: "were + V3 (sent)." },
+      { kind: "listen", audio: "The shipment was delayed at customs, but it has been released and will be delivered on Monday.", prompt: "Khi nào hàng được giao?", options: ["Hôm nay", "Thứ Hai", "Chưa rõ"], answer: 1, explain: "will be delivered on Monday." },
+    ],
+  },
+  {
+    id: "s3-u2-l1", stage: 3, unit: "Trình bày và họp", title: "Mệnh đề quan hệ: who, which, that, where", minutes: 15, skill: "grammar",
+    goal: "Nối ý để mô tả người, sản phẩm, nơi chốn trong một câu.",
+    explain: [
+      { heading: "Chọn đại từ", body: "who: người (the colleague who joined last week). which: vật, sự việc (the tool which we use). that: thay được who/which trong mệnh đề xác định. where: nơi chốn (the office where I work)." },
+      { heading: "Xác định hay bổ sung?", body: "Xác định (không dấu phẩy) giúp biết đang nói tới ai/cái gì. Bổ sung (có dấu phẩy) chỉ thêm thông tin: Mr. Long, who is our director, will join. Mệnh đề có dấu phẩy KHÔNG dùng that." },
+      { heading: "Lược đại từ", body: "Khi đại từ là tân ngữ, có thể bỏ: The report (that) you sent was great." },
+    ],
+    examples: [
+      { en: "She's the designer who created our new logo.", vi: "Cô ấy là nhà thiết kế đã tạo logo mới." },
+      { en: "This is the software which tracks our sales.", vi: "Đây là phần mềm theo dõi doanh số." },
+      { en: "Da Nang, where our second office is, has great beaches.", vi: "Đà Nẵng, nơi có văn phòng thứ hai của chúng tôi, có biển rất đẹp." },
+    ],
+    vocab: [
+      { en: "track", vi: "theo dõi" },
+      { en: "director", vi: "giám đốc" },
+      { en: "feature", vi: "tính năng" },
+      { en: "supplier", vi: "nhà cung cấp" },
+      { en: "headquarters", vi: "trụ sở chính" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "The man ___ called you is our supplier.", options: ["which", "who", "where"], answer: 1, explain: "Người → who." },
+      { kind: "mcq", prompt: "This is the feature ___ customers love most.", options: ["who", "that", "where"], answer: 1, explain: "Vật, mệnh đề xác định → that (hoặc which)." },
+      { kind: "mcq", prompt: "Hanoi, ___ our headquarters is, is very busy.", options: ["which", "where", "that"], answer: 1, explain: "Nơi chốn → where." },
+      { kind: "mcq", prompt: "Mr. Long, ___ is our director, will join the call.", options: ["that", "who", "which"], answer: 1, explain: "Mệnh đề có dấu phẩy không dùng that; người → who." },
+      { kind: "fill", prompt: "The laptop ___ I bought last year is already slow. (which/that/who)", answers: ["which", "that"], explain: "Vật → which hoặc that (ở đây cũng có thể bỏ)." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["who", "the", "She's", "manager", "hired", "me"], answer: "She's the manager who hired me", explain: "who + động từ, nói về người." },
+      { kind: "listen", audio: "The supplier that we used last year raised its prices, so we switched to a company which offers free delivery.", prompt: "Vì sao công ty đổi nhà cung cấp?", options: ["Hàng kém chất lượng", "Nhà cung cấp cũ tăng giá", "Giao hàng chậm"], answer: 1, explain: "raised its prices = tăng giá." },
+    ],
+  },
+  {
+    id: "s3-u2-l2", stage: 3, unit: "Trình bày và họp", title: "Trong cuộc họp: đồng ý, phản đối lịch sự", minutes: 15, skill: "listening",
+    goal: "Nghe hiểu ý kiến trong họp và tự nói đồng ý, phản đối một cách lịch sự.",
+    explain: [
+      { heading: "Đồng ý", body: "I completely agree. / That's a good point. / Exactly." },
+      { heading: "Phản đối nhẹ nhàng", body: "Người nói tiếng Anh ở công sở thường phản đối gián tiếp: I see your point, but... / I'm not sure that's the best option. / Have we considered...? Nghe thấy 'I'm not sure' thường có nghĩa là KHÔNG đồng ý." },
+      { heading: "Xin nói và giữ lượt", body: "Can I add something? / Sorry to interrupt, but... / Let me finish my point." },
+    ],
+    examples: [
+      { en: "I see your point, but the deadline is too tight.", vi: "Mình hiểu ý bạn, nhưng hạn chót quá gấp." },
+      { en: "Have we considered outsourcing this part?", vi: "Chúng ta đã tính tới chuyện thuê ngoài phần này chưa?" },
+      { en: "Sorry to interrupt, but we only have five minutes left.", vi: "Xin lỗi chen ngang, nhưng chúng ta chỉ còn năm phút." },
+    ],
+    vocab: [
+      { en: "That's a good point", vi: "Ý đó hay đấy" },
+      { en: "I see your point, but...", vi: "Mình hiểu ý bạn, nhưng..." },
+      { en: "consider", vi: "cân nhắc" },
+      { en: "interrupt", vi: "chen ngang" },
+      { en: "tight (deadline)", vi: "gấp, sát (hạn chót)" },
+    ],
+    exercises: [
+      { kind: "listen", audio: "I see your point, but I'm not sure we can afford another designer this quarter.", prompt: "Người nói có đồng ý tuyển thêm nhà thiết kế không?", options: ["Đồng ý hoàn toàn", "Không đồng ý, vì chi phí", "Chưa có ý kiến"], answer: 1, explain: "I see your point, but... I'm not sure we can afford = phản đối lịch sự vì tiền." },
+      { kind: "listen", audio: "That's a really good point. Let's go with option B and review it next month.", prompt: "Nhóm quyết định gì?", options: ["Chọn phương án B", "Chọn phương án A", "Hoãn quyết định"], answer: 0, explain: "Let's go with option B." },
+      { kind: "mcq", prompt: "Cách phản đối lịch sự nhất:", options: ["You're wrong.", "No, that's bad.", "I'm not sure that's the best option."], answer: 2, explain: "I'm not sure... là cách nói giảm, lịch sự." },
+      { kind: "mcq", prompt: "Muốn chen ngang lịch sự, bạn nói:", options: ["Stop talking.", "Sorry to interrupt, but...", "Wait me."], answer: 1, explain: "Sorry to interrupt, but..." },
+      { kind: "fill", prompt: "Have we ___ outsourcing? (cân nhắc, dạng V3)", answers: ["considered"], explain: "Have we considered...? = đã tính tới... chưa?" },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["your", "I", "point,", "see", "but"], answer: "I see your point, but", explain: "Mở đầu phản đối nhẹ nhàng." },
+      { kind: "listen", audio: "Can I add something? If we launch in June, we'll compete with three bigger brands. July might be safer.", prompt: "Người nói đề xuất ra mắt khi nào?", options: ["Tháng Sáu", "Tháng Bảy", "Tháng Ba"], answer: 1, explain: "July might be safer = tháng Bảy an toàn hơn." },
+    ],
+  },
+];
+
+export const STAGE4: Lesson[] = [
+  {
+    id: "s4-u1-l1", stage: 4, unit: "Làm quen IELTS", title: "IELTS Academic gồm những gì", minutes: 12, skill: "reading",
+    goal: "Biết cấu trúc 4 phần thi, thời gian, cách tính band để có chiến lược.",
+    explain: [
+      { heading: "4 phần thi", body: "Listening ~30 phút (4 phần, 40 câu). Reading 60 phút (3 bài, 40 câu). Writing 60 phút (Task 1 ≥150 từ mô tả biểu đồ/quy trình, Task 2 ≥250 từ nghị luận). Speaking 11–14 phút (3 phần, nói với giám khảo)." },
+      { heading: "Cách tính band", body: "Mỗi kỹ năng 0–9, band tổng = trung bình 4 kỹ năng, làm tròn tới 0.5 gần nhất. Ví dụ 6.5 + 6.5 + 5.5 + 6.0 = 24.5 / 4 = 6.125 → 6.0." },
+      { heading: "Task 2 nặng hơn", body: "Task 2 chiếm khoảng 2/3 điểm Writing, nên dành khoảng 40 phút cho Task 2 và 20 phút cho Task 1." },
+    ],
+    examples: [
+      { en: "Listening and Reading each have 40 questions.", vi: "Nghe và Đọc mỗi phần có 40 câu." },
+      { en: "Task 2 is worth twice as much as Task 1.", vi: "Task 2 có trọng số gấp đôi Task 1." },
+    ],
+    vocab: [
+      { en: "overall band score", vi: "band tổng" },
+      { en: "task", vi: "bài, đề (trong Writing)" },
+      { en: "examiner", vi: "giám khảo" },
+      { en: "academic", vi: "học thuật" },
+      { en: "average", vi: "trung bình" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Reading trong IELTS kéo dài bao lâu?", options: ["30 phút", "60 phút", "90 phút"], answer: 1, explain: "Reading 60 phút, không có thêm thời gian chép đáp án." },
+      { kind: "mcq", prompt: "Task 2 yêu cầu tối thiểu bao nhiêu từ?", options: ["150", "200", "250"], answer: 2, explain: "Task 2 ≥ 250 từ; Task 1 ≥ 150 từ." },
+      { kind: "mcq", prompt: "Điểm 4 kỹ năng 7.0, 6.5, 6.0, 6.5. Band tổng?", options: ["6.0", "6.5", "7.0"], answer: 1, explain: "26 / 4 = 6.5." },
+      { kind: "mcq", prompt: "Nên chia thời gian Writing thế nào?", options: ["30/30", "20 phút Task 1, 40 phút Task 2", "40 phút Task 1, 20 phút Task 2"], answer: 1, explain: "Task 2 nhiều điểm hơn." },
+      { kind: "fill", prompt: "Speaking có ___ phần. (viết số)", answers: ["3", "three"], explain: "Part 1 câu hỏi quen thuộc, Part 2 nói 2 phút theo thẻ, Part 3 thảo luận." },
+      { kind: "mcq", prompt: "Task 1 Academic thường yêu cầu:", options: ["Viết thư", "Mô tả biểu đồ hoặc quy trình", "Nghị luận"], answer: 1, explain: "Academic Task 1: biểu đồ, bảng, bản đồ, quy trình." },
+    ],
+  },
+  {
+    id: "s4-u1-l2", stage: 4, unit: "Writing Task 1", title: "Mô tả xu hướng: tăng, giảm, dao động", minutes: 15, skill: "writing",
+    goal: "Dùng đúng động từ, danh từ và trạng từ để mô tả biểu đồ đường.",
+    explain: [
+      { heading: "Động từ xu hướng", body: "Tăng: rise, increase, grow, climb. Giảm: fall, decrease, decline, drop. Giữ nguyên: remain stable, level off. Dao động: fluctuate. Đạt đỉnh: peak at." },
+      { heading: "Mức độ", body: "Mạnh: sharply, dramatically, significantly. Nhẹ: slightly, gradually, steadily. Hai cách viết: Sales rose sharply. / There was a sharp rise in sales." },
+      { heading: "Giới từ với số", body: "rise TO 50% (đạt mức), rise BY 10% (tăng thêm), from 40% to 50%." },
+    ],
+    examples: [
+      { en: "The number of tourists rose sharply from 2 million to 5 million.", vi: "Số du khách tăng mạnh từ 2 triệu lên 5 triệu." },
+      { en: "There was a gradual decline in car sales.", vi: "Doanh số ô tô giảm dần." },
+      { en: "Prices fluctuated between $40 and $50 before peaking at $70.", vi: "Giá dao động từ 40 tới 50 đô trước khi đạt đỉnh 70 đô." },
+    ],
+    vocab: [
+      { en: "sharply", vi: "mạnh, đột ngột" },
+      { en: "gradually", vi: "từ từ" },
+      { en: "fluctuate", vi: "dao động" },
+      { en: "peak at", vi: "đạt đỉnh ở" },
+      { en: "level off", vi: "chững lại" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Doanh số từ 100 lên 300 trong một tháng: Sales rose ___.", options: ["slightly", "sharply", "steadily"], answer: 1, explain: "Tăng gấp ba trong thời gian ngắn → sharply." },
+      { kind: "mcq", prompt: "Unemployment rose ___ 5% ___ 7%.", options: ["by / to", "from / to", "to / by"], answer: 1, explain: "from A to B." },
+      { kind: "mcq", prompt: "Prices increased ___ 10%, reaching $55.", options: ["by", "to", "at"], answer: 0, explain: "by = tăng thêm (mức chênh)." },
+      { kind: "fill", prompt: "There was a ___ rise in profits. (tính từ của gradually)", answers: ["gradual"], explain: "gradually (trạng từ) → gradual (tính từ đi với danh từ rise)." },
+      { kind: "fill", prompt: "The figure ___ at 80% in 2019 and then fell. (đạt đỉnh, quá khứ)", answers: ["peaked"], explain: "peak at → peaked at." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["off", "Sales", "after", "levelled", "2020"], answer: "Sales levelled off after 2020", explain: "level off = chững lại (Anh-Anh viết levelled)." },
+      { kind: "mcq", prompt: "Số liệu lên xuống liên tục, không rõ xu hướng:", options: ["remained stable", "fluctuated", "plunged"], answer: 1, explain: "fluctuate = dao động." },
+    ],
+  },
+  {
+    id: "s4-u2-l1", stage: 4, unit: "Reading", title: "True / False / Not Given", minutes: 15, skill: "reading",
+    goal: "Phân biệt False với Not Given, dạng câu làm mất điểm nhiều nhất.",
+    explain: [
+      { heading: "Ba đáp án", body: "TRUE: bài đọc nói đúng như câu hỏi. FALSE: bài đọc nói NGƯỢC lại. NOT GIVEN: bài đọc không đủ thông tin để biết đúng hay sai." },
+      { heading: "Mẹo phân biệt", body: "Hỏi: 'Bài có nói điều ngược lại không?' Có → FALSE. Không nói gì về điểm đó → NOT GIVEN. Đừng dùng hiểu biết bên ngoài bài." },
+      { heading: "Cẩn thận từ chỉ mức độ", body: "all, always, only, most, some... đổi nghĩa câu. Bài: 'Most staff work from home'. Câu hỏi: 'All staff work from home' → FALSE." },
+    ],
+    examples: [
+      { en: "Text: The museum opened in 1998. Q: The museum opened before 2000. → TRUE", vi: "1998 trước 2000 nên đúng." },
+      { en: "Text: The museum opened in 1998. Q: The museum was popular at first. → NOT GIVEN", vi: "Bài không nói gì về độ đông khách." },
+    ],
+    vocab: [
+      { en: "statement", vi: "nhận định" },
+      { en: "contradict", vi: "mâu thuẫn, nói ngược" },
+      { en: "claim", vi: "khẳng định, cho rằng" },
+      { en: "majority", vi: "phần lớn" },
+      { en: "evidence", vi: "bằng chứng" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Bài: 'The company was founded in Hanoi in 2010.' Câu: 'The company was founded in Ho Chi Minh City.'", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: 1, explain: "Bài nói Hà Nội, ngược với câu → FALSE." },
+      { kind: "mcq", prompt: "Bài: 'The company was founded in Hanoi in 2010.' Câu: 'The founders were university friends.'", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: 2, explain: "Bài không nói gì về người sáng lập." },
+      { kind: "mcq", prompt: "Bài: 'Most participants preferred the new design.' Câu: 'Every participant liked the new design.'", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: 1, explain: "most ≠ every → FALSE." },
+      { kind: "mcq", prompt: "Bài: 'Coffee consumption has doubled since 2015.' Câu: 'People drink more coffee now than in 2015.'", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: 0, explain: "doubled = gấp đôi → nhiều hơn → TRUE." },
+      { kind: "mcq", prompt: "Bài: 'The bridge took five years to build.' Câu: 'The bridge cost more than expected.'", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: 2, explain: "Không có thông tin chi phí." },
+      { kind: "mcq", prompt: "Bài: 'Few experts believe the method works.' Câu: 'Experts widely support the method.'", options: ["TRUE", "FALSE", "NOT GIVEN"], answer: 1, explain: "Few = rất ít, ngược với widely support." },
+    ],
+  },
+  {
+    id: "s4-u2-l2", stage: 4, unit: "Speaking", title: "Speaking Part 1: trả lời dài hơn một câu", minutes: 12, skill: "speaking",
+    goal: "Trả lời Part 1 bằng 2–3 câu theo công thức Trả lời, Lý do, Ví dụ.",
+    explain: [
+      { heading: "Đừng trả lời cụt", body: "Giám khảo hỏi 'Do you like your job?' mà chỉ đáp 'Yes.' thì không đủ dữ liệu để chấm. Mục tiêu: 2–3 câu, khoảng 15–25 giây." },
+      { heading: "Công thức A-R-E", body: "Answer (trả lời thẳng) → Reason (lý do, because...) → Example (ví dụ cụ thể, For example / Last week...)." },
+      { heading: "Cụm mở đầu tự nhiên", body: "Yes, definitely. / Not really, to be honest. / It depends. / I'd say... Tránh học thuộc nguyên câu, giám khảo nhận ra ngay." },
+    ],
+    examples: [
+      { en: "Yes, definitely. I work in marketing, and I love it because every day is different. For example, last week I organised a product launch.", vi: "Có chứ. Mình làm marketing và rất thích vì mỗi ngày một khác. Ví dụ tuần trước mình tổ chức ra mắt sản phẩm." },
+      { en: "Not really, to be honest. I prefer reading because it helps me relax after work.", vi: "Thật ra không lắm. Mình thích đọc sách hơn vì nó giúp mình thư giãn sau giờ làm." },
+    ],
+    vocab: [
+      { en: "to be honest", vi: "thật lòng mà nói" },
+      { en: "it depends", vi: "còn tùy" },
+      { en: "I'd say", vi: "mình cho là" },
+      { en: "organise", vi: "tổ chức" },
+      { en: "relax", vi: "thư giãn" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "'Do you like cooking?' Câu trả lời nào tốt nhất cho Part 1?", options: ["Yes.", "Yes, I do. I like cooking. Cooking is good.", "Yes, quite a lot. It helps me unwind after work, and on Sundays I usually cook for my family."], answer: 2, explain: "Có trả lời, lý do, ví dụ, từ vựng đa dạng." },
+      { kind: "mcq", prompt: "Trong A-R-E, R là gì?", options: ["Repeat", "Reason", "Result"], answer: 1, explain: "Answer – Reason – Example." },
+      { kind: "fill", prompt: "Not really, to be ___. (thật lòng)", answers: ["honest"], explain: "to be honest." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["on", "It", "the", "depends", "weather"], answer: "It depends on the weather", explain: "It depends on + danh từ." },
+      { kind: "listen", audio: "Do you work or are you a student? I work. I'm an accountant at a logistics company, and I've been there for about three years.", prompt: "Người nói làm ở đâu?", options: ["Ngân hàng", "Công ty logistics", "Trường đại học"], answer: 1, explain: "a logistics company." },
+      { kind: "mcq", prompt: "Một câu trả lời Part 1 nên dài khoảng:", options: ["1–2 giây", "15–25 giây", "2 phút"], answer: 1, explain: "Part 2 mới nói 2 phút." },
+    ],
+  },
+];

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import GoalsForm from "@/components/GoalsForm";
 import { requireUser } from "@/lib/auth";
-import { logout, updateProfile } from "../actions";
+import { logout, setEmailReminders, updateProfile } from "../actions";
 
 export default async function Settings({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
   const u = await requireUser();
@@ -18,7 +18,18 @@ export default async function Settings({ searchParams }: { searchParams: Promise
         <button className="btn ghost block">Lưu tên</button>
       </form>
       <h2 style={{ marginTop: 20 }}>Mục tiêu</h2>
-      <GoalsForm defaults={u} back="settings" />
+      <GoalsForm defaults={u} back="settings" stage={u.stage ?? 0} />
+      <h2 style={{ marginTop: 20 }}>Nhắc học</h2>
+      <div className="card stack">
+        <p className="small" style={{ marginBottom: 0 }}>Giờ nhắc hiện tại: <b>{u.reminder_time ?? "21:00"}</b> (đổi ở phần Mục tiêu bên trên).</p>
+        <a href="/reminder.ics" className="btn ghost block">📅 Thêm lịch nhắc hằng ngày vào điện thoại</a>
+        <p className="tiny muted" style={{ marginBottom: 0 }}>Mở tệp vừa tải để thêm vào Lịch (iPhone, Android, Google Calendar). Điện thoại sẽ báo đúng giờ mỗi ngày.</p>
+        <form action={setEmailReminders} className="row between">
+          <span className="small">Email nhắc khi tới giờ mà chưa học: <b>{u.email_reminders ? "Đang bật" : "Đang tắt"}</b></span>
+          {!u.email_reminders && <input type="hidden" name="on" value="1" />}
+          <button className="btn ghost sm">{u.email_reminders ? "Tắt" : "Bật"}</button>
+        </form>
+      </div>
       <form action={logout} style={{ marginTop: 20 }}>
         <button className="btn ghost block">Đăng xuất</button>
       </form>

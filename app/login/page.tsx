@@ -13,7 +13,8 @@ export default async function LoginPage() {
       <h1>Chào bạn quay lại</h1>
       <p className="muted">Chuỗi ngày học đang chờ bạn.</p>
       <AuthForm action={login} mode="login" />
-      <p className="center small" style={{ marginTop: 16 }}>Chưa có tài khoản? <Link href="/signup">Đăng ký miễn phí</Link></p>
+      <p className="center small" style={{ marginTop: 16 }}><Link href="/forgot">Quên mật khẩu?</Link></p>
+      <p className="center small" style={{ marginTop: 8 }}>Chưa có tài khoản? <Link href="/signup">Đăng ký miễn phí</Link></p>
     </Shell>
   );
 }

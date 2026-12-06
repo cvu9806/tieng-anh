@@ -88,7 +88,7 @@ export default function Speaking({ sentences }: { sentences: string[] }) {
         <button className="btn ghost grow" onClick={() => go(-1)}>← Câu trước</button>
         <button className="btn ghost grow" onClick={() => go(1)}>Câu sau →</button>
       </div>
-      <p className="tiny muted" style={{ marginTop: 12 }}>Bản MVP chỉ so khớp từ. Chấm phát âm chi tiết (âm cuối, trọng âm) và Speaking IELTS bằng AI sẽ làm ở đợt sau.</p>
+      <p className="tiny muted" style={{ marginTop: 12 }}>Phần này so khớp từng từ. Chấm phát âm chi tiết (âm cuối, trọng âm) cần dịch vụ chấm phát âm riêng, sẽ làm ở đợt sau.</p>
     </div>
   );
 }
