@@ -9,7 +9,7 @@ Cần Node.js 22.13 trở lên (dùng SQLite có sẵn của Node, không cần 
 ```bash
 npm install
 npm run build
-npm start            # mở http://localhost:3000
+npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
 npm test             # 7 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết
 ```
