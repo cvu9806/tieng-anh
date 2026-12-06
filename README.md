@@ -1,6 +1,6 @@
 # Chặng · Web học tiếng Anh từ 0 đến IELTS 8.5+ (MVP)
 
-Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1, 2 có thẻ đề và 1 phút chuẩn bị, Part 3) và Viết (15 đề từ email công sở tới Task 2 band 8), kế hoạch học mỗi ngày theo số phút người học chọn, ngày đóng băng chuỗi, mục tiêu tuần, 12 huy hiệu, trang quản trị.
+Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1, 2 có thẻ đề và 1 phút chuẩn bị, Part 3) và Viết (15 đề từ email công sở tới Task 2 band 8), kế hoạch học mỗi ngày theo số phút người học chọn, ngày đóng băng chuỗi, mục tiêu tuần, 12 huy hiệu, trang quản trị, 2 đề thi thử rút gọn đủ 4 kỹ năng có quy ra band (/mock).
 
 Đưa lên mạng: xem [DEPLOY.md](DEPLOY.md) (Railway). Giao diện ưu tiên điện thoại (font Be Vietnam Pro, nền #F6F5F1, xanh #2449D8, cam #E07A2E).
 
@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 14 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 16 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -33,7 +33,7 @@ Biến môi trường (xem `.env.example`):
 ```
 app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
 components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
-content/        nội dung học: 8 chặng, 33 bài mẫu đủ 8 chặng 0–7, ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
+content/        nội dung học: 8 chặng, 41 bài mẫu đủ 8 chặng 0–7, 2 đề thi thử (content/mock.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
 lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
 tests/          test logic (node --test)
 ```
@@ -48,13 +48,14 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 - **Sổ lỗi**: mọi câu sai (bài học và kiểm tra) vào sổ, quay lại ngày mai rồi 3 ngày sau; đúng 2 lần cách quãng mới gạch. Làm sai thì về lại từ đầu.
 - **Kế hoạch hôm nay**: ôn thẻ đến hạn (tối đa 20) → lỗi đến hạn (tối đa 3) → bài mới hoặc kiểm tra cuối chặng → Viết (mỗi tuần một bài) → Nói, cắt theo số phút/ngày.
 - **Giữ chân**: lỡ đúng 1 ngày thì tự dùng thẻ đóng băng để giữ chuỗi; mỗi 7 ngày chuỗi được thêm 1 thẻ (giữ tối đa 2). Mục tiêu 6 ngày/tuần. 12 huy hiệu.
+- **Thi thử**: Nghe/Đọc chấm trên server, quy ra band theo thang 40 câu; Viết và Nói dùng bộ chấm có sẵn; band tổng = trung bình 4 kỹ năng làm tròn kiểu IELTS (.25 lên .5, .75 lên số nguyên). Mỗi đoạn nghe tối đa 2 lần.
 - **Quản trị**: `/admin` cho email trong `ADMIN_EMAILS` (phân cách bằng dấu phẩy): người dùng, tỉ lệ quay lại ngày 1/7/30, phễu, bài khó nhất, câu sai nhiều nhất.
 - **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
 - **Chuỗi ngày**: tính theo giờ Việt Nam, ngày nào có điểm là có học.
 
 ## Chưa làm trong MVP
 
-- Mỗi chặng mới có 4–6 bài mẫu, cần thêm nhiều bài để đủ số giờ chuẩn; chưa có đề thi thử đủ 4 kỹ năng; bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
+- Mỗi chặng mới có 4–7 bài mẫu, cần thêm nhiều bài để đủ số giờ chuẩn; đề thi thử mới là bản rút gọn (~60 phút), Nghe dùng giọng đọc của trình duyệt; bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
 - Chấm phát âm chi tiết (cần dịch vụ chấm phát âm riêng). Nhận xét Nói hiện dựa trên bản ghi chữ.
 - Thanh toán, hạn mức gói miễn phí (trang Gói và giá chỉ để giới thiệu).
 - Nhắc qua Zalo hoặc thông báo đẩy, đăng nhập Google.

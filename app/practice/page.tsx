@@ -10,6 +10,7 @@ export default async function Practice() {
   const items = [
     { href: "/practice/speaking", icon: "🎙️", title: "Luyện Nói", desc: "Đọc to câu mẫu, máy nghe và chỉ ra từ chưa rõ." },
     { href: "/practice/writing", icon: "✍️", title: "Luyện Viết", desc: "Viết theo đề, nhận band ước tính và gợi ý sửa." },
+    { href: "/mock", icon: "📝", title: "Thi thử IELTS", desc: "Đề rút gọn 60 phút đủ 4 kỹ năng, quy ra band." },
     { href: "/review", icon: "🃏", title: "Ôn từ vựng", desc: `${countDue(u.id)} thẻ đến hạn hôm nay.` },
     { href: "/mistakes", icon: "📕", title: "Sổ lỗi", desc: `${countDueMistakes(u.id)} lỗi đến hạn, ${openMistakes(u.id, 500).length} lỗi chưa sửa xong.` },
   ];

@@ -29,6 +29,8 @@ export default async function Progress() {
   const r28 = one<{ m: number; d: number }>("SELECT COALESCE(SUM(minutes),0) AS m, COUNT(*) AS d FROM activity WHERE user_id = ? AND day > ? AND xp > 0", u.id, addDays(dayOf(), -28)) ?? { m: 0, d: 0 };
   // Mỗi chặng hiện mới có bài mẫu, nên chưa trừ phần đã học trong chặng (tránh ước tính quá lạc quan).
   const doneFraction = 0;
+  const mocks = all<{ overall: number | null; finished_at: string }>(
+    "SELECT overall, finished_at FROM mock_attempts WHERE user_id = ? AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 5", u.id);
   const got = new Set(userAchievements(u.id).map((a) => a.code));
   const freezes = freezesLeft(u.id);
   const totalHours = STAGES.reduce((a, x) => a + x.hours, 0);
@@ -51,6 +53,16 @@ export default async function Progress() {
 
       <FinishLine stage={s.id} targetBand={u.target_band ?? 6.5} goalMinutes={u.minutes_per_day ?? 15} minutes28={r28.m} activeDays28={r28.d}
         doneFraction={doneFraction} examDate={u.exam_date} />
+
+      <Link href="/mock" className="card row" style={{ color: "inherit", display: "flex" }}>
+        <span style={{ fontSize: 28 }}>📝</span>
+        <span className="grow"><b>Thi thử IELTS</b><br />
+          <span className="small muted">{mocks.length
+            ? `Gần nhất: band ${mocks[0].overall?.toFixed(1) ?? "–"}${mocks.length > 1 ? ` · trước đó ${mocks.slice(1).map((m) => m.overall?.toFixed(1) ?? "–").join(", ")}` : ""}`
+            : "Chưa làm đề nào. Làm một đề để biết band thật của bạn."}</span>
+        </span>
+        <span className="muted">›</span>
+      </Link>
 
       <div className="grid2" style={{ marginTop: 12 }}>
         <div className="card"><p className="tag">Chuỗi</p><p className="stat" style={{ marginBottom: 0 }}>🔥 {streak}</p><p className="small muted" style={{ marginBottom: 0 }}>ngày liên tiếp</p></div>

@@ -179,3 +179,34 @@ test("huy hiệu", () => {
   const s = { lessons: 1, streak: 7, cards: 10, matureCards: 0, mistakesFixed: 0, stageUps: 0, writings: 0, speakings: 0, activeDays: 7 };
   assert.deepEqual(earned(s).sort(), ["first_lesson", "streak_3", "streak_7"].sort());
 });
+
+import { bandFromRatio, bandOfRange, overallBand, roundIelts, weakestSkill } from "../lib/mock.ts";
+import { MOCK_TESTS } from "../content/mock.ts";
+import { isCorrect as isOk } from "../lib/grade.ts";
+
+test("quy đổi band thi thử", () => {
+  assert.equal(bandFromRatio(12, 12), 9);
+  assert.equal(bandFromRatio(9, 12), 7); // 30/40
+  assert.equal(bandFromRatio(6, 12), 5.5); // 20/40
+  assert.equal(bandFromRatio(0, 12), 0);
+  assert.equal(roundIelts(6.125), 6);
+  assert.equal(roundIelts(6.25), 6.5);
+  assert.equal(roundIelts(6.75), 7);
+  assert.equal(bandOfRange(6, 6.5), 6);
+  assert.equal(bandOfRange(6.5, 7.5), 7);
+  assert.equal(overallBand({ listening: 7, reading: 6.5, writing: 6, speaking: 6 }), 6.5); // 6.375 → 6.5
+  assert.equal(overallBand({ listening: 7, reading: null, writing: 6, speaking: 6 }), null);
+  assert.equal(weakestSkill({ listening: 7, reading: 6.5, writing: 5.5, speaking: 6 }), "writing");
+});
+
+test("đề thi thử hợp lệ", () => {
+  for (const m of MOCK_TESTS) {
+    const qs = [...m.listening, ...m.reading].flatMap((p) => p.questions);
+    assert.ok(qs.length >= 20, `${m.id} đủ câu`);
+    for (const q of qs) {
+      if (q.kind === "mcq") assert.ok(q.answer >= 0 && q.answer < q.options.length, q.prompt);
+      assert.ok(isOk(q, q.kind === "mcq" ? q.answer : q.answers[0]), q.prompt);
+    }
+    assert.deepEqual(m.speaking.map((s) => s.part), [1, 2, 3]);
+  }
+});
