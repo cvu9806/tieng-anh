@@ -1,0 +1,218 @@
+import type { Lesson } from "./types.ts";
+
+export const STAGE1: Lesson[] = [
+  {
+    id: "s1-u1-l1", stage: 1, unit: "Ở văn phòng", title: "Hiện tại tiếp diễn: việc đang làm", minutes: 12, skill: "grammar",
+    goal: "Nói việc bạn đang làm lúc này hoặc tuần này.",
+    explain: [
+      { heading: "Cấu trúc", body: "am / is / are + động từ-ing. I'm writing a report. She's talking to a client." },
+      { heading: "Dùng khi nào?", body: "Việc đang diễn ra ngay lúc nói, hoặc việc tạm thời quanh thời điểm này: I'm working on a new project this week." },
+      { heading: "Hiện tại đơn hay tiếp diễn?", body: "Thói quen → hiện tại đơn (I usually work from 9 to 6). Đang xảy ra, tạm thời → tiếp diễn (Right now I'm working late)." },
+      { heading: "Thêm -ing", body: "write → writing (bỏ e), sit → sitting (gấp đôi phụ âm cuối), plan → planning." },
+    ],
+    examples: [
+      { en: "I'm working on the sales report.", vi: "Mình đang làm báo cáo doanh số." },
+      { en: "Sorry, she's talking to a client right now.", vi: "Xin lỗi, cô ấy đang nói chuyện với khách hàng." },
+      { en: "We're planning the event this month.", vi: "Tháng này chúng mình đang lên kế hoạch sự kiện." },
+    ],
+    vocab: [
+      { en: "work on", vi: "làm (một việc, dự án)" },
+      { en: "client", vi: "khách hàng" },
+      { en: "right now", vi: "ngay bây giờ" },
+      { en: "deadline", vi: "hạn chót" },
+      { en: "plan", vi: "lên kế hoạch" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Look! The boss ___ to the client.", options: ["talks", "is talking", "talk"], answer: 1, explain: "Look! → đang xảy ra → hiện tại tiếp diễn." },
+      { kind: "mcq", prompt: "I usually ___ at 6 p.m.", options: ["leave", "am leaving", "leaving"], answer: 0, explain: "usually = thói quen → hiện tại đơn." },
+      { kind: "fill", prompt: "She is ___ (write) an email.", answers: ["writing"], explain: "write → bỏ e → writing." },
+      { kind: "fill", prompt: "We are ___ (plan) the team trip.", answers: ["planning"], explain: "plan → gấp đôi n → planning." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["working", "the", "I'm", "on", "report"], answer: "I'm working on the report", explain: "work on + việc đang làm." },
+      { kind: "listen", audio: "Hi Tom, I'm sorry, I can't talk now. I'm finishing the report for the deadline.", prompt: "Người nói đang làm gì?", options: ["Họp với khách", "Hoàn thành báo cáo", "Ăn trưa"], answer: 1, explain: "finishing the report = đang hoàn thành báo cáo." },
+      { kind: "mcq", prompt: "\"Deadline\" nghĩa là:", options: ["Hạn chót", "Cuộc họp", "Khách hàng"], answer: 0, explain: "deadline = hạn chót." },
+    ],
+  },
+  {
+    id: "s1-u1-l2", stage: 1, unit: "Ở văn phòng", title: "There is / There are trong văn phòng", minutes: 10, skill: "grammar",
+    goal: "Mô tả văn phòng, phòng họp, có gì và không có gì.",
+    explain: [
+      { heading: "Cấu trúc", body: "There is + danh từ số ít (There is a printer). There are + danh từ số nhiều (There are two meeting rooms)." },
+      { heading: "Phủ định và câu hỏi", body: "There isn't any coffee. There aren't any chairs. Is there a projector? — Yes, there is." },
+      { heading: "some / any", body: "some dùng trong câu khẳng định, any dùng trong câu phủ định và câu hỏi." },
+    ],
+    examples: [
+      { en: "There's a projector in room A.", vi: "Có một máy chiếu trong phòng A." },
+      { en: "There are ten people in my team.", vi: "Nhóm mình có mười người." },
+      { en: "Is there any water? — No, there isn't.", vi: "Có nước không? — Không có." },
+    ],
+    vocab: [
+      { en: "printer", vi: "máy in" },
+      { en: "projector", vi: "máy chiếu" },
+      { en: "meeting room", vi: "phòng họp" },
+      { en: "desk", vi: "bàn làm việc" },
+      { en: "any / some", vi: "nào / một vài" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "There ___ two printers on this floor.", options: ["is", "are"], answer: 1, explain: "two printers số nhiều → are." },
+      { kind: "mcq", prompt: "There ___ a problem with the projector.", options: ["is", "are"], answer: 0, explain: "a problem số ít → is." },
+      { kind: "mcq", prompt: "There aren't ___ chairs in room B.", options: ["some", "any"], answer: 1, explain: "Câu phủ định → any." },
+      { kind: "fill", prompt: "___ there a meeting room free now?", answers: ["is"], explain: "Câu hỏi số ít: Is there...?" },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["in", "There", "people", "team", "are", "my", "ten"], answer: "There are ten people in my team", explain: "There are + số nhiều." },
+      { kind: "listen", audio: "Room B is free, but there isn't a projector. There's a big screen.", prompt: "Phòng B có gì?", options: ["Máy chiếu", "Màn hình lớn", "Không có gì"], answer: 1, explain: "There's a big screen = có màn hình lớn." },
+    ],
+  },
+  {
+    id: "s1-u2-l1", stage: 1, unit: "Phối hợp công việc", title: "Can / Could: xin phép và nhờ giúp", minutes: 10, skill: "speaking",
+    goal: "Nhờ đồng nghiệp giúp và xin phép lịch sự.",
+    explain: [
+      { heading: "can = có thể", body: "can + động từ nguyên mẫu, không thêm s: She can speak Japanese. Phủ định: can't." },
+      { heading: "Nhờ lịch sự hơn", body: "Could you...? lịch sự hơn Can you...?. Ví dụ: Could you send me the file?" },
+      { heading: "Xin phép", body: "Can I / Could I + động từ? Could I leave a bit early today?" },
+    ],
+    examples: [
+      { en: "Could you send me the file, please?", vi: "Bạn gửi giúp mình file được không?" },
+      { en: "Can I borrow your charger?", vi: "Mình mượn sạc của bạn được không?" },
+      { en: "Sorry, I can't join the call at 3.", vi: "Xin lỗi, mình không tham gia cuộc gọi lúc 3 giờ được." },
+    ],
+    vocab: [
+      { en: "Could you...?", vi: "Bạn có thể... được không? (lịch sự)" },
+      { en: "send", vi: "gửi" },
+      { en: "borrow", vi: "mượn" },
+      { en: "join the call", vi: "tham gia cuộc gọi" },
+      { en: "a bit early", vi: "sớm một chút" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "She can ___ Japanese.", options: ["speaks", "speak", "speaking"], answer: 1, explain: "Sau can là động từ nguyên mẫu." },
+      { kind: "mcq", prompt: "Cách nhờ sếp lịch sự nhất:", options: ["Send me the file.", "Could you send me the file, please?", "You send file."], answer: 1, explain: "Could you... please? là cách lịch sự." },
+      { kind: "fill", prompt: "Sorry, I ___ join the meeting. I'm sick. (không thể)", answers: ["can't", "cannot", "can not"], explain: "can't = không thể." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["I", "leave", "Could", "early", "today"], answer: "Could I leave early today", explain: "Xin phép: Could I + động từ?" },
+      { kind: "listen", audio: "Could you check the numbers before the meeting, please?", prompt: "Người nói nhờ việc gì?", options: ["Kiểm tra số liệu", "Đặt phòng họp", "Gửi email"], answer: 0, explain: "check the numbers = kiểm tra số liệu." },
+      { kind: "mcq", prompt: "\"Borrow\" nghĩa là:", options: ["Cho mượn", "Mượn", "Mua"], answer: 1, explain: "borrow = mượn (của ai đó). lend = cho mượn." },
+    ],
+  },
+  {
+    id: "s1-u2-l2", stage: 1, unit: "Phối hợp công việc", title: "Quá khứ đơn: hôm qua bạn đã làm gì", minutes: 12, skill: "grammar",
+    goal: "Báo lại việc đã làm hôm qua hoặc tuần trước.",
+    explain: [
+      { heading: "Động từ có quy tắc", body: "Thêm -ed: work → worked, call → called, finish → finished. Tận cùng e chỉ thêm d: arrive → arrived." },
+      { heading: "Động từ bất quy tắc hay gặp", body: "go → went, send → sent, have → had, meet → met, write → wrote, make → made. Phải học thuộc dần." },
+      { heading: "Phủ định và câu hỏi", body: "Dùng did + động từ nguyên mẫu: I didn't send it. Did you call the client? (KHÔNG: Did you called ✗)" },
+    ],
+    examples: [
+      { en: "I sent the report yesterday.", vi: "Hôm qua mình đã gửi báo cáo." },
+      { en: "We met the client last week.", vi: "Tuần trước chúng mình đã gặp khách hàng." },
+      { en: "Did you finish the slides? — Not yet.", vi: "Bạn làm xong slide chưa? — Chưa." },
+    ],
+    vocab: [
+      { en: "yesterday", vi: "hôm qua" },
+      { en: "last week", vi: "tuần trước" },
+      { en: "sent (send)", vi: "đã gửi" },
+      { en: "met (meet)", vi: "đã gặp" },
+      { en: "not yet", vi: "chưa" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "I ___ the client yesterday.", options: ["call", "called", "calling"], answer: 1, explain: "yesterday → quá khứ: called." },
+      { kind: "fill", prompt: "We ___ (meet) the new manager last week.", answers: ["met"], explain: "meet → met (bất quy tắc)." },
+      { kind: "fill", prompt: "She ___ (send) the invoice on Monday.", answers: ["sent"], explain: "send → sent." },
+      { kind: "mcq", prompt: "Did you ___ the slides?", options: ["finished", "finish", "finishes"], answer: 1, explain: "Sau did → động từ nguyên mẫu." },
+      { kind: "order", prompt: "Sắp xếp thành câu phủ định", words: ["didn't", "I", "email", "the", "read"], answer: "I didn't read the email", explain: "didn't + động từ nguyên mẫu." },
+      { kind: "listen", audio: "Last Friday we had a meeting with the client and then I wrote the summary.", prompt: "Sau buổi họp người nói làm gì?", options: ["Viết bản tóm tắt", "Gọi điện cho sếp", "Về nhà"], answer: 0, explain: "wrote the summary = đã viết bản tóm tắt." },
+      { kind: "mcq", prompt: "Quá khứ của go là:", options: ["goed", "went", "gone"], answer: 1, explain: "go → went (gone là quá khứ phân từ)." },
+    ],
+  },
+];
+
+export const STAGE2: Lesson[] = [
+  {
+    id: "s2-u1-l1", stage: 2, unit: "Báo cáo tiến độ", title: "Hiện tại hoàn thành hay quá khứ đơn?", minutes: 15, skill: "grammar",
+    goal: "Báo tiến độ: việc đã xong, chưa xong, đã làm bao giờ.",
+    explain: [
+      { heading: "Cấu trúc", body: "have / has + quá khứ phân từ (V3): I have finished, She has sent." },
+      { heading: "Khác quá khứ đơn", body: "Quá khứ đơn có thời điểm cụ thể đã qua (yesterday, last week, in 2023). Hiện tại hoàn thành KHÔNG nói thời điểm, chỉ quan tâm kết quả bây giờ: I've finished the report (giờ nó xong rồi)." },
+      { heading: "Từ đi kèm", body: "already (rồi), yet (chưa, trong câu phủ định / hỏi), just (vừa mới), ever / never, since / for." },
+    ],
+    examples: [
+      { en: "I've already sent the proposal.", vi: "Mình đã gửi đề xuất rồi." },
+      { en: "Have you heard from the client yet?", vi: "Bạn có tin gì từ khách hàng chưa?" },
+      { en: "I sent it yesterday at 5.", vi: "Mình gửi nó hôm qua lúc 5 giờ." },
+      { en: "She has worked here for three years.", vi: "Cô ấy làm ở đây được ba năm rồi." },
+    ],
+    vocab: [
+      { en: "proposal", vi: "bản đề xuất" },
+      { en: "already", vi: "đã... rồi" },
+      { en: "yet", vi: "chưa (trong câu hỏi, phủ định)" },
+      { en: "hear from", vi: "nhận tin từ" },
+      { en: "progress", vi: "tiến độ" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "I ___ the report yesterday.", options: ["have finished", "finished"], answer: 1, explain: "yesterday là thời điểm cụ thể → quá khứ đơn." },
+      { kind: "mcq", prompt: "I ___ the report. You can check it now.", options: ["have finished", "finish"], answer: 0, explain: "Kết quả ở hiện tại, không nói thời điểm → hiện tại hoàn thành." },
+      { kind: "mcq", prompt: "Have you replied to the client ___?", options: ["already", "yet", "since"], answer: 1, explain: "Câu hỏi về việc chưa biết đã xảy ra → yet ở cuối câu." },
+      { kind: "fill", prompt: "She has worked here ___ 2021.", answers: ["since"], explain: "since + mốc thời gian, for + khoảng thời gian." },
+      { kind: "fill", prompt: "He has ___ (write) three proposals this month.", answers: ["written"], explain: "write → wrote → written." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["already", "I've", "the", "sent", "invoice"], answer: "I've already sent the invoice", explain: "already đứng giữa have và V3." },
+      { kind: "listen", audio: "We haven't received the payment yet, but the client has signed the contract.", prompt: "Điều gì ĐÃ xảy ra?", options: ["Khách đã thanh toán", "Khách đã ký hợp đồng", "Chưa có gì xảy ra"], answer: 1, explain: "has signed the contract = đã ký hợp đồng; haven't received payment = chưa nhận tiền." },
+    ],
+  },
+  {
+    id: "s2-u1-l2", stage: 2, unit: "Báo cáo tiến độ", title: "Email ngắn: dời lịch và hẹn việc", minutes: 15, skill: "writing",
+    goal: "Viết email dời lịch họp ngắn, rõ, lịch sự với will / going to.",
+    explain: [
+      { heading: "Khung email 4 dòng", body: "1) Chào: Hi Anna, 2) Lý do: I'm afraid I can't make it to our meeting on Tuesday. 3) Đề xuất: Could we move it to Thursday at 10? 4) Kết: Sorry for the inconvenience. Best regards, Lan" },
+      { heading: "will hay going to?", body: "going to: kế hoạch đã định trước (I'm going to visit the factory next week). will: quyết định ngay lúc nói, lời hứa (I'll send it tonight)." },
+      { heading: "Cụm lịch sự", body: "I'm afraid... (Rất tiếc...), Would it be possible to...? (Có thể... không?), Let me know if... (Báo mình nếu...)." },
+    ],
+    examples: [
+      { en: "I'm afraid I can't make it on Tuesday.", vi: "Rất tiếc mình không thể đến vào thứ Ba." },
+      { en: "Could we move the meeting to Thursday?", vi: "Mình dời họp sang thứ Năm được không?" },
+      { en: "I'll send you the agenda tonight.", vi: "Tối nay mình sẽ gửi chương trình họp." },
+      { en: "We're going to launch the app in May.", vi: "Chúng mình sẽ ra mắt app vào tháng Năm (đã lên kế hoạch)." },
+    ],
+    vocab: [
+      { en: "make it", vi: "đến được, kịp" },
+      { en: "move / reschedule", vi: "dời lịch" },
+      { en: "agenda", vi: "chương trình họp" },
+      { en: "inconvenience", vi: "sự bất tiện" },
+      { en: "Best regards", vi: "Trân trọng (cuối email)" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "The phone is ringing. — OK, I ___ answer it.", options: ["will", "am going to"], answer: 0, explain: "Quyết định ngay lúc nói → will." },
+      { kind: "mcq", prompt: "We ___ open a new office in Da Nang next year. It's in the plan.", options: ["will", "are going to"], answer: 1, explain: "Kế hoạch đã định → going to." },
+      { kind: "mcq", prompt: "Câu mở email dời lịch lịch sự:", options: ["I can't come. Change it.", "I'm afraid I can't make it to our meeting.", "Meeting no."], answer: 1, explain: "I'm afraid... là cách báo tin không vui lịch sự." },
+      { kind: "fill", prompt: "Sorry for the ___. (sự bất tiện)", answers: ["inconvenience"], explain: "Sorry for the inconvenience = xin lỗi vì sự bất tiện." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["move", "Could", "it", "we", "Thursday", "to"], answer: "Could we move it to Thursday", explain: "move sth to + ngày mới." },
+      { kind: "listen", audio: "Hi Anna, I'm afraid I can't make it on Tuesday. Could we meet on Thursday at ten instead?", prompt: "Lịch mới đề xuất là:", options: ["Thứ Ba, 10 giờ", "Thứ Năm, 10 giờ", "Thứ Năm, 2 giờ"], answer: 1, explain: "Thursday at ten = thứ Năm 10 giờ." },
+    ],
+  },
+  {
+    id: "s2-u2-l1", stage: 2, unit: "Số liệu và so sánh", title: "So sánh hơn và nhất khi nói về số liệu", minutes: 15, skill: "grammar",
+    goal: "So sánh doanh số, chi phí, kết quả giữa các tháng, các nhóm.",
+    explain: [
+      { heading: "Tính từ ngắn", body: "Thêm -er / -est: high → higher → the highest, low → lower → the lowest. big → bigger (gấp đôi phụ âm)." },
+      { heading: "Tính từ dài", body: "more / the most: expensive → more expensive → the most expensive." },
+      { heading: "Bất quy tắc", body: "good → better → the best, bad → worse → the worst. So sánh hơn dùng than: Sales in May were higher than in April." },
+      { heading: "Mức độ", body: "slightly (hơi), much / far (hơn nhiều): Costs were slightly lower. Q3 was much better than Q2." },
+    ],
+    examples: [
+      { en: "Sales in May were higher than in April.", vi: "Doanh số tháng Năm cao hơn tháng Tư." },
+      { en: "This is the most expensive option.", vi: "Đây là phương án đắt nhất." },
+      { en: "Our results were much better this quarter.", vi: "Kết quả quý này tốt hơn nhiều." },
+    ],
+    vocab: [
+      { en: "sales", vi: "doanh số" },
+      { en: "cost", vi: "chi phí" },
+      { en: "quarter", vi: "quý" },
+      { en: "slightly", vi: "hơi, một chút" },
+      { en: "option", vi: "phương án" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Sales in June were ___ than in May.", options: ["high", "higher", "highest"], answer: 1, explain: "So sánh hai tháng + than → higher." },
+      { kind: "mcq", prompt: "Plan C is the ___ option.", options: ["more expensive", "most expensive", "expensivest"], answer: 1, explain: "Tính từ dài, so sánh nhất → the most expensive." },
+      { kind: "fill", prompt: "Q3 was ___ than Q2. (good)", answers: ["better", "much better"], explain: "good → better." },
+      { kind: "fill", prompt: "That was the ___ month of the year. (bad)", answers: ["worst"], explain: "bad → worse → the worst." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["slightly", "Costs", "lower", "were", "month", "this"], answer: "Costs were slightly lower this month", explain: "slightly đứng trước tính từ so sánh." },
+      { kind: "listen", audio: "Team A sold two hundred units, team B sold three hundred, and team C sold only one hundred and fifty.", prompt: "Nhóm nào bán được nhiều nhất?", options: ["Nhóm A", "Nhóm B", "Nhóm C"], answer: 1, explain: "Team B: 300 là cao nhất (the highest)." },
+      { kind: "mcq", prompt: "\"Quarter\" trong báo cáo kinh doanh là:", options: ["Một phần tư giờ", "Quý (3 tháng)", "Khu phố"], answer: 1, explain: "quarter = quý." },
+    ],
+  },
+];

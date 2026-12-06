@@ -1,0 +1,29 @@
+import Link from "next/link";
+import Shell from "@/components/Shell";
+import { requireUser } from "@/lib/auth";
+import { countDue, openMistakes } from "@/lib/learning";
+
+export const dynamic = "force-dynamic";
+
+export default async function Practice() {
+  const u = await requireUser();
+  const items = [
+    { href: "/practice/speaking", icon: "🎙️", title: "Luyện Nói", desc: "Đọc to câu mẫu, máy nghe và chỉ ra từ chưa rõ." },
+    { href: "/practice/writing", icon: "✍️", title: "Luyện Viết", desc: "Viết theo đề, nhận band ước tính và gợi ý sửa." },
+    { href: "/review", icon: "🃏", title: "Ôn từ vựng", desc: `${countDue(u.id)} thẻ đến hạn hôm nay.` },
+    { href: "/mistakes", icon: "📕", title: "Sổ lỗi", desc: `${openMistakes(u.id, 100).length} lỗi cần luyện lại.` },
+  ];
+  return (
+    <Shell>
+      <h1>Luyện</h1>
+      <p className="muted small">Luyện thêm ngoài bài học chính. Mỗi lượt đều được tính vào chuỗi ngày.</p>
+      {items.map((it) => (
+        <Link key={it.href} href={it.href} className="card row" style={{ color: "inherit", display: "flex" }}>
+          <span style={{ fontSize: 30 }}>{it.icon}</span>
+          <span className="grow"><b>{it.title}</b><br /><span className="small muted">{it.desc}</span></span>
+          <span className="muted">›</span>
+        </Link>
+      ))}
+    </Shell>
+  );
+}

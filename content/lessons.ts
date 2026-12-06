@@ -1,0 +1,8 @@
+import type { Lesson } from "./types.ts";
+import { STAGE0 } from "./lessons-stage0.ts";
+import { STAGE1, STAGE2 } from "./lessons-stage1-2.ts";
+
+export const LESSONS: Lesson[] = [...STAGE0, ...STAGE1, ...STAGE2];
+
+export const lessonById = (id: string) => LESSONS.find((l) => l.id === id);
+export const lessonsOfStage = (stage: number) => LESSONS.filter((l) => l.stage === stage);

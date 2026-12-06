@@ -1,0 +1,120 @@
+import "server-only";
+import { DatabaseSync } from "node:sqlite";
+import fs from "node:fs";
+import path from "node:path";
+
+const SCHEMA = `
+PRAGMA journal_mode = WAL;
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  email TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  pass_hash TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  target_band REAL,
+  minutes_per_day INTEGER,
+  exam_date TEXT,
+  reminder_time TEXT,
+  stage INTEGER,
+  placed_at TEXT,
+  xp INTEGER NOT NULL DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS sessions (
+  token TEXT PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  expires_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS lesson_progress (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lesson_id TEXT NOT NULL,
+  best_score REAL NOT NULL DEFAULT 0,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  completed_at TEXT,
+  PRIMARY KEY (user_id, lesson_id)
+);
+CREATE TABLE IF NOT EXISTS activity (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  day TEXT NOT NULL,
+  xp INTEGER NOT NULL DEFAULT 0,
+  minutes INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, day)
+);
+CREATE TABLE IF NOT EXISTS cards (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  card_id TEXT NOT NULL,
+  front TEXT NOT NULL,
+  back TEXT NOT NULL,
+  example TEXT,
+  ease REAL NOT NULL DEFAULT 2.5,
+  interval INTEGER NOT NULL DEFAULT 0,
+  reps INTEGER NOT NULL DEFAULT 0,
+  lapses INTEGER NOT NULL DEFAULT 0,
+  due TEXT NOT NULL,
+  PRIMARY KEY (user_id, card_id)
+);
+CREATE TABLE IF NOT EXISTS mistakes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  source TEXT NOT NULL,
+  ex_index INTEGER NOT NULL,
+  user_answer TEXT,
+  times INTEGER NOT NULL DEFAULT 1,
+  resolved INTEGER NOT NULL DEFAULT 0,
+  last_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (user_id, source, ex_index)
+);
+CREATE TABLE IF NOT EXISTS stage_tests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  stage INTEGER NOT NULL,
+  score REAL NOT NULL,
+  passed INTEGER NOT NULL,
+  taken_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS placements (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  stage INTEGER NOT NULL,
+  detail TEXT NOT NULL,
+  taken_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS writings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  prompt_id TEXT NOT NULL,
+  text TEXT NOT NULL,
+  band_low REAL,
+  band_high REAL,
+  feedback TEXT,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS speakings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  sentence TEXT NOT NULL,
+  transcript TEXT,
+  score REAL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS idx_cards_due ON cards(user_id, due);
+CREATE INDEX IF NOT EXISTS idx_mistakes_user ON mistakes(user_id, resolved);
+`;
+
+const g = globalThis as unknown as { __db?: DatabaseSync };
+
+export function db(): DatabaseSync {
+  if (!g.__db) {
+    const file = process.env.DATABASE_PATH || path.join(process.cwd(), "data", "app.db");
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    const d = new DatabaseSync(file);
+    d.exec(SCHEMA);
+    g.__db = d;
+  }
+  return g.__db;
+}
+
+type P = string | number | null;
+export const one = <T>(sql: string, ...p: P[]) => db().prepare(sql).get(...p) as T | undefined;
+export const all = <T>(sql: string, ...p: P[]) => db().prepare(sql).all(...p) as T[];
+export const run = (sql: string, ...p: P[]) => db().prepare(sql).run(...p);

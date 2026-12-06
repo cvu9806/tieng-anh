@@ -1,0 +1,53 @@
+# Chặng · Web học tiếng Anh từ 0 đến IELTS 8.5+ (MVP)
+
+Bản MVP chạy được thật: nhiều người dùng, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ, kiểm tra cuối chặng, luyện Nói và Viết. Giao diện ưu tiên điện thoại (font Be Vietnam Pro, nền #F6F5F1, xanh #2449D8, cam #E07A2E).
+
+## Chạy thử
+
+Cần Node.js 22.13 trở lên (dùng SQLite có sẵn của Node, không cần cài cơ sở dữ liệu).
+
+```bash
+npm install
+npm run build
+npm start            # mở http://localhost:3000
+# hoặc khi phát triển: npm run dev
+npm test             # 7 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết
+```
+
+Biến môi trường (xem `.env.example`):
+
+| Biến | Ý nghĩa |
+|---|---|
+| `DATABASE_PATH` | File SQLite, mặc định `./data/app.db` |
+| `ANTHROPIC_API_KEY` | Không bắt buộc. Có thì chấm Viết bằng Claude, không có thì dùng bộ chấm sơ bộ theo quy tắc |
+| `ANTHROPIC_MODEL` | Mặc định `claude-opus-5-5` |
+| `INSECURE_COOKIES=1` | Chỉ dùng khi chạy `npm start` qua http không có https (thử trên máy) |
+
+## Cấu trúc
+
+```
+app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
+components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
+content/        nội dung học: 8 chặng, 13 bài mẫu chặng 0–2, ngân hàng câu xếp chặng, bài kiểm tra cuối chặng
+lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
+tests/          test logic (node --test)
+```
+
+Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Lesson` trong `content/types.ts`. Test `mọi bài tập trong nội dung đều có đáp án hợp lệ` sẽ bắt lỗi đáp án sai chỉ số hoặc câu sắp xếp không khớp.
+
+## Quy tắc chính
+
+- **Xếp chặng**: tự khai mức → câu hỏi thích ứng (đúng lên một mức, sai xuống một mức), tối đa 14 câu. Chặng = mức cao nhất có ít nhất 2 câu đúng ở mức đó trở lên, không cao hơn (mức nghe đúng cao nhất + 1).
+- **Mở khóa**: chặng hiện tại mở bài lần lượt; chặng trước mở hết để ôn; chặng sau khóa. Qua bài khi đúng từ 60%.
+- **Lên chặng**: kiểm tra cuối chặng đạt từ 70%. Có thể thi vượt trước khi học hết bài.
+- **Sổ lỗi**: mọi câu sai (bài học và kiểm tra) vào sổ; làm đúng một lần là gạch.
+- **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
+- **Chuỗi ngày**: tính theo giờ Việt Nam, ngày nào có điểm là có học.
+
+## Chưa làm trong MVP
+
+- Nội dung chặng 3–7 (mới có khung), bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
+- Chấm phát âm chi tiết và Speaking IELTS bằng AI (hiện so khớp từ bằng nhận dạng giọng của trình duyệt).
+- Thanh toán, hạn mức gói miễn phí (trang Gói và giá chỉ để giới thiệu).
+- Gửi nhắc học (email, Zalo), quên mật khẩu, đăng nhập Google, giới hạn số lần đăng nhập sai.
+- Trang quản trị nội dung, giáo viên chấm bài.

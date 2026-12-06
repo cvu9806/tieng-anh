@@ -1,0 +1,23 @@
+// Câu luyện Nói theo chặng (đọc to, trình duyệt nhận dạng và so khớp).
+export const SPEAKING: Record<number, string[]> = {
+  0: ["Hi, I'm Lan. Nice to meet you.", "I'm an engineer.", "I start work at eight thirty.", "The meeting is on Monday at nine.", "Does she work from home?", "My email is lan at abc dot com."],
+  1: ["I'm working on the sales report.", "Could you send me the file, please?", "There are ten people in my team.", "We met the client last week.", "Sorry, I can't join the call at three.", "Did you finish the slides?"],
+  2: ["I've already sent the proposal.", "Could we move the meeting to Thursday?", "Sales in May were higher than in April.", "I'm afraid I can't make it on Tuesday.", "She has worked here for three years.", "I'll send you the agenda tonight."],
+};
+
+export type WritingPrompt = { id: string; stage: number; title: string; task: string; minWords: number; tips: string[] };
+
+export const WRITING: WritingPrompt[] = [
+  { id: "w0-intro", stage: 0, title: "Giới thiệu bản thân", minWords: 30,
+    task: "Write 4–6 sentences to introduce yourself to a new team: your name, your job, your working hours and one thing you do every day.",
+    tips: ["Dùng I'm / I work in...", "Dùng hiện tại đơn cho thói quen", "Có ít nhất 1 từ tần suất (usually, always...)"] },
+  { id: "w1-yesterday", stage: 1, title: "Hôm qua bạn đã làm gì", minWords: 50,
+    task: "Write a short message to your manager about what you did yesterday at work and what you are working on today.",
+    tips: ["Quá khứ đơn cho hôm qua", "Hiện tại tiếp diễn cho việc đang làm", "Nối ý bằng and, then, but"] },
+  { id: "w2-reschedule", stage: 2, title: "Email dời lịch họp", minWords: 70,
+    task: "Write an email to a client. You can't attend the meeting on Tuesday. Explain why, suggest a new time, and say what you will send before the meeting.",
+    tips: ["Theo khung 4 phần: chào, lý do, đề xuất, kết", "I'm afraid... / Could we...?", "will cho lời hứa gửi tài liệu"] },
+  { id: "w4-task2", stage: 4, title: "IELTS Task 2 (mẫu)", minWords: 250,
+    task: "Some people believe that working from home is better for both employees and companies. To what extent do you agree or disagree?",
+    tips: ["Mở bài nêu rõ quan điểm", "2 đoạn thân bài, mỗi đoạn 1 ý chính + ví dụ", "Kết luận nhắc lại quan điểm"] },
+];
