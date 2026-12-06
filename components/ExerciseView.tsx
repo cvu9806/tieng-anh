@@ -2,17 +2,10 @@
 import { useEffect, useMemo, useState } from "react";
 import type { Exercise } from "@/content/types";
 import type { Answer } from "@/lib/grade";
+import { speakText } from "@/lib/client/voice";
 
 export function speak(text: string, rate = 0.9) {
-  if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = rate;
-  const v = window.speechSynthesis.getVoices().find((x) => x.lang.startsWith("en"));
-  if (v) u.voice = v;
-  window.speechSynthesis.speak(u);
-  return true;
+  return speakText(text, rate);
 }
 
 // Xáo trộn ổn định theo nội dung để server và client hiển thị giống nhau.

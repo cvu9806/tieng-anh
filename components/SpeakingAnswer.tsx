@@ -1,13 +1,11 @@
 "use client";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
+import { useDictation } from "./useDictation";
+import MicHelp from "./MicHelp";
 import { gradeSpeakingAnswer } from "@/app/actions";
 import type { SpeakingFeedback } from "@/lib/speakingFeedback";
 import { speak } from "./ExerciseView";
 import type { SpeakingQuestion } from "@/content/practice";
-
-type Rec = { start: () => void; stop: () => void; lang: string; interimResults: boolean; continuous: boolean;
-  onresult: ((e: { resultIndex: number; results: { isFinal: boolean; 0: { transcript: string } }[] & { length: number } }) => void) | null;
-  onerror: ((e: { error: string }) => void) | null; onend: (() => void) | null };
 
 const PART_TIP = {
   1: "Trả lời 2–3 câu: trả lời thẳng, nêu lý do, thêm ví dụ.",
@@ -20,52 +18,23 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
   const questions = all.filter((q) => q.part === part);
   const [qi, setQi] = useState(0);
   const [prep, setPrep] = useState<number | null>(null);
-  const [supported, setSupported] = useState<boolean | null>(null);
-  const [rec, setRec] = useState(false);
-  const [text, setText] = useState("");
-  const [secs, setSecs] = useState<number | null>(null);
+  const d = useDictation();
+  const { supported, text, setText, secs } = d;
+  const rec = d.recording;
   const [fb, setFb] = useState<SpeakingFeedback | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const r = useRef<Rec | null>(null);
-  const t0 = useRef(0);
-  const finalText = useRef("");
+  const begin = () => { setErr(null); setFb(null); d.start(); };
+  const stop = d.stop;
 
-  useEffect(() => {
-    const w = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
-    setSupported(!!(w.SpeechRecognition || w.webkitSpeechRecognition));
-  }, []);
-
-  const begin = () => {
-    const w = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
-    const R = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!R) return;
-    const x = new R();
-    x.lang = "en-US"; x.continuous = true; x.interimResults = true;
-    finalText.current = "";
-    x.onresult = (e) => {
-      let interim = "";
-      for (let i = e.resultIndex; i < e.results.length; i++) {
-        const tr = e.results[i][0].transcript;
-        if (e.results[i].isFinal) finalText.current += tr + " "; else interim += tr;
-      }
-      setText((finalText.current + interim).trim());
-    };
-    x.onerror = (e) => setErr(e.error === "not-allowed" ? "Bạn cần cho phép dùng micro." : "Máy chưa nghe rõ, thử lại nhé.");
-    x.onend = () => { setRec(false); setSecs((Date.now() - t0.current) / 1000); };
-    r.current = x; t0.current = Date.now();
-    setErr(null); setFb(null); setText(""); setRec(true);
-    x.start();
-  };
-  const stop = () => r.current?.stop();
   useEffect(() => {
     if (prep === null || prep <= 0) return;
     const id = setTimeout(() => setPrep(prep - 1), 1000);
     return () => clearTimeout(id);
   }, [prep]);
-  const choosePart = (p: 1 | 2 | 3) => { setPart(p); setQi(0); setText(""); setFb(null); setSecs(null); setErr(null); setPrep(null); };
+  const choosePart = (p: 1 | 2 | 3) => { setPart(p); setQi(0); d.reset(); setFb(null); setErr(null); setPrep(null); };
   const cur = questions[qi % questions.length];
-  const next = () => { setQi((qi + 1) % questions.length); setText(""); setFb(null); setSecs(null); setErr(null); setPrep(null); };
+  const next = () => { setQi((qi + 1) % questions.length); d.reset(); setFb(null); setErr(null); setPrep(null); };
 
   return (
     <div>
@@ -101,6 +70,7 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
           placeholder={supported === false ? "Trình duyệt này không nhận giọng nói. Bạn nói to rồi gõ lại câu trả lời ở đây." : "Lời bạn nói sẽ hiện ở đây. Có thể sửa nếu máy nghe nhầm."}
           onChange={(e) => setText(e.target.value)} />
       </div>
+      <MicHelp problem={d.problem} />
       {err && <div className="error" style={{ marginTop: 12 }}>{err}</div>}
       <button className="btn block" style={{ marginTop: 12 }} disabled={rec || pending || text.trim().split(/\s+/).length < 3}
         onClick={() => start(async () => { try { setFb(await gradeSpeakingAnswer(cur.id, text, secs)); } catch { setErr("Chưa chấm được, thử lại nhé."); } })}>

@@ -1,3 +1,4 @@
+import VoiceSettings from "@/components/VoiceSettings";
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import GoalsForm from "@/components/GoalsForm";
@@ -20,6 +21,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
       </form>
       <h2 style={{ marginTop: 20 }}>Mục tiêu</h2>
       <GoalsForm defaults={u} back="settings" stage={u.stage ?? 0} />
+      <div style={{ marginTop: 20 }}><VoiceSettings /></div>
       <h2 style={{ marginTop: 20 }}>Nhắc học</h2>
       <div className="card stack">
         <p className="small" style={{ marginBottom: 0 }}>Giờ nhắc hiện tại: <b>{u.reminder_time ?? "21:00"}</b> (đổi ở phần Mục tiêu bên trên).</p>

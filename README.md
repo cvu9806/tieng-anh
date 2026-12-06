@@ -1,6 +1,6 @@
 # Chặng · Web học tiếng Anh từ 0 đến IELTS 8.5+ (MVP)
 
-Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1, 2 có thẻ đề và 1 phút chuẩn bị, Part 3) và Viết (15 đề từ email công sở tới Task 2 band 8), kế hoạch học mỗi ngày theo số phút người học chọn, ngày đóng băng chuỗi, mục tiêu tuần, 12 huy hiệu, trang quản trị, 2 đề thi thử rút gọn đủ 4 kỹ năng có quy ra band (/mock).
+Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1, 2 có thẻ đề và 1 phút chuẩn bị, Part 3) và Viết (15 đề từ email công sở tới Task 2 band 8), kế hoạch học mỗi ngày theo số phút người học chọn, ngày đóng băng chuỗi, mục tiêu tuần, 12 huy hiệu, trang quản trị, 2 đề thi thử rút gọn đủ 4 kỹ năng có quy ra band (/mock), nghe chép chính tả (/practice/listening), chọn giọng đọc Mỹ/Anh và tốc độ.
 
 Đưa lên mạng: xem [DEPLOY.md](DEPLOY.md) (Railway). Giao diện ưu tiên điện thoại (font Be Vietnam Pro, nền #F6F5F1, xanh #2449D8, cam #E07A2E).
 
@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 16 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 18 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -28,12 +28,22 @@ Biến môi trường (xem `.env.example`):
 | `CRON_SECRET` | Bảo vệ `POST /api/cron/reminders` (gọi mỗi giờ để gửi email nhắc) |
 | `INSECURE_COOKIES=1` | Chỉ dùng khi chạy `npm start` qua http không có https (thử trên máy) |
 
+### Thử micro trên điện thoại
+
+Trình duyệt chỉ cho dùng micro trên trang https hoặc localhost. Mở `http://<IP máy tính>:3100` trên điện thoại thì micro bị chặn (app sẽ hiện hướng dẫn). Để thử trên điện thoại trong mạng nhà:
+
+```bash
+npm run dev:https     # https://<IP máy tính>:3100, chứng chỉ tự ký: bấm Nâng cao → Tiếp tục
+```
+
+Khi đưa web lên dịch vụ có https thì không cần bước này.
+
 ## Cấu trúc
 
 ```
 app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
 components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
-content/        nội dung học: 8 chặng, 41 bài mẫu đủ 8 chặng 0–7, 2 đề thi thử (content/mock.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
+content/        nội dung học: 8 chặng, 49 bài mẫu đủ 8 chặng 0–7, 2 đề thi thử (content/mock.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
 lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
 tests/          test logic (node --test)
 ```

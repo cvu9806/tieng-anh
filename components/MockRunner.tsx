@@ -9,6 +9,8 @@ import type { SpeakingFeedback } from "@/lib/speakingFeedback";
 import { finishMock, gradeMockSpeaking, gradeMockWriting, startMock, submitMockSection } from "@/app/mockActions";
 import ExerciseView, { speak } from "./ExerciseView";
 import { useDictation } from "./useDictation";
+import MicHelp from "./MicHelp";
+import { blocksMic } from "@/lib/client/mic";
 
 type Step = "intro" | "listening" | "reading" | "writing" | "speaking" | "done";
 type Sec = { correct: number; total: number; band: number; results: boolean[] };
@@ -155,7 +157,7 @@ export default function MockRunner({ mock, aiOn }: { mock: MockTest; aiOn: boole
       <div>
         {header("Nói", 4)}
         {mock.speaking.map((q, i) => (
-          <SpeakQ key={i} q={q} done={!!sFb[i]} pending={pending}
+          <SpeakQ key={i} idx={i} q={q} done={!!sFb[i]} pending={pending}
             onSubmit={(text, secs) => go(async () => {
               const fb = await gradeMockSpeaking(attemptId!, i, text, secs);
               setSFb((prev) => prev.map((x, k) => (k === i ? fb : x)));
@@ -247,8 +249,8 @@ function PartView({ part, listening, base, answers, onChange }: {
   );
 }
 
-function SpeakQ({ q, done, pending, onSubmit }: {
-  q: MockTest["speaking"][number]; done: boolean; pending: boolean; onSubmit: (text: string, secs: number | null) => void;
+function SpeakQ({ idx, q, done, pending, onSubmit }: {
+  idx: number; q: MockTest["speaking"][number]; done: boolean; pending: boolean; onSubmit: (text: string, secs: number | null) => void;
 }) {
   const d = useDictation();
   const [prep, setPrep] = useState<number | null>(null);
@@ -275,7 +277,7 @@ function SpeakQ({ q, done, pending, onSubmit }: {
           <textarea aria-label={`Câu trả lời Part ${q.part}`} value={d.text} onChange={(e) => d.setText(e.target.value)}
             placeholder={d.supported === false ? "Trình duyệt không nhận giọng nói. Nói to rồi gõ lại câu trả lời." : "Lời bạn nói hiện ở đây, có thể sửa."}
             style={{ marginTop: 10, minHeight: q.part === 2 ? 160 : 90 }} />
-          {d.err && <div className="error">{d.err}</div>}
+          {(idx === 0 || !blocksMic(d.problem)) && <MicHelp problem={d.problem} />}
           <button className="btn ghost block" style={{ marginTop: 8 }} disabled={pending || d.recording || n < 3} onClick={() => onSubmit(d.text, d.secs)}>Nộp câu này</button>
         </>
       )}

@@ -226,6 +226,13 @@ export async function saveSpeaking(sentence: string, transcript: string, score: 
   recordActivity(u.id, 3, 1);
 }
 
+export async function saveDictation(score: number) {
+  const u = await currentUser();
+  if (!u) return;
+  logDaily(u.id, "listen");
+  recordActivity(u.id, Math.max(0, Math.min(1, Number(score) || 0)) >= 0.8 ? 3 : 2, 1);
+}
+
 export async function updateProfile(fd: FormData) {
   const u = await requireUser();
   const name = String(fd.get("name") ?? "").trim();

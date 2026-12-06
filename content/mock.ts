@@ -24,11 +24,11 @@ export const MOCK_TESTS: MockTest[] = [
         title: "Part 1 · Đăng ký phòng gym",
         intro: "Bạn nghe cuộc gọi giữa nhân viên phòng gym và một khách hàng. Nghe tối đa 2 lần.",
         text:
-          "Good morning, City Fitness, this is Mark speaking. How can I help? " +
-          "Hi, I'd like to sign up for a membership. Sure. Can I have your surname, please? It's Tran, T R A N. Thank you. " +
+          "Mark: Good morning, City Fitness, this is Mark speaking. How can I help? " +
+          "Linh: Hi, I'd like to sign up for a membership. Mark: Sure. Can I have your surname, please? Linh: It's Tran, T R A N. Mark: Thank you. " +
           "We have two options. The standard membership is thirty-five dollars a month, and the premium one is fifty dollars, which includes the swimming pool. " +
-          "I'll take the standard one, I don't really swim. No problem. When would you like to start? Next Monday, if possible. That's fine. " +
-          "And how did you hear about us? A colleague recommended you, actually. Great. Please bring a photo ID when you come in, and we'll give you a free towel on your first visit.",
+          "Linh: I'll take the standard one, I don't really swim. Mark: No problem. When would you like to start? Linh: Next Monday, if possible. Mark: That's fine. " +
+          "And how did you hear about us? Linh: A colleague recommended you, actually. Mark: Great. Please bring a photo ID when you come in, and we'll give you a free towel on your first visit.",
         questions: [
           { kind: "fill", prompt: "Surname: ___", answers: ["Tran"], explain: "T R A N." },
           { kind: "mcq", prompt: "Gói khách chọn giá bao nhiêu mỗi tháng?", options: ["$35", "$50", "$15"], answer: 0, explain: "standard membership is thirty-five dollars." },

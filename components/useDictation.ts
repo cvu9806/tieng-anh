@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { blocksMic, micProblemFromError, micProblemNow, type MicProblem } from "@/lib/client/mic";
 
 type Rec = { start: () => void; stop: () => void; lang: string; interimResults: boolean; continuous: boolean;
   onresult: ((e: { resultIndex: number; results: { isFinal: boolean; 0: { transcript: string } }[] & { length: number } }) => void) | null;
@@ -12,14 +13,15 @@ export function useDictation() {
   const [recording, setRecording] = useState(false);
   const [text, setText] = useState("");
   const [secs, setSecs] = useState<number | null>(null);
-  const [err, setErr] = useState<string | null>(null);
+  const [problem, setProblem] = useState<MicProblem | null>(null);
   const r = useRef<Rec | null>(null);
   const t0 = useRef(0);
   const finalText = useRef("");
 
   useEffect(() => {
-    const w = window as unknown as W;
-    setSupported(!!(w.SpeechRecognition || w.webkitSpeechRecognition));
+    const p = micProblemNow();
+    setProblem(p);
+    setSupported(!blocksMic(p));
   }, []);
 
   const start = () => {
@@ -37,13 +39,17 @@ export function useDictation() {
       }
       setText((finalText.current + interim).trim());
     };
-    x.onerror = (e) => setErr(e.error === "not-allowed" ? "Bạn cần cho phép dùng micro." : "Máy chưa nghe rõ, thử lại nhé.");
+    x.onerror = (e) => {
+      const p = micProblemFromError(e.error);
+      setProblem(p);
+      if (blocksMic(p)) setSupported(false);
+    };
     x.onend = () => { setRecording(false); setSecs((Date.now() - t0.current) / 1000); };
     r.current = x; t0.current = Date.now();
-    setErr(null); setText(""); setSecs(null); setRecording(true);
-    x.start();
+    setProblem(null); setText(""); setSecs(null); setRecording(true);
+    try { x.start(); } catch { setRecording(false); setProblem("other"); }
   };
   const stop = () => r.current?.stop();
-  const reset = () => { setText(""); setSecs(null); setErr(null); };
-  return { supported, recording, text, setText, secs, err, start, stop, reset };
+  const reset = () => { setText(""); setSecs(null); setProblem((p) => (blocksMic(p) ? p : null)); };
+  return { supported, recording, text, setText, secs, problem, start, stop, reset };
 }

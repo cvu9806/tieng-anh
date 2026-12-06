@@ -210,3 +210,27 @@ test("đề thi thử hợp lệ", () => {
     assert.deepEqual(m.speaking.map((s) => s.part), [1, 2, 3]);
   }
 });
+
+import { splitTurns, chunk } from "../lib/client/voice.ts";
+import { dictationItems, dictationHints } from "../lib/dictation.ts";
+import { micProblemFromError, blocksMic } from "../lib/client/mic.ts";
+
+test("giọng đọc: tách hội thoại và chia câu dài", () => {
+  const t = splitTurns("Anna: Have you decided? Ben: Not yet. Anna: OK.");
+  assert.deepEqual(t.map((x) => x.speaker), ["Anna", "Ben", "Anna"]);
+  assert.equal(t[1].text, "Not yet.");
+  assert.equal(splitTurns("The meeting is at 9:30 today.").length, 1);
+  const long = "This is one sentence. ".repeat(20);
+  const parts = chunk(long, 100);
+  assert.ok(parts.length > 1 && parts.every((p) => p.length <= 110));
+  assert.equal(parts.join(" ").replace(/\s+/g, " ").trim(), long.trim());
+});
+
+test("nghe chép và micro", () => {
+  const items = dictationItems(LS, 1, ["Could you send me the file, please?"], 0);
+  assert.ok(items.length >= 5);
+  assert.ok(items.every((x) => !/[:→]/.test(x.en)));
+  assert.ok(dictationHints(["the", "worked"]).length >= 2);
+  assert.equal(micProblemFromError("audio-capture"), "no-mic");
+  assert.ok(blocksMic("insecure") && !blocksMic("no-speech"));
+});
