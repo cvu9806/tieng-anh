@@ -52,8 +52,14 @@ export async function gradeWritingAI(task: string, text: string, stage: number):
   }
 }
 
-/** Nhận xét câu trả lời Speaking Part 1 (dựa trên bản ghi lời nói, không chấm phát âm). */
-export async function gradeSpeakingAI(question: string, transcript: string, seconds: number | null): Promise<SpeakingFeedback | null> {
+const PART_NOTE = {
+  1: "Part 1 là câu hỏi về bản thân, câu trả lời tốt dài 2–3 câu.",
+  2: "Part 2 là thẻ đề, thí sinh nói 1–2 phút và nên đi qua đủ các gợi ý trên thẻ.",
+  3: "Part 3 là câu hỏi thảo luận trừu tượng, chấm khả năng lập luận, so sánh, suy đoán.",
+} as const;
+
+/** Nhận xét câu trả lời Speaking Part 1/2/3 (dựa trên bản ghi lời nói, không chấm phát âm). */
+export async function gradeSpeakingAI(question: string, transcript: string, seconds: number | null, part: 1 | 2 | 3 = 1): Promise<SpeakingFeedback | null> {
   if (!process.env.ANTHROPIC_API_KEY) return null;
   const client = new Anthropic();
   const schema = {
@@ -84,9 +90,9 @@ export async function gradeSpeakingAI(question: string, transcript: string, seco
       fallbacks: "default",
       output_config: { effort: "low", format: { type: "json_schema", schema } },
       system:
-        "Bạn là giám khảo IELTS Speaking, nhận xét câu trả lời Part 1 của người Việt đi làm. Bạn chỉ có bản ghi chữ do máy nhận dạng (có thể sai vài từ), nên KHÔNG chấm phát âm. " +
+        `Bạn là giám khảo IELTS Speaking, nhận xét câu trả lời Part ${part} của người Việt đi làm. Bạn chỉ có bản ghi chữ do máy nhận dạng (có thể sai vài từ), nên KHÔNG chấm phát âm. ${PART_NOTE[part]} ` +
         "Chấm Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, ước lượng band theo khoảng (bước 0.5). " +
-        "points: 3 tiêu chí, note bằng tiếng Việt, ngắn. suggestions: tối đa 3 gợi ý tiếng Việt, cụ thể. better: một câu trả lời mẫu tiếng Anh 2–3 câu, giữ ý của người học, ở mức cao hơn khoảng 1 band.",
+        "points: 3 tiêu chí, note bằng tiếng Việt, ngắn. suggestions: tối đa 3 gợi ý tiếng Việt, cụ thể. better: một câu trả lời mẫu tiếng Anh (Part 1: 2–3 câu, Part 2: khoảng 180 từ, Part 3: 4–6 câu), giữ ý của người học, ở mức cao hơn khoảng 1 band.",
       messages: [{ role: "user", content: `Câu hỏi: ${question}\nThời gian nói: ${seconds ?? "?"} giây\nBản ghi: ${transcript}` }],
     } as Parameters<typeof client.beta.messages.create>[0] & { stream?: false });
     if (res.stop_reason === "refusal") return null;

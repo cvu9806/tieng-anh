@@ -3,13 +3,23 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { gradeSpeakingAnswer } from "@/app/actions";
 import type { SpeakingFeedback } from "@/lib/speakingFeedback";
 import { speak } from "./ExerciseView";
+import type { SpeakingQuestion } from "@/content/practice";
 
 type Rec = { start: () => void; stop: () => void; lang: string; interimResults: boolean; continuous: boolean;
   onresult: ((e: { resultIndex: number; results: { isFinal: boolean; 0: { transcript: string } }[] & { length: number } }) => void) | null;
   onerror: ((e: { error: string }) => void) | null; onend: (() => void) | null };
 
-export default function SpeakingAnswer({ questions }: { questions: string[] }) {
+const PART_TIP = {
+  1: "Trả lời 2–3 câu: trả lời thẳng, nêu lý do, thêm ví dụ.",
+  2: "Có 1 phút chuẩn bị, rồi nói 1–2 phút. Đi qua lần lượt các gợi ý trên thẻ, đừng dừng trước khi hết ý.",
+  3: "Trả lời 4–6 câu: ý chính → lý do → ví dụ chung → so sánh hoặc dự đoán (That said, ...).",
+} as const;
+
+export default function SpeakingAnswer({ questions: all, defaultPart }: { questions: SpeakingQuestion[]; defaultPart: 1 | 2 | 3 }) {
+  const [part, setPart] = useState<1 | 2 | 3>(defaultPart);
+  const questions = all.filter((q) => q.part === part);
   const [qi, setQi] = useState(0);
+  const [prep, setPrep] = useState<number | null>(null);
   const [supported, setSupported] = useState<boolean | null>(null);
   const [rec, setRec] = useState(false);
   const [text, setText] = useState("");
@@ -48,15 +58,38 @@ export default function SpeakingAnswer({ questions }: { questions: string[] }) {
     x.start();
   };
   const stop = () => r.current?.stop();
-  const next = () => { setQi((qi + 1) % questions.length); setText(""); setFb(null); setSecs(null); setErr(null); };
+  useEffect(() => {
+    if (prep === null || prep <= 0) return;
+    const id = setTimeout(() => setPrep(prep - 1), 1000);
+    return () => clearTimeout(id);
+  }, [prep]);
+  const choosePart = (p: 1 | 2 | 3) => { setPart(p); setQi(0); setText(""); setFb(null); setSecs(null); setErr(null); setPrep(null); };
+  const cur = questions[qi % questions.length];
+  const next = () => { setQi((qi + 1) % questions.length); setText(""); setFb(null); setSecs(null); setErr(null); setPrep(null); };
 
   return (
     <div>
+      <div className="chips" style={{ marginBottom: 10 }}>
+        {([1, 2, 3] as const).map((p) => (
+          <button key={p} aria-pressed={part === p} className={`chip ${part === p ? "" : "grey"}`} style={{ border: 0, cursor: "pointer" }} onClick={() => choosePart(p)}>Part {p}</button>
+        ))}
+      </div>
       <div className="card">
-        <p className="tag">Speaking Part 1 · câu {qi + 1}/{questions.length}</p>
-        <p style={{ fontSize: 20, fontWeight: 600 }}>{questions[qi]}</p>
-        <button className="speak-btn" onClick={() => speak(questions[qi])}>▶ Nghe câu hỏi</button>
-        <p className="tiny muted" style={{ marginTop: 10, marginBottom: 0 }}>Trả lời 2–3 câu: trả lời thẳng, nêu lý do, thêm ví dụ.</p>
+        <p className="tag">Speaking Part {part} · câu {qi + 1}/{questions.length}</p>
+        <p style={{ fontSize: 20, fontWeight: 600 }}>{cur.q}</p>
+        {cur.cue && (
+          <>
+            <p className="small" style={{ marginBottom: 4 }}>You should say:</p>
+            <ul className="small" style={{ marginTop: 0, paddingLeft: 18 }}>{cur.cue.map((c) => <li key={c}>{c}</li>)}</ul>
+          </>
+        )}
+        <button className="speak-btn" onClick={() => speak(cur.cue ? `${cur.q} You should say: ${cur.cue.join(", ")}.` : cur.q)}>▶ Nghe câu hỏi</button>
+        {part === 2 && (
+          prep === null
+            ? <button className="btn ghost block" style={{ marginTop: 10 }} onClick={() => setPrep(60)}>⏱ Bắt đầu 1 phút chuẩn bị</button>
+            : <p className="small" style={{ marginTop: 10, marginBottom: 0, fontWeight: 600 }}>{prep > 0 ? `Chuẩn bị: còn ${prep} giây. Ghi nhanh 1 từ khóa cho mỗi gợi ý.` : "Hết giờ chuẩn bị. Bấm ghi âm và nói 1–2 phút."}</p>
+        )}
+        <p className="tiny muted" style={{ marginTop: 10, marginBottom: 0 }}>{PART_TIP[part]}</p>
       </div>
       {supported !== false && (
         rec
@@ -64,13 +97,13 @@ export default function SpeakingAnswer({ questions }: { questions: string[] }) {
           : <button className="btn block" style={{ marginTop: 12, minHeight: 64 }} onClick={begin}>🎙️ Bấm và trả lời</button>
       )}
       <div className="card" style={{ padding: 10 }}>
-        <textarea aria-label="Câu trả lời" style={{ minHeight: 110, border: 0 }} value={text}
+        <textarea aria-label="Câu trả lời" style={{ minHeight: part === 2 ? 200 : 110, border: 0 }} value={text}
           placeholder={supported === false ? "Trình duyệt này không nhận giọng nói. Bạn nói to rồi gõ lại câu trả lời ở đây." : "Lời bạn nói sẽ hiện ở đây. Có thể sửa nếu máy nghe nhầm."}
           onChange={(e) => setText(e.target.value)} />
       </div>
       {err && <div className="error" style={{ marginTop: 12 }}>{err}</div>}
       <button className="btn block" style={{ marginTop: 12 }} disabled={rec || pending || text.trim().split(/\s+/).length < 3}
-        onClick={() => start(async () => { try { setFb(await gradeSpeakingAnswer(qi, text, secs)); } catch { setErr("Chưa chấm được, thử lại nhé."); } })}>
+        onClick={() => start(async () => { try { setFb(await gradeSpeakingAnswer(cur.id, text, secs)); } catch { setErr("Chưa chấm được, thử lại nhé."); } })}>
         {pending ? "Đang nhận xét..." : "Nhận xét câu trả lời"}
       </button>
       {fb && (

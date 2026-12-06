@@ -1,0 +1,243 @@
+import type { Lesson } from "./types.ts";
+
+export const STAGE6: Lesson[] = [
+  {
+    id: "s6-u1-l1", stage: 6, unit: "Writing Task 2 nâng cao", title: "Discuss both views: lập luận cân bằng, có giữ ý", minutes: 18, skill: "writing",
+    goal: "Viết dạng 'Discuss both views and give your opinion' với hai phía rõ ràng và ngôn ngữ thận trọng (hedging) của band 7+.",
+    explain: [
+      { heading: "Ba việc phải làm", body: "Đề 'Discuss both views and give your own opinion' có 3 yêu cầu: trình bày quan điểm A, quan điểm B, và ý kiến của bạn. Thiếu một trong ba là Task Response khó vượt 6.0. Nêu ý kiến ngay từ mở bài, không để đến kết bài mới nói." },
+      { heading: "Bố cục gọn", body: "Mở bài: paraphrase + 'While some argue X, I believe Y'. Thân bài 1: phía bạn không chọn, viết công bằng. Thân bài 2: phía bạn chọn, kèm lý do mạnh hơn. Kết bài: tóm lại và nhắc ý kiến." },
+      { heading: "Hedging: nói có chừng mực", body: "Band 7+ tránh khẳng định tuyệt đối khi không chắc. Thay 'Social media makes teenagers depressed' bằng 'Heavy social media use may contribute to anxiety among some teenagers'. Từ hay dùng: tend to, arguably, to some extent, may/might, it could be argued that." },
+      { heading: "Tránh từ tuyệt đối", body: "always, never, everyone, all, prove dễ bị coi là khái quát quá đà. Dùng often, rarely, many people, most, suggest thay thế khi phù hợp." },
+    ],
+    examples: [
+      { en: "While some argue that university should be free for all, I believe a partial fee is fairer.", vi: "Dù một số người cho rằng đại học nên miễn phí cho mọi người, tôi tin rằng thu một phần học phí thì công bằng hơn." },
+      { en: "It could be argued that tourism damages local culture.", vi: "Có thể lập luận rằng du lịch làm tổn hại văn hóa địa phương." },
+      { en: "Young people tend to adopt new technology more quickly.", vi: "Người trẻ thường có xu hướng tiếp nhận công nghệ mới nhanh hơn." },
+    ],
+    vocab: [
+      { en: "arguably", vi: "có thể cho rằng" },
+      { en: "to some extent", vi: "ở một mức độ nào đó" },
+      { en: "tend to", vi: "có xu hướng" },
+      { en: "contribute to", vi: "góp phần gây ra" },
+      { en: "proponents / opponents", vi: "người ủng hộ / người phản đối" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Đề 'Discuss both views and give your opinion' cần:", options: ["Chỉ ý kiến của bạn", "Hai quan điểm và ý kiến của bạn", "Hai quan điểm, không cần ý kiến"], answer: 1, explain: "Đủ 3 phần: A, B, ý kiến của bạn." },
+      { kind: "mcq", prompt: "Câu nào thận trọng, hợp văn học thuật hơn?", options: ["Video games make children violent.", "Violent video games may increase aggression in some children.", "All video games are bad."], answer: 1, explain: "may + some = hedging, tránh khái quát." },
+      { kind: "fill", prompt: "Older workers ___ to be more loyal to their employers. (có xu hướng)", answers: ["tend"], explain: "tend to + V." },
+      { kind: "mcq", prompt: "Nên nêu ý kiến của bạn ở đâu?", options: ["Chỉ ở kết bài", "Ở mở bài và nhắc lại ở kết bài", "Không cần nêu"], answer: 1, explain: "Quan điểm rõ từ đầu và nhất quán." },
+      { kind: "mcq", prompt: "Từ nên tránh khi không có số liệu chắc chắn:", options: ["often", "always", "many"], answer: 1, explain: "always là khẳng định tuyệt đối." },
+      { kind: "fill", prompt: "___ of the policy say it will create jobs. (người ủng hộ, số nhiều)", answers: ["proponents", "supporters"], explain: "proponents of + N." },
+      { kind: "order", prompt: "Sắp xếp thành câu hedging", words: ["could", "It", "argued", "be", "that"], answer: "It could be argued that", explain: "Mẫu mở đầu một lập luận mà không khẳng định tuyệt đối." },
+    ],
+  },
+  {
+    id: "s6-u1-l2", stage: 6, unit: "Writing Task 2 nâng cao", title: "Cấu trúc câu phức: đảo ngữ, câu chẻ, mệnh đề phân từ", minutes: 16, skill: "grammar",
+    goal: "Dùng chính xác 3 cấu trúc giúp Grammatical Range lên 7+: đảo ngữ, câu chẻ và mệnh đề phân từ.",
+    explain: [
+      { heading: "Đảo ngữ sau từ phủ định", body: "Khi câu mở bằng Not only, Rarely, Seldom, Never, Only when..., trợ động từ đứng trước chủ ngữ: 'Not only does remote work save time, but it also cuts costs.' 'Rarely do employees complain about flexible hours.' Dùng 1–2 lần trong bài là đủ, lạm dụng sẽ thiếu tự nhiên." },
+      { heading: "Câu chẻ để nhấn mạnh", body: "What + mệnh đề + is/was...: 'What matters most is the quality of teaching.' It is/was ... that ...: 'It is the lack of funding that causes the problem.'" },
+      { heading: "Mệnh đề phân từ", body: "Rút gọn hai câu cùng chủ ngữ. Chủ động dùng V-ing: 'Living in the city, young people have more job options.' Bị động dùng V3: 'Built in 1900, the bridge is still used today.' Chủ ngữ của mệnh đề chính phải là người/vật làm hành động, nếu không sẽ thành lỗi 'dangling'." },
+    ],
+    examples: [
+      { en: "Not only does exercise improve health, but it also reduces stress.", vi: "Tập thể dục không chỉ cải thiện sức khỏe mà còn giảm căng thẳng." },
+      { en: "What employers value most is the ability to learn quickly.", vi: "Điều nhà tuyển dụng coi trọng nhất là khả năng học nhanh." },
+      { en: "Having finished the report, she sent it to the director.", vi: "Làm xong báo cáo, cô ấy gửi cho giám đốc." },
+    ],
+    vocab: [
+      { en: "inversion", vi: "đảo ngữ" },
+      { en: "cleft sentence", vi: "câu chẻ" },
+      { en: "participle clause", vi: "mệnh đề phân từ" },
+      { en: "seldom", vi: "hiếm khi" },
+      { en: "value (v)", vi: "coi trọng" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Not only ___ the cost, but it also saves time.", options: ["it reduces", "does it reduce", "it does reduce"], answer: 1, explain: "Not only + trợ động từ + chủ ngữ + V." },
+      { kind: "mcq", prompt: "Rarely ___ such a strong result.", options: ["we have seen", "have we seen", "we saw"], answer: 1, explain: "Rarely + have + we + V3." },
+      { kind: "fill", prompt: "___ matters most is consistency. (câu chẻ, 1 từ)", answers: ["what"], explain: "What + mệnh đề + is..." },
+      { kind: "mcq", prompt: "___ in 1990, the company now employs 5,000 people.", options: ["Founding", "Founded", "Having founded"], answer: 1, explain: "Công ty ĐƯỢC thành lập → bị động → V3." },
+      { kind: "mcq", prompt: "Câu nào sai (dangling)?", options: ["Walking to work, I saw an accident.", "Walking to work, an accident happened.", "Having read the report, the manager agreed."], answer: 1, explain: "'an accident' không thể 'walking to work'." },
+      { kind: "fill", prompt: "It is the lack of funding ___ causes the problem. (câu chẻ)", answers: ["that", "which"], explain: "It is ... that ..." },
+      { kind: "order", prompt: "Sắp xếp thành câu đảo ngữ", words: ["Seldom", "complain", "do", "customers"], answer: "Seldom do customers complain", explain: "Seldom + do + chủ ngữ + V." },
+    ],
+  },
+  {
+    id: "s6-u2-l1", stage: 6, unit: "Speaking và Listening", title: "Speaking Part 3: mở rộng câu trả lời trừu tượng", minutes: 15, skill: "speaking",
+    goal: "Trả lời câu hỏi Part 3 dài 4–6 câu: nêu ý, giải thích, so sánh và suy đoán.",
+    explain: [
+      { heading: "Part 3 khác Part 1", body: "Part 1 hỏi về bạn. Part 3 hỏi về xã hội, xu hướng, nguyên nhân, tương lai: 'Why do young people change jobs more often today?' Giám khảo muốn nghe bạn lập luận, không kể chuyện cá nhân dài." },
+      { heading: "Khung ARES", body: "Answer (trả lời thẳng) → Reason (vì sao) → Example (ví dụ chung, có thể là xã hội Việt Nam) → Speculate/Summary (dự đoán tương lai hoặc kết). Ví dụ: 'I think it's mainly about salary. Companies rarely give big raises, so switching is the fastest way to earn more. In Vietnam, for example, tech workers often move every two years. That said, this might change as firms improve benefits.'" },
+      { heading: "Mua thời gian tự nhiên", body: "Không im lặng. Dùng: 'That's an interesting question. I've never really thought about it, but...' / 'It's hard to say for sure, but I suppose...'" },
+      { heading: "So sánh quá khứ và hiện tại", body: "Câu hỏi Part 3 hay cần so sánh: 'Compared to our parents' generation, people today...' / 'Whereas in the past..., nowadays...'" },
+    ],
+    examples: [
+      { en: "It's hard to say for sure, but I suppose people value flexibility more than they used to.", vi: "Khó nói chắc, nhưng tôi đoán người ta coi trọng sự linh hoạt hơn trước." },
+      { en: "Whereas our parents stayed in one company for life, young people today change jobs every few years.", vi: "Trong khi bố mẹ ta làm ở một công ty cả đời, người trẻ ngày nay đổi việc vài năm một lần." },
+      { en: "That said, this trend might slow down if companies offer better benefits.", vi: "Dù vậy, xu hướng này có thể chậm lại nếu công ty có phúc lợi tốt hơn." },
+    ],
+    vocab: [
+      { en: "that said", vi: "dù vậy" },
+      { en: "whereas", vi: "trong khi (đối lập)" },
+      { en: "I suppose", vi: "tôi đoán là" },
+      { en: "compared to", vi: "so với" },
+      { en: "in the long run", vi: "về lâu dài" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu hỏi nào là Part 3?", options: ["Do you like your job?", "Why do some people prefer working for large companies?", "Where do you live?"], answer: 1, explain: "Part 3 hỏi chung về xã hội, nguyên nhân." },
+      { kind: "mcq", prompt: "Thứ tự khung ARES:", options: ["Ví dụ → Trả lời → Lý do", "Trả lời → Lý do → Ví dụ → Dự đoán/kết", "Lý do → Kết → Trả lời"], answer: 1, explain: "Answer, Reason, Example, Speculate." },
+      { kind: "fill", prompt: "___ in the past people wrote letters, nowadays they send messages. (trong khi)", answers: ["whereas", "while"], explain: "Whereas/While nối hai ý đối lập." },
+      { kind: "mcq", prompt: "Cách mua thời gian tự nhiên nhất:", options: ["Ừm... (im lặng 5 giây)", "That's an interesting question. I've never really thought about it, but...", "I don't know."], answer: 1, explain: "Vừa có thời gian nghĩ vừa giữ độ trôi chảy." },
+      { kind: "fill", prompt: "That ___, it may change in the future. (dù vậy)", answers: ["said"], explain: "That said = dù vậy." },
+      { kind: "listen", audio: "I think it's mainly about salary. Companies rarely give big raises, so switching jobs is the fastest way to earn more. That said, this might change as firms improve benefits.", prompt: "Người nói dự đoán gì cho tương lai?", options: ["Lương sẽ giảm", "Xu hướng đổi việc có thể thay đổi nếu phúc lợi tốt hơn", "Người trẻ sẽ không đổi việc nữa"], answer: 1, explain: "this might change as firms improve benefits." },
+    ],
+  },
+  {
+    id: "s6-u2-l2", stage: 6, unit: "Speaking và Listening", title: "Listening Section 4: theo dõi bài giảng và điền tóm tắt", minutes: 15, skill: "listening",
+    goal: "Bám theo bài giảng dài nhờ từ báo hiệu (signposting) và điền đúng chỗ trống trong bản tóm tắt.",
+    explain: [
+      { heading: "Section 4 là bài giảng", body: "Một người nói liên tục khoảng 5 phút, không có nghỉ giữa chừng, về chủ đề học thuật. Câu hỏi thường là điền vào ghi chú (note completion) và theo đúng thứ tự bài nói." },
+      { heading: "Từ báo hiệu", body: "Người giảng báo trước ý mới: 'Let's move on to...', 'Another key factor is...', 'What's surprising is...', 'To sum up...'. Nghe thấy các từ này là biết sắp tới câu hỏi tiếp theo." },
+      { heading: "Đọc trước và đoán loại từ", body: "Trước khi nghe, xem mỗi chỗ trống cần danh từ, số hay tính từ, và có giới hạn số từ không (NO MORE THAN TWO WORDS). Đáp án thường là từ trong bài nói, nhưng câu trong đề đã được paraphrase." },
+    ],
+    examples: [
+      { en: "Let's move on to the second cause, which is soil erosion.", vi: "Chúng ta chuyển sang nguyên nhân thứ hai, đó là xói mòn đất." },
+      { en: "What's surprising is that bees can recognise human faces.", vi: "Điều đáng ngạc nhiên là ong có thể nhận ra khuôn mặt người." },
+    ],
+    vocab: [
+      { en: "signposting", vi: "từ báo hiệu chuyển ý" },
+      { en: "erosion", vi: "sự xói mòn" },
+      { en: "factor", vi: "yếu tố" },
+      { en: "to sum up", vi: "tóm lại" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "'Let's move on to...' báo hiệu điều gì?", options: ["Kết thúc bài", "Chuyển sang ý mới", "Đưa ví dụ"], answer: 1, explain: "move on to = chuyển sang." },
+      { kind: "listen", audio: "Let's move on to the second cause of desert growth, which is overgrazing by cattle and goats.", prompt: "Nguyên nhân thứ hai là gì?", options: ["Khai thác rừng", "Chăn thả gia súc quá mức", "Biến đổi khí hậu"], answer: 1, explain: "overgrazing = chăn thả quá mức." },
+      { kind: "listen", audio: "What's surprising is that honeybees can be trained to recognise human faces, using the same method we use for familiar objects.", prompt: "Điều đáng ngạc nhiên về ong mật là gì?", options: ["Chúng sống rất lâu", "Chúng có thể nhận ra mặt người", "Chúng nghe được giọng người"], answer: 1, explain: "recognise human faces." },
+      { kind: "listen", audio: "Roughly seventy percent of the city's water is lost through old pipes before it reaches homes.", prompt: "Điền: About ___% of water is lost through old pipes.", options: ["17", "70", "7"], answer: 1, explain: "seventy percent = 70." },
+      { kind: "mcq", prompt: "Đề ghi 'NO MORE THAN TWO WORDS'. Đáp án nào hợp lệ?", options: ["the local farmers", "local farmers", "farmers who live locally"], answer: 1, explain: "Tối đa 2 từ: 'local farmers'." },
+      { kind: "fill", prompt: "To ___ up, three factors explain the decline. (tóm lại)", answers: ["sum"], explain: "To sum up." },
+    ],
+  },
+];
+
+export const STAGE7: Lesson[] = [
+  {
+    id: "s7-u1-l1", stage: 7, unit: "Writing band 8", title: "Mạch lạc band 8: quy chiếu thay vì từ nối", minutes: 18, skill: "writing",
+    goal: "Liên kết ý bằng quy chiếu (this, such, the former...) và câu chủ đề, không lạm dụng Moreover/Furthermore.",
+    explain: [
+      { heading: "Lạm dụng từ nối là dấu hiệu band 6", body: "Bài mở mỗi câu bằng Firstly, Moreover, Furthermore, In addition bị chấm Coherence and Cohesion 6: 'cohesive devices are used mechanically'. Band 8 dùng từ nối ít hơn, nhưng chính xác." },
+      { heading: "Quy chiếu nối câu", body: "Nhắc lại ý câu trước bằng đại từ hoặc danh từ tóm tắt: 'Many cities have introduced congestion charges. This policy has reduced traffic by 20%.' 'Such measures...', 'This trend...', 'The former / the latter...'." },
+      { heading: "Danh từ tóm tắt", body: "Gói cả ý trước vào một danh từ: 'Prices rose sharply. This increase...' / 'Some workers refuse to retrain. This reluctance...'. Cách này vừa nối câu vừa tránh lặp từ." },
+      { heading: "Một đoạn một ý", body: "Mỗi đoạn thân bài chỉ phát triển một ý trung tâm, câu sau giải thích câu trước. Band 8 yêu cầu 'paragraphing is skilfully managed'." },
+    ],
+    examples: [
+      { en: "Many firms now allow four-day weeks. This shift has improved staff retention.", vi: "Nhiều công ty cho làm 4 ngày/tuần. Sự thay đổi này cải thiện khả năng giữ nhân viên." },
+      { en: "Some prefer trains, others planes. The former is greener; the latter is faster.", vi: "Người thích tàu, người thích máy bay. Cái trước xanh hơn, cái sau nhanh hơn." },
+      { en: "Such measures, however, are costly to enforce.", vi: "Tuy nhiên, những biện pháp như vậy tốn kém để thực thi." },
+    ],
+    vocab: [
+      { en: "the former / the latter", vi: "cái trước / cái sau" },
+      { en: "such measures", vi: "những biện pháp như vậy" },
+      { en: "reluctance", vi: "sự miễn cưỡng" },
+      { en: "retention", vi: "sự giữ chân (nhân viên, khách)" },
+      { en: "enforce", vi: "thực thi" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Đoạn nào có dấu hiệu band 6 về Cohesion?", options: ["Câu nối bằng 'This policy...', 'Such measures...'", "Mỗi câu đều bắt đầu bằng Moreover/Furthermore", "Mỗi đoạn một ý chính"], answer: 1, explain: "Dùng từ nối máy móc." },
+      { kind: "fill", prompt: "Prices rose sharply in 2022. This ___ hurt low-income families. (sự tăng)", answers: ["increase", "rise"], explain: "Danh từ tóm tắt: This increase / This rise." },
+      { kind: "mcq", prompt: "Cars and bikes: the ___ pollutes more, the latter is healthier.", options: ["latter", "former", "first one"], answer: 1, explain: "former = cái nhắc trước (cars)." },
+      { kind: "fill", prompt: "Some staff refuse to learn new software. This ___ slows down projects. (sự miễn cưỡng)", answers: ["reluctance"], explain: "reluctance (n)." },
+      { kind: "mcq", prompt: "Cách nối nào tự nhiên nhất?", options: ["Cities banned cars. Moreover, furthermore, air improved.", "Cities banned cars. As a result of this ban, air quality improved.", "Cities banned cars. Air. Improved."], answer: 1, explain: "Quy chiếu 'this ban' nối ý chính xác." },
+      { kind: "order", prompt: "Sắp xếp thành câu", words: ["measures", "Such", "costly", "are"], answer: "Such measures are costly", explain: "Such + danh từ nhắc lại các biện pháp vừa nêu." },
+    ],
+  },
+  {
+    id: "s7-u1-l2", stage: 7, unit: "Writing band 8", title: "Từ vựng chính xác: ít gặp, đúng sắc thái, không lỗi", minutes: 16, skill: "vocab",
+    goal: "Tránh lỗi từ vựng khiến bài kẹt ở 7: dạng từ, danh từ không đếm được, sắc thái và văn phong.",
+    explain: [
+      { heading: "Band 8 = ít lỗi, không phải nhiều từ khó", body: "Mô tả band 8 Lexical Resource: 'uses uncommon items skilfully, with occasional inaccuracies'. Một từ khó dùng sai sắc thái làm hại nhiều hơn một từ thường dùng đúng." },
+      { heading: "Danh từ không đếm được", body: "research, evidence, advice, information, equipment, knowledge không thêm -s và không dùng 'a'. Sai: 'many researches', 'an evidence'. Đúng: 'much research', 'a piece of evidence', 'studies'." },
+      { heading: "Sắc thái", body: "Gần nghĩa nhưng khác sắc thái: 'cause' (trung tính) / 'trigger' (gây ra đột ngột) / 'fuel' (làm trầm trọng thêm). 'Increase' / 'surge' (tăng vọt) / 'creep up' (tăng từ từ). Chọn đúng sắc thái là dấu hiệu band 8." },
+      { heading: "Văn phong học thuật", body: "Tránh từ khẩu ngữ trong Writing: 'a lot of' → 'a great deal of / numerous', 'get better' → 'improve', 'kids' → 'children', 'think about' → 'consider'." },
+    ],
+    examples: [
+      { en: "Recent research suggests that sleep affects memory.", vi: "Nghiên cứu gần đây cho thấy giấc ngủ ảnh hưởng tới trí nhớ." },
+      { en: "Rising rents have fuelled public anger.", vi: "Giá thuê nhà tăng đã làm cơn giận dư luận thêm trầm trọng." },
+      { en: "There is little evidence that the policy works.", vi: "Có rất ít bằng chứng cho thấy chính sách hiệu quả." },
+    ],
+    vocab: [
+      { en: "fuel (v)", vi: "làm trầm trọng thêm" },
+      { en: "trigger (v)", vi: "châm ngòi, gây ra" },
+      { en: "surge", vi: "tăng vọt" },
+      { en: "a great deal of", vi: "rất nhiều (không đếm được)" },
+      { en: "numerous", vi: "nhiều (đếm được)" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu nào đúng?", options: ["Many researches show this.", "Much research shows this.", "A research show this."], answer: 1, explain: "research không đếm được." },
+      { kind: "mcq", prompt: "Câu nào hợp văn phong Writing?", options: ["Kids use a lot of phones.", "Children spend a great deal of time on smartphones.", "Kids are on phones loads."], answer: 1, explain: "Children, a great deal of: văn phong học thuật." },
+      { kind: "mcq", prompt: "The announcement ___ a sudden sell-off in the market. (gây ra đột ngột)", options: ["triggered", "crept", "increased"], answer: 0, explain: "trigger = châm ngòi, gây ra đột ngột." },
+      { kind: "fill", prompt: "There is little ___ that the drug works. (bằng chứng)", answers: ["evidence"], explain: "evidence không đếm được, không thêm -s." },
+      { kind: "mcq", prompt: "Demand ___ during the holiday, doubling in a week.", options: ["crept up", "surged", "stayed"], answer: 1, explain: "Gấp đôi trong một tuần = tăng vọt = surged." },
+      { kind: "fill", prompt: "The government should ___ the long-term effects. (xem xét, văn phong trang trọng)", answers: ["consider"], explain: "consider thay cho think about." },
+      { kind: "mcq", prompt: "Câu nào đúng?", options: ["She gave me an advice.", "She gave me some advice.", "She gave me advices."], answer: 1, explain: "advice không đếm được: some advice / a piece of advice." },
+    ],
+  },
+  {
+    id: "s7-u2-l1", stage: 7, unit: "Reading và Speaking band 8", title: "Yes / No / Not Given: quan điểm tác giả và từ hạn định", minutes: 16, skill: "reading",
+    goal: "Phân biệt chính xác YES, NO, NOT GIVEN khi câu hỏi xoay quanh quan điểm tác giả và các từ như some, all, may, only.",
+    explain: [
+      { heading: "Khác True/False/Not Given", body: "YES/NO/NOT GIVEN hỏi về QUAN ĐIỂM của tác giả, không phải sự thật. 'The writer believes...' Tìm dấu hiệu thái độ: unfortunately, surprisingly, it is clear that, arguably, misguided." },
+      { heading: "Từ hạn định quyết định đáp án", body: "Bài: 'Some experts doubt the method.' Câu: 'Experts doubt the method.' → NO hoặc NOT GIVEN tùy ý, thường là NO nếu câu hỏi ngụ ý tất cả. Để ý: some/all, may/will, often/always, only, mainly." },
+      { heading: "NO khác NOT GIVEN", body: "NO: bài nói ngược lại. NOT GIVEN: bài không nói tới, hoặc chỉ nói một nửa (ví dụ có nhắc chủ đề nhưng không đánh giá). Không dùng hiểu biết của bạn để suy ra." },
+    ],
+    examples: [
+      { en: "Bài: 'The scheme, while popular, has done little to cut emissions.' Câu: 'The writer thinks the scheme has been effective.' → NO", vi: "'done little' = gần như không hiệu quả, ngược với câu hỏi." },
+      { en: "Bài: 'The scheme was launched in 2019.' Câu: 'The writer thinks the scheme was launched too late.' → NOT GIVEN", vi: "Bài chỉ nói năm, không đánh giá sớm hay muộn." },
+    ],
+    vocab: [
+      { en: "misguided", vi: "sai lầm, lệch hướng" },
+      { en: "do little to", vi: "gần như không giúp được gì để" },
+      { en: "qualifier", vi: "từ hạn định (some, may...)" },
+      { en: "sceptical", vi: "hoài nghi" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Bài: 'This approach is, in my view, deeply misguided.' Câu: 'The writer supports the approach.'", options: ["YES", "NO", "NOT GIVEN"], answer: 1, explain: "misguided = sai lầm → không ủng hộ." },
+      { kind: "mcq", prompt: "Bài: 'The project was completed in 2018.' Câu: 'The writer believes the project was too expensive.'", options: ["YES", "NO", "NOT GIVEN"], answer: 2, explain: "Không có đánh giá về chi phí." },
+      { kind: "mcq", prompt: "Bài: 'Remote work may suit some employees.' Câu: 'The writer claims remote work suits all employees.'", options: ["YES", "NO", "NOT GIVEN"], answer: 1, explain: "may + some ≠ all." },
+      { kind: "mcq", prompt: "Bài: 'Surprisingly, the cheaper model outperformed the premium one.' Câu: 'The writer did not expect the cheaper model to perform better.'", options: ["YES", "NO", "NOT GIVEN"], answer: 0, explain: "Surprisingly = không ngờ tới." },
+      { kind: "mcq", prompt: "Bài: 'The scheme has done little to reduce traffic.' Câu: 'The writer thinks the scheme has greatly reduced traffic.'", options: ["YES", "NO", "NOT GIVEN"], answer: 1, explain: "done little = gần như không." },
+      { kind: "fill", prompt: "Many scientists remain ___ about the claim. (hoài nghi)", answers: ["sceptical", "skeptical"], explain: "sceptical (Anh) / skeptical (Mỹ)." },
+    ],
+  },
+  {
+    id: "s7-u2-l2", stage: 7, unit: "Reading và Speaking band 8", title: "Speaking band 8: thành ngữ tự nhiên và tự sửa lỗi", minutes: 15, skill: "speaking",
+    goal: "Nói trôi chảy như người dùng thành thạo: dùng thành ngữ đúng chỗ, diễn đạt lại khi thiếu từ, tự sửa lỗi tự nhiên.",
+    explain: [
+      { heading: "Thành ngữ: ít mà đúng", body: "Band 8 'uses idiomatic language naturally'. Một hai cụm đúng ngữ cảnh là đủ: 'It's a double-edged sword', 'I'm not a big fan of...', 'It took me a while to get the hang of it'. Tránh thành ngữ cổ kiểu 'It's raining cats and dogs', giám khảo biết là học thuộc." },
+      { heading: "Diễn đạt lại khi quên từ", body: "Quên từ 'commute'? Đừng dừng. Nói: 'the time I spend travelling to work, you know, the daily journey'. Đây là kỹ năng paraphrase, được tính điểm Fluency và Lexical Resource." },
+      { heading: "Tự sửa lỗi tự nhiên", body: "Sai thì sửa nhanh: 'I go, sorry, I went there last year.' Tự sửa ngắn gọn cho thấy bạn kiểm soát ngữ pháp. Đừng sửa mọi lỗi nhỏ đến mức ngắt quãng." },
+      { heading: "Từ đệm tự nhiên", body: "Thay 'Ừm' bằng: 'Well...', 'Actually...', 'To be fair...', 'I mean...'. Dùng vừa phải, không lặp lại mỗi câu." },
+    ],
+    examples: [
+      { en: "Social media is a double-edged sword: it connects people but also spreads misinformation.", vi: "Mạng xã hội là con dao hai lưỡi: kết nối mọi người nhưng cũng lan truyền tin sai." },
+      { en: "It took me a while to get the hang of driving in Hanoi.", vi: "Tôi mất một thời gian mới quen lái xe ở Hà Nội." },
+      { en: "I go, sorry, I went there twice last year.", vi: "Tôi đi, xin lỗi, tôi đã đến đó hai lần năm ngoái." },
+    ],
+    vocab: [
+      { en: "a double-edged sword", vi: "con dao hai lưỡi" },
+      { en: "get the hang of", vi: "quen tay, nắm được cách làm" },
+      { en: "not a big fan of", vi: "không thích lắm" },
+      { en: "to be fair", vi: "công bằng mà nói" },
+      { en: "off the top of my head", vi: "nghĩ ngay lúc này (chưa kỹ)" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Thành ngữ nào tự nhiên trong Speaking hiện đại?", options: ["It's raining cats and dogs.", "It took me a while to get the hang of it.", "Every cloud has a silver lining, as my grandfather's grandfather said."], answer: 1, explain: "get the hang of: tự nhiên, phổ biến." },
+      { kind: "fill", prompt: "Working from home is a double-___ sword. (con dao hai lưỡi)", answers: ["edged"], explain: "a double-edged sword." },
+      { kind: "mcq", prompt: "Quên từ 'commute', bạn nên:", options: ["Dừng lại im lặng", "Nói 'the daily journey to work'", "Chuyển sang tiếng Việt"], answer: 1, explain: "Diễn đạt lại để giữ độ trôi chảy." },
+      { kind: "mcq", prompt: "Tự sửa lỗi nào tự nhiên nhất?", options: ["'I go, sorry, I went there last year.'", "'I go... no... wait... I goed... I went...'", "Không bao giờ sửa"], answer: 0, explain: "Sửa nhanh, gọn." },
+      { kind: "fill", prompt: "Off the ___ of my head, I'd say about fifty. (nghĩ ngay lúc này)", answers: ["top"], explain: "off the top of my head." },
+      { kind: "listen", audio: "To be fair, I'm not a big fan of online meetings, but they've saved me hours of commuting every week.", prompt: "Thái độ người nói với họp online?", options: ["Rất thích", "Không thích lắm nhưng thừa nhận lợi ích", "Hoàn toàn phản đối"], answer: 1, explain: "not a big fan of... but they've saved me hours." },
+    ],
+  },
+];

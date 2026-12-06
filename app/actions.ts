@@ -21,7 +21,7 @@ import type { Grade } from "@/lib/srs";
 import { gradeWritingHeuristic, type WritingFeedback } from "@/lib/writingHeuristic";
 import { gradeSpeakingAI, gradeWritingAI } from "@/lib/writingAI";
 import { speakingHeuristic, type SpeakingFeedback } from "@/lib/speakingFeedback";
-import { SPEAKING_QUESTIONS } from "@/content/practice";
+import { speakingQuestion } from "@/content/practice";
 
 export type FormState = { error?: string; email?: string; name?: string } | undefined;
 
@@ -239,14 +239,15 @@ export async function setEmailReminders(fd: FormData) {
   redirect("/settings?saved=1");
 }
 
-export async function gradeSpeakingAnswer(qIndex: number, transcript: string, seconds: number | null): Promise<SpeakingFeedback> {
+export async function gradeSpeakingAnswer(qId: string, transcript: string, seconds: number | null): Promise<SpeakingFeedback> {
   const u = await requireUser();
-  const q = SPEAKING_QUESTIONS[qIndex];
-  if (!q) throw new Error("Không có câu hỏi này");
-  const clean = transcript.slice(0, 2000);
+  const sq = speakingQuestion(qId);
+  if (!sq) throw new Error("Không có câu hỏi này");
+  const q = sq.cue ? `${sq.q} You should say: ${sq.cue.join("; ")}.` : sq.q;
+  const clean = transcript.slice(0, 3000);
   const secs = seconds && seconds > 0 && seconds < 600 ? Math.round(seconds) : null;
-  const fb = (await gradeSpeakingAI(q, clean, secs)) ?? speakingHeuristic(clean, secs);
-  run("INSERT INTO speakings (user_id, sentence, transcript, score) VALUES (?, ?, ?, ?)", u.id, q, clean, fb.bandLow / 9);
+  const fb = (await gradeSpeakingAI(q, clean, secs, sq.part)) ?? speakingHeuristic(clean, secs, sq.part);
+  run("INSERT INTO speakings (user_id, sentence, transcript, score) VALUES (?, ?, ?, ?)", u.id, sq.q, clean, fb.bandLow / 9);
   logDaily(u.id, "speak");
   recordActivity(u.id, 8, 2);
   return fb;

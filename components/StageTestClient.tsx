@@ -39,7 +39,7 @@ export default function StageTestClient({
             <p style={{ fontSize: 44, margin: 0 }}>{r.passed ? "🏆" : "📚"}</p>
             <h1 style={r.passed ? { color: "#fff" } : undefined}>{Math.round(r.score * 100)}%</h1>
             <p className="muted" style={{ marginBottom: 0 }}>
-              {r.promoted ? `Chúc mừng! Bạn đã lên ${nextName}.` : r.passed ? "Đạt yêu cầu." : `Cần ${passPct}% để đạt. Các câu sai đã vào Sổ lỗi để bạn luyện lại.`}
+              {r.promoted ? `Chúc mừng! Bạn đã lên ${nextName}.` : r.passed ? (stage === 7 ? "Bạn đã hoàn thành chặng cuối của lộ trình. Hãy luyện đề thi thử đủ 4 kỹ năng và đăng ký thi thật." : "Đạt yêu cầu.") : `Cần ${passPct}% để đạt. Các câu sai đã vào Sổ lỗi để bạn luyện lại.`}
             </p>
           </div>
           <div className="card">

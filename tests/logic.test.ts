@@ -101,6 +101,30 @@ test("nhận xét Speaking sơ bộ", () => {
   const good = speakingHeuristic("Yes, definitely. I really enjoy my job because every day is different. For example, last week I organised a product launch for a new client in Hanoi.", 12);
   assert.ok(good.bandLow > poor.bandLow);
   assert.ok(good.points.find((p) => p.name === "Có lý do")?.ok);
+  // Part 2 cần dài hơn nhiều: câu trả lời Part 1 tốt vẫn bị nhắc thiếu độ dài.
+  const p2 = speakingHeuristic("Yes, definitely. I really enjoy my job because every day is different. For example, last week I organised a product launch for a new client in Hanoi.", 12, 2);
+  assert.equal(p2.points.find((p) => p.name === "Độ dài")?.ok, false);
+  assert.ok(p2.suggestions.some((x) => x.includes("thẻ đề")));
+  const p3 = speakingHeuristic("I think it is mainly about money, because companies rarely give big raises, so switching is the fastest way to earn more. For example, many engineers in Hanoi move every two years. Whereas our parents stayed in one company for life, young people today value growth. That said, this might change if firms offer better benefits in the long run.", 25, 3);
+  assert.ok(p3.points.find((p) => p.name === "Câu phức, so sánh")?.ok);
+  assert.ok(p3.bandLow > 5.5 && p3.bandHigh <= 7);
+});
+
+import { SPEAKING, SPEAKING_QUESTIONS, WRITING } from "../content/practice.ts";
+import { STAGE_TESTS as ST } from "../content/stageTests.ts";
+import { LESSONS as LS } from "../content/lessons.ts";
+
+test("nội dung phủ đủ 8 chặng", () => {
+  for (let st = 0; st <= 7; st++) {
+    assert.ok(LS.some((l) => l.stage === st), `chặng ${st} có bài học`);
+    assert.ok((ST[st] ?? []).length >= 8, `chặng ${st} có kiểm tra cuối chặng`);
+    assert.ok((SPEAKING[st] ?? []).length > 0, `chặng ${st} có câu Nói mẫu`);
+  }
+  for (const st of [5, 6, 7]) assert.ok(WRITING.some((w) => w.stage === st), `chặng ${st} có đề Viết`);
+  const ids = SPEAKING_QUESTIONS.map((q) => q.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const part of [1, 2, 3]) assert.ok(SPEAKING_QUESTIONS.some((q) => q.part === part));
+  assert.ok(SPEAKING_QUESTIONS.filter((q) => q.part === 2).every((q) => (q.cue ?? []).length >= 3));
 });
 
 test("ước tính thời gian lộ trình", () => {
