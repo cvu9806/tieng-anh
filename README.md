@@ -1,6 +1,6 @@
 # Chặng · Web học tiếng Anh từ 0 đến IELTS 8.5+ (MVP)
 
-Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1) và Viết.
+Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1) và Viết, kế hoạch học mỗi ngày theo số phút người học chọn, ngày đóng băng chuỗi, mục tiêu tuần, 12 huy hiệu, trang quản trị.
 
 Đưa lên mạng: xem [DEPLOY.md](DEPLOY.md) (Railway). Giao diện ưu tiên điện thoại (font Be Vietnam Pro, nền #F6F5F1, xanh #2449D8, cam #E07A2E).
 
@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 9 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình
+npm test             # 13 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -33,7 +33,7 @@ Biến môi trường (xem `.env.example`):
 ```
 app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
 components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
-content/        nội dung học: 8 chặng, 21 bài mẫu chặng 0–4, ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–4
+content/        nội dung học: 8 chặng, 25 bài mẫu chặng 0–5, ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–5
 lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
 tests/          test logic (node --test)
 ```
@@ -45,13 +45,16 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 - **Xếp chặng**: tự khai mức → câu hỏi thích ứng (đúng lên một mức, sai xuống một mức), tối đa 14 câu. Chặng = mức cao nhất có ít nhất 2 câu đúng ở mức đó trở lên, không cao hơn (mức nghe đúng cao nhất + 1).
 - **Mở khóa**: chặng hiện tại mở bài lần lượt; chặng trước mở hết để ôn; chặng sau khóa. Qua bài khi đúng từ 60%.
 - **Lên chặng**: kiểm tra cuối chặng đạt từ 70%. Có thể thi vượt trước khi học hết bài.
-- **Sổ lỗi**: mọi câu sai (bài học và kiểm tra) vào sổ; làm đúng một lần là gạch.
+- **Sổ lỗi**: mọi câu sai (bài học và kiểm tra) vào sổ, quay lại ngày mai rồi 3 ngày sau; đúng 2 lần cách quãng mới gạch. Làm sai thì về lại từ đầu.
+- **Kế hoạch hôm nay**: ôn thẻ đến hạn (tối đa 20) → lỗi đến hạn (tối đa 3) → bài mới hoặc kiểm tra cuối chặng → Viết (mỗi tuần một bài) → Nói, cắt theo số phút/ngày.
+- **Giữ chân**: lỡ đúng 1 ngày thì tự dùng thẻ đóng băng để giữ chuỗi; mỗi 7 ngày chuỗi được thêm 1 thẻ (giữ tối đa 2). Mục tiêu 6 ngày/tuần. 12 huy hiệu.
+- **Quản trị**: `/admin` cho email trong `ADMIN_EMAILS` (phân cách bằng dấu phẩy): người dùng, tỉ lệ quay lại ngày 1/7/30, phễu, bài khó nhất, câu sai nhiều nhất.
 - **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
 - **Chuỗi ngày**: tính theo giờ Việt Nam, ngày nào có điểm là có học.
 
 ## Chưa làm trong MVP
 
-- Nội dung chặng 5–7 (mới có khung), bài mẫu mỗi chặng còn ít; bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
+- Nội dung chặng 6–7 (mới có khung), bài mẫu mỗi chặng còn ít; bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
 - Chấm phát âm chi tiết (cần dịch vụ chấm phát âm riêng). Nhận xét Nói hiện dựa trên bản ghi chữ.
 - Thanh toán, hạn mức gói miễn phí (trang Gói và giá chỉ để giới thiệu).
 - Nhắc qua Zalo hoặc thông báo đẩy, đăng nhập Google.

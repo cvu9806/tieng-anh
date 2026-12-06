@@ -2,7 +2,7 @@ import { dayOf } from "@/lib/dates";
 
 const DOW = ["CN", "T2", "T3", "T4", "T5", "T6", "T7"];
 
-export default function WeekDots({ days }: { days: { day: string; xp: number }[] }) {
+export default function WeekDots({ days }: { days: { day: string; xp: number; frozen?: boolean }[] }) {
   const today = dayOf();
   return (
     <div className="week">
@@ -12,7 +12,8 @@ export default function WeekDots({ days }: { days: { day: string; xp: number }[]
         return (
           <div key={d.day} className="d">
             {DOW[dow]}
-            <div className={`dot${on ? " on" : ""}${d.day === today ? " today" : ""}`}>{on ? "✓" : ""}</div>
+            <div className={`dot${on ? " on" : ""}${d.frozen && !on ? " frozen" : ""}${d.day === today ? " today" : ""}`}
+              title={d.frozen && !on ? "Đã dùng thẻ đóng băng" : undefined}>{on ? "✓" : d.frozen ? "❄" : ""}</div>
           </div>
         );
       })}

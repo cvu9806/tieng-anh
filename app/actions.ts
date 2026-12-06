@@ -15,7 +15,7 @@ import { lessonById } from "@/content/lessons";
 import { PASS_RATE, STAGE_TESTS } from "@/content/stageTests";
 import { WRITING } from "@/content/practice";
 import {
-  completeLesson, exercisesOf, lessonStatuses, recordActivity, recordMistakes, resolveMistake, reviewCard,
+  completeLesson, exercisesOf, lessonStatuses, logDaily, markAchievementsSeen, recordActivity, recordMistakes, resolveMistake, reviewCard,
 } from "@/lib/learning";
 import type { Grade } from "@/lib/srs";
 import { gradeWritingHeuristic, type WritingFeedback } from "@/lib/writingHeuristic";
@@ -194,13 +194,13 @@ export async function gradeCard(cardId: string, grade: Grade) {
 export async function retryMistake(id: number, answer: Answer) {
   const u = await requireUser();
   const m = one<{ source: string; ex_index: number }>("SELECT source, ex_index FROM mistakes WHERE id = ? AND user_id = ?", id, u.id);
-  if (!m) return { correct: false };
+  if (!m) return { correct: false, resolved: false, nextDays: 1 };
   const ex = exercisesOf(m.source)[m.ex_index];
-  if (!ex) return { correct: false };
+  if (!ex) return { correct: false, resolved: false, nextDays: 1 };
   const correct = isCorrect(ex, answer);
-  resolveMistake(u.id, id, correct);
+  const nx = resolveMistake(u.id, id, correct);
   // Không revalidate ở đây: giữ thẻ trên màn hình để người học thấy phản hồi.
-  return { correct };
+  return { correct, resolved: !!nx?.resolved, nextDays: nx?.dueInDays ?? 1 };
 }
 
 // ---------- Luyện Viết, Nói ----------
@@ -212,6 +212,7 @@ export async function submitWriting(promptId: string, text: string): Promise<Wri
   const fb = (await gradeWritingAI(p.task, clean, u.stage ?? 0)) ?? gradeWritingHeuristic(clean, p.minWords);
   run("INSERT INTO writings (user_id, prompt_id, text, band_low, band_high, feedback) VALUES (?, ?, ?, ?, ?, ?)",
     u.id, promptId, clean, fb.bandLow, fb.bandHigh, JSON.stringify(fb));
+  logDaily(u.id, "write");
   recordActivity(u.id, 25, 15);
   return fb;
 }
@@ -221,6 +222,7 @@ export async function saveSpeaking(sentence: string, transcript: string, score: 
   if (!u) return;
   run("INSERT INTO speakings (user_id, sentence, transcript, score) VALUES (?, ?, ?, ?)",
     u.id, sentence.slice(0, 300), transcript.slice(0, 300), Math.max(0, Math.min(1, score)));
+  logDaily(u.id, "speak");
   recordActivity(u.id, 3, 1);
 }
 
@@ -245,6 +247,12 @@ export async function gradeSpeakingAnswer(qIndex: number, transcript: string, se
   const secs = seconds && seconds > 0 && seconds < 600 ? Math.round(seconds) : null;
   const fb = (await gradeSpeakingAI(q, clean, secs)) ?? speakingHeuristic(clean, secs);
   run("INSERT INTO speakings (user_id, sentence, transcript, score) VALUES (?, ?, ?, ?)", u.id, q, clean, fb.bandLow / 9);
+  logDaily(u.id, "speak");
   recordActivity(u.id, 8, 2);
   return fb;
+}
+
+export async function seenAchievements() {
+  const u = await requireUser();
+  markAchievementsSeen(u.id);
 }

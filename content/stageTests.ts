@@ -64,4 +64,16 @@ export const STAGE_TESTS: Record<number, Exercise[]> = {
     { kind: "listen", audio: "To be honest, I don't cook very often because I work late, but at weekends I try to make something simple like noodle soup.", prompt: "Người nói nấu ăn khi nào?", options: ["Mỗi tối", "Cuối tuần", "Không bao giờ"], answer: 1, explain: "at weekends I try to make something simple." },
     { kind: "listen", audio: "The number of visitors increased steadily from twenty thousand in 2015 to forty thousand in 2020.", prompt: "Số khách năm 2020 là bao nhiêu?", options: ["20.000", "40.000", "14.000"], answer: 1, explain: "forty thousand in 2020." },
   ],
+  5: [
+    { kind: "mcq", prompt: "Mở bài Task 2 cần:", options: ["Chép đề", "Viết lại đề và nêu quan điểm", "Kể chuyện"], answer: 1, explain: "Paraphrase + quan điểm." },
+    { kind: "mcq", prompt: "Pollution ___ a serious threat to public health.", options: ["makes", "poses", "does"], answer: 1, explain: "pose a threat." },
+    { kind: "mcq", prompt: "The government should take ___ to reduce waste.", options: ["measures", "measurements", "meters"], answer: 0, explain: "take measures." },
+    { kind: "mcq", prompt: "Câu tự nhiên nhất:", options: ["The benefits outweigh the drawbacks.", "The benefits overweight the drawbacks.", "The benefits weigh out the drawbacks."], answer: 0, explain: "outweigh." },
+    { kind: "fill", prompt: "Campaigns can raise ___ of the issue. (nhận thức)", answers: ["awareness"], explain: "raise awareness." },
+    { kind: "mcq", prompt: "Đoạn: 'Night shifts pay more. Yet research links them to poor sleep, heart disease and higher accident rates.' Tiêu đề:", options: ["Higher pay for night work", "The health risks of night shifts", "How to sleep better"], answer: 1, explain: "Ý chính sau 'Yet': rủi ro sức khỏe." },
+    { kind: "mcq", prompt: "Part 2: bạn có bao lâu để chuẩn bị?", options: ["30 giây", "1 phút", "2 phút"], answer: 1, explain: "1 phút chuẩn bị, nói 1–2 phút." },
+    { kind: "fill", prompt: "___ then, I have practised every day. (Từ đó)", answers: ["since"], explain: "Since then." },
+    { kind: "listen", audio: "Admittedly, online learning lacks face-to-face contact. However, its flexibility makes it the only realistic option for many working adults.", prompt: "Quan điểm của người nói về học online?", options: ["Phản đối", "Ủng hộ, dù thừa nhận có nhược điểm", "Không có ý kiến"], answer: 1, explain: "Admittedly... However... → nhượng bộ rồi ủng hộ." },
+    { kind: "listen", audio: "The main reason I support a four-day week is that rested employees tend to make fewer costly mistakes.", prompt: "Lý do chính người nói ủng hộ tuần làm 4 ngày?", options: ["Lương cao hơn", "Nhân viên nghỉ ngơi đủ thì ít mắc lỗi", "Tiết kiệm điện"], answer: 1, explain: "rested employees... make fewer costly mistakes." },
+  ],
 };

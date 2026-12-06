@@ -113,3 +113,45 @@ test("ước tính thời gian lộ trình", () => {
   assert.equal(humanDuration(26), "6 tháng");
   assert.equal(humanDuration(156), "3 năm");
 });
+
+import { nextMistake } from "../lib/mistakeSrs.ts";
+import { dayToFreeze, freezeReward } from "../lib/freeze.ts";
+import { buildPlan } from "../lib/dailyPlan.ts";
+import { earned } from "../lib/achievements.ts";
+
+test("lịch ôn lỗi", () => {
+  const w = nextMistake({ correctStreak: 1 }, false);
+  assert.deepEqual([w.correctStreak, w.dueInDays, w.resolved], [0, 1, false]);
+  const c1 = nextMistake({ correctStreak: 0 }, true);
+  assert.deepEqual([c1.correctStreak, c1.dueInDays, c1.resolved], [1, 3, false]);
+  assert.equal(nextMistake({ correctStreak: 1 }, true).resolved, true);
+});
+
+test("thẻ đóng băng chuỗi", () => {
+  const t = "2026-12-07";
+  assert.equal(dayToFreeze(new Set(["2026-12-05"]), t, 1), "2026-12-06");
+  assert.equal(dayToFreeze(new Set(["2026-12-05"]), t, 0), null);
+  assert.equal(dayToFreeze(new Set(["2026-12-06"]), t, 1), null);
+  assert.equal(dayToFreeze(new Set(["2026-12-04"]), t, 1), null); // nghỉ 2 ngày thì không cứu
+  assert.equal(freezeReward(6, 7), 1);
+  assert.equal(freezeReward(7, 8), 0);
+});
+
+test("kế hoạch hôm nay", () => {
+  const base = { goalMinutes: 15, dueCards: 12, reviewedToday: 0, dueMistakes: 2, mistakesToday: 0,
+    nextLesson: { id: "x", title: "Bài X", minutes: 10 }, lessonsToday: 0, stage: 1, speakToday: 0, writeThisWeek: 1, stageTestReady: null };
+  const p = buildPlan(base);
+  assert.deepEqual(p.map((x) => x.key), ["review", "mistakes", "lesson"]);
+  assert.ok(p.every((x) => !x.done));
+  const p2 = buildPlan({ ...base, goalMinutes: 60, writeThisWeek: 0 });
+  assert.deepEqual(p2.map((x) => x.key), ["review", "mistakes", "lesson", "write", "speak"]);
+  const done = buildPlan({ ...base, dueCards: 0, reviewedToday: 12, dueMistakes: 0, mistakesToday: 2, lessonsToday: 1 });
+  assert.ok(done.filter((x) => x.key !== "speak").every((x) => x.done));
+  const five = buildPlan({ ...base, goalMinutes: 5, dueCards: 0, dueMistakes: 0 });
+  assert.deepEqual(five.map((x) => x.key), ["lesson"]); // không có ôn thì vẫn có bài mới
+});
+
+test("huy hiệu", () => {
+  const s = { lessons: 1, streak: 7, cards: 10, matureCards: 0, mistakesFixed: 0, stageUps: 0, writings: 0, speakings: 0, activeDays: 7 };
+  assert.deepEqual(earned(s).sort(), ["first_lesson", "streak_3", "streak_7"].sort());
+});

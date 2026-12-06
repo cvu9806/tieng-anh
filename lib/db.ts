@@ -110,6 +110,25 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count INTEGER NOT NULL,
   window_start INTEGER NOT NULL
 );
+CREATE TABLE IF NOT EXISTS daily_log (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  day TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, day, kind)
+);
+CREATE TABLE IF NOT EXISTS freeze_days (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  day TEXT NOT NULL,
+  PRIMARY KEY (user_id, day)
+);
+CREATE TABLE IF NOT EXISTS achievements (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  code TEXT NOT NULL,
+  earned_at TEXT NOT NULL DEFAULT (datetime('now')),
+  seen INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (user_id, code)
+);
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards(user_id, due);
 CREATE INDEX IF NOT EXISTS idx_mistakes_user ON mistakes(user_id, resolved);
 `;
@@ -138,4 +157,9 @@ function migrate(d: DatabaseSync) {
   const cols = new Set((d.prepare("PRAGMA table_info(users)").all() as { name: string }[]).map((c) => c.name));
   if (!cols.has("email_reminders")) d.exec("ALTER TABLE users ADD COLUMN email_reminders INTEGER NOT NULL DEFAULT 1");
   if (!cols.has("last_reminded")) d.exec("ALTER TABLE users ADD COLUMN last_reminded TEXT");
+  if (!cols.has("freezes")) d.exec("ALTER TABLE users ADD COLUMN freezes INTEGER NOT NULL DEFAULT 1");
+  const mcols = new Set((d.prepare("PRAGMA table_info(mistakes)").all() as { name: string }[]).map((c) => c.name));
+  if (!mcols.has("due")) d.exec("ALTER TABLE mistakes ADD COLUMN due TEXT NOT NULL DEFAULT '2000-01-01'");
+  if (!mcols.has("interval")) d.exec("ALTER TABLE mistakes ADD COLUMN interval INTEGER NOT NULL DEFAULT 0");
+  if (!mcols.has("correct_streak")) d.exec("ALTER TABLE mistakes ADD COLUMN correct_streak INTEGER NOT NULL DEFAULT 0");
 }

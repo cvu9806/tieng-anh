@@ -1,7 +1,8 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import { requireUser } from "@/lib/auth";
-import { countCards, doneLessons, getStreak, lastDays, skillAccuracy, totals } from "@/lib/learning";
+import { countCards, doneLessons, freezesLeft, getStreak, lastDays, skillAccuracy, totals, userAchievements } from "@/lib/learning";
+import { ACHIEVEMENTS } from "@/lib/achievements";
 import { STAGES, stageById } from "@/content/stages";
 import { LESSONS } from "@/content/lessons";
 import { all, one } from "@/lib/db";
@@ -28,6 +29,8 @@ export default async function Progress() {
   const r28 = one<{ m: number; d: number }>("SELECT COALESCE(SUM(minutes),0) AS m, COUNT(*) AS d FROM activity WHERE user_id = ? AND day > ? AND xp > 0", u.id, addDays(dayOf(), -28)) ?? { m: 0, d: 0 };
   // Mỗi chặng hiện mới có bài mẫu, nên chưa trừ phần đã học trong chặng (tránh ước tính quá lạc quan).
   const doneFraction = 0;
+  const got = new Set(userAchievements(u.id).map((a) => a.code));
+  const freezes = freezesLeft(u.id);
   const totalHours = STAGES.reduce((a, x) => a + x.hours, 0);
   const passedHours = STAGES.filter((x) => x.id < s.id).reduce((a, x) => a + x.hours, 0);
 
@@ -74,6 +77,24 @@ export default async function Progress() {
             <div className="progress"><span style={{ width: `${a.acc * 100}%` }} /></div>
           </div>
         ))}
+      </div>
+
+      <div className="card">
+        <div className="row between"><h3 style={{ marginBottom: 0 }}>Huy hiệu</h3><span className="small muted">{got.size}/{ACHIEVEMENTS.length}</span></div>
+        <div className="badge-grid" style={{ marginTop: 10 }}>
+          {ACHIEVEMENTS.map((a) => (
+            <div key={a.code} className={`badge${got.has(a.code) ? "" : " locked"}`} title={a.desc}>
+              <div className="ic">{a.icon}</div>
+              <div className="t">{a.title}</div>
+              <div className="tiny muted">{a.desc}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="card">
+        <h3>❄ Thẻ đóng băng: {freezes}</h3>
+        <p className="small muted" style={{ marginBottom: 0 }}>Lỡ nghỉ một ngày, thẻ tự dùng để giữ chuỗi khi bạn quay lại. Mỗi chuỗi 7 ngày được thưởng một thẻ, giữ tối đa 2 thẻ.</p>
       </div>
 
       {writings.length > 0 && (

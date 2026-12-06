@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import { requireUser } from "@/lib/auth";
-import { countDue, openMistakes } from "@/lib/learning";
+import { countDue, countDueMistakes, openMistakes } from "@/lib/learning";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +11,7 @@ export default async function Practice() {
     { href: "/practice/speaking", icon: "🎙️", title: "Luyện Nói", desc: "Đọc to câu mẫu, máy nghe và chỉ ra từ chưa rõ." },
     { href: "/practice/writing", icon: "✍️", title: "Luyện Viết", desc: "Viết theo đề, nhận band ước tính và gợi ý sửa." },
     { href: "/review", icon: "🃏", title: "Ôn từ vựng", desc: `${countDue(u.id)} thẻ đến hạn hôm nay.` },
-    { href: "/mistakes", icon: "📕", title: "Sổ lỗi", desc: `${openMistakes(u.id, 100).length} lỗi cần luyện lại.` },
+    { href: "/mistakes", icon: "📕", title: "Sổ lỗi", desc: `${countDueMistakes(u.id)} lỗi đến hạn, ${openMistakes(u.id, 500).length} lỗi chưa sửa xong.` },
   ];
   return (
     <Shell>

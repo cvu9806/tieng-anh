@@ -8,6 +8,7 @@ import ExerciseView from "./ExerciseView";
 export default function MistakeRetry({ id, ex, meta }: { id: number; ex: Exercise; meta?: string }) {
   const [value, setValue] = useState<Answer>(null);
   const [res, setRes] = useState<boolean | null>(null);
+  const [info, setInfo] = useState<{ resolved: boolean; nextDays: number } | null>(null);
   const [pending, start] = useTransition();
   const has = value !== null && String(value).trim() !== "";
   return (
@@ -16,10 +17,12 @@ export default function MistakeRetry({ id, ex, meta }: { id: number; ex: Exercis
       <ExerciseView ex={ex} value={value} onChange={setValue} reveal={res !== null} autoFocus={false} />
       {res === null ? (
         <button className="btn block" style={{ marginTop: 14 }} disabled={!has || pending}
-          onClick={() => start(async () => setRes((await retryMistake(id, value)).correct))}>Kiểm tra</button>
+          onClick={() => start(async () => { const r = await retryMistake(id, value); setInfo(r); setRes(r.correct); })}>Kiểm tra</button>
       ) : (
         <div className={res ? "ok" : "error"} style={{ marginTop: 14, marginBottom: 0 }}>
-          {res ? "Đúng rồi! Lỗi này đã được gạch khỏi sổ." : <>Vẫn chưa đúng. Đáp án: <b>{correctText(ex)}</b>.</>}
+          {res
+            ? (info?.resolved ? "Đúng rồi! Đúng lần thứ hai cách quãng, lỗi này đã được gạch khỏi sổ." : `Đúng rồi! Câu này sẽ quay lại sau ${info?.nextDays ?? 3} ngày để chắc là bạn nhớ.`)
+            : <>Vẫn chưa đúng. Đáp án: <b>{correctText(ex)}</b>. Câu này sẽ quay lại ngày mai.</>}
           <div className="small" style={{ marginTop: 4, color: "var(--ink)" }}>{ex.explain}</div>
         </div>
       )}

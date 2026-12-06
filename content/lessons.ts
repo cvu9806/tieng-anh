@@ -2,8 +2,9 @@ import type { Lesson } from "./types.ts";
 import { STAGE0 } from "./lessons-stage0.ts";
 import { STAGE1, STAGE2 } from "./lessons-stage1-2.ts";
 import { STAGE3, STAGE4 } from "./lessons-stage3-4.ts";
+import { STAGE5 } from "./lessons-stage5.ts";
 
-export const LESSONS: Lesson[] = [...STAGE0, ...STAGE1, ...STAGE2, ...STAGE3, ...STAGE4];
+export const LESSONS: Lesson[] = [...STAGE0, ...STAGE1, ...STAGE2, ...STAGE3, ...STAGE4, ...STAGE5];
 
 export const lessonById = (id: string) => LESSONS.find((l) => l.id === id);
 export const lessonsOfStage = (stage: number) => LESSONS.filter((l) => l.stage === stage);

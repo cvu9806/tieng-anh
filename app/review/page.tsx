@@ -4,6 +4,7 @@ import Flashcards from "@/components/Flashcards";
 import MistakeRetry from "@/components/MistakeRetry";
 import { requireUser } from "@/lib/auth";
 import { countCards, dueCards, exercisesOf, openMistakes } from "@/lib/learning";
+import { dayOf } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
 
@@ -12,7 +13,7 @@ export default async function Review({ searchParams }: { searchParams: Promise<{
   const quick = !!(await searchParams).quick;
   const cards = dueCards(u.id, quick ? 8 : 30);
   const total = countCards(u.id);
-  const m = quick ? openMistakes(u.id, 1)[0] : undefined;
+  const m = quick ? openMistakes(u.id, 1).find((x) => x.due <= dayOf()) : undefined;
   const ex = m ? exercisesOf(m.source)[m.ex_index] : undefined;
   return (
     <Shell>

@@ -3,6 +3,7 @@ import Shell from "@/components/Shell";
 import GoalsForm from "@/components/GoalsForm";
 import { requireUser } from "@/lib/auth";
 import { logout, setEmailReminders, updateProfile } from "../actions";
+import { isAdmin } from "@/lib/admin";
 
 export default async function Settings({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
   const u = await requireUser();
@@ -30,6 +31,7 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           <button className="btn ghost sm">{u.email_reminders ? "Tắt" : "Bật"}</button>
         </form>
       </div>
+      {isAdmin(u) && <Link href="/admin" className="btn ghost block" style={{ marginTop: 20 }}>Trang quản trị</Link>}
       <form action={logout} style={{ marginTop: 20 }}>
         <button className="btn ghost block">Đăng xuất</button>
       </form>

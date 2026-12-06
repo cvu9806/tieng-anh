@@ -1,0 +1,54 @@
+// Kế hoạch hôm nay: chia số phút người học đặt ra thành các việc cụ thể.
+export type PlanInput = {
+  goalMinutes: number;
+  dueCards: number; reviewedToday: number;
+  dueMistakes: number; mistakesToday: number;
+  nextLesson: { id: string; title: string; minutes: number } | null;
+  lessonsToday: number;
+  stage: number;
+  speakToday: number; writeThisWeek: number;
+  stageTestReady: number | null;
+};
+
+export type PlanItem = { key: string; label: string; detail: string; minutes: number; done: boolean; href: string };
+
+export function buildPlan(p: PlanInput): PlanItem[] {
+  const items: PlanItem[] = [];
+  let budget = p.goalMinutes;
+
+  // 1. Ôn thẻ đến hạn trước, vì để lâu sẽ quên (tối đa 20 thẻ, khoảng 6 thẻ mỗi phút... tính 10 giây một thẻ).
+  const cardTarget = Math.min(20, p.reviewedToday + p.dueCards);
+  if (cardTarget > 0) {
+    const m = Math.max(1, Math.ceil((cardTarget * 10) / 60));
+    items.push({ key: "review", label: "Ôn thẻ từ vựng", detail: `${Math.min(p.reviewedToday, cardTarget)}/${cardTarget} thẻ`, minutes: m,
+      done: p.reviewedToday >= cardTarget || p.dueCards === 0, href: "/review" });
+    budget -= m;
+  }
+  // 2. Sửa lỗi đến hạn (tối đa 3 lỗi một ngày).
+  const mTarget = Math.min(3, p.mistakesToday + p.dueMistakes);
+  if (mTarget > 0) {
+    items.push({ key: "mistakes", label: "Sửa lỗi cũ", detail: `${Math.min(p.mistakesToday, mTarget)}/${mTarget} lỗi`, minutes: mTarget,
+      done: p.mistakesToday >= mTarget || p.dueMistakes === 0, href: "/mistakes" });
+    budget -= mTarget;
+  }
+  // 3. Bài mới, hoặc kiểm tra cuối chặng nếu đã học hết.
+  if (p.lessonsToday > 0) {
+    items.push({ key: "lesson", label: "Bài mới", detail: "Đã xong bài hôm nay", minutes: 0, done: true, href: "/path" });
+  } else if (p.nextLesson && (budget >= 5 || items.length === 0)) {
+    items.push({ key: "lesson", label: "Bài mới", detail: p.nextLesson.title, minutes: p.nextLesson.minutes, done: false, href: `/lesson/${p.nextLesson.id}` });
+    budget -= p.nextLesson.minutes;
+  } else if (p.stageTestReady !== null && budget >= 10) {
+    items.push({ key: "test", label: "Kiểm tra cuối chặng", detail: `Chặng ${p.stageTestReady}, khoảng 10 phút`, minutes: 10, done: false, href: `/stage-test/${p.stageTestReady}` });
+    budget -= 10;
+  }
+  // 4. Còn thời gian thì luyện kỹ năng: Viết mỗi tuần một bài, còn lại luyện Nói.
+  if (budget >= 10 && p.writeThisWeek === 0) {
+    items.push({ key: "write", label: "Viết một bài ngắn", detail: "Mỗi tuần một bài, có chấm", minutes: 15, done: false, href: "/practice/writing" });
+    budget -= 15;
+  }
+  if (budget >= 3) {
+    items.push({ key: "speak", label: "Luyện Nói", detail: p.stage >= 3 ? "Trả lời 2 câu hỏi IELTS" : "Đọc to 5 câu mẫu", minutes: Math.min(5, budget),
+      done: p.speakToday >= (p.stage >= 3 ? 2 : 5), href: "/practice/speaking" });
+  }
+  return items;
+}

@@ -1,12 +1,18 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import WeekDots from "@/components/WeekDots";
+import NewBadges from "@/components/NewBadges";
 import { requireUser } from "@/lib/auth";
-import { countDue, exercisesOf, getStreak, lastDays, nextLesson, openMistakes, sourceTitle, stageComplete, todayActivity } from "@/lib/learning";
+import {
+  countDue, countDueMistakes, dailyCounts, exercisesOf, freezesLeft, getStreak, lastDays, nextLesson, openMistakes,
+  sourceTitle, stageComplete, todayActivity, userAchievements, weekSummary,
+} from "@/lib/learning";
 import { stageById } from "@/content/stages";
 import { STAGE_TESTS } from "@/content/stageTests";
 import { lessonsOfStage } from "@/content/lessons";
 import { correctText } from "@/lib/grade";
+import { buildPlan } from "@/lib/dailyPlan";
+import { ACHIEVEMENTS } from "@/lib/achievements";
 
 export const dynamic = "force-dynamic";
 
@@ -17,11 +23,25 @@ export default async function Today() {
   const goal = u.minutes_per_day ?? 15;
   const pct = Math.min(100, Math.round((act.minutes / goal) * 100));
   const next = nextLesson(u);
-  const due = countDue(u.id);
-  const mistakes = openMistakes(u.id, 50);
   const stage = stageById(u.stage ?? 0);
   const ready = stageComplete(u, stage.id) && !!STAGE_TESTS[stage.id];
   const noContent = lessonsOfStage(stage.id).length === 0;
+  const counts = dailyCounts(u.id);
+  const week = weekSummary(u.id);
+  const mistakes = openMistakes(u.id, 3);
+  const plan = buildPlan({
+    goalMinutes: goal,
+    dueCards: countDue(u.id), reviewedToday: counts.review ?? 0,
+    dueMistakes: countDueMistakes(u.id), mistakesToday: counts.mistake ?? 0,
+    nextLesson: next ? { id: next.id, title: next.title, minutes: next.minutes } : null,
+    lessonsToday: counts.lesson ?? 0, stage: stage.id,
+    speakToday: counts.speak ?? 0, writeThisWeek: week.writes,
+    stageTestReady: !next && ready ? stage.id : null,
+  });
+  const planDone = plan.filter((p) => p.done).length;
+  const firstOpen = plan.find((p) => !p.done);
+  const fresh = userAchievements(u.id).filter((a) => !a.seen).map((a) => ACHIEVEMENTS.find((x) => x.code === a.code)!).filter(Boolean);
+  const freezes = freezesLeft(u.id);
 
   return (
     <Shell>
@@ -30,65 +50,75 @@ export default async function Today() {
           <p className="muted small" style={{ marginBottom: 0 }}>{stage.name}</p>
           <h1 style={{ marginBottom: 0 }}>Chào {u.name}</h1>
         </div>
-        <Link href="/progress" className="streak" aria-label={`Chuỗi ${streak} ngày`}>🔥 {streak}</Link>
+        <Link href="/progress" className="streak" aria-label={`Chuỗi ${streak} ngày, ${freezes} thẻ đóng băng`}>
+          🔥 {streak}{freezes > 0 && <span className="small" style={{ color: "#3b7bc4", marginLeft: 6 }}>❄{freezes}</span>}
+        </Link>
       </div>
+
+      {fresh.length > 0 && <NewBadges badges={fresh.map((b) => ({ icon: b.icon, title: b.title, desc: b.desc }))} />}
 
       <div className="card blue">
         <div className="row between">
-          <span className="small muted">Mục tiêu hôm nay</span>
-          <span className="small">{act.minutes}/{goal} phút</span>
+          <span className="small muted">Hôm nay · {act.minutes}/{goal} phút</span>
+          <span className="small">{planDone}/{plan.length} việc</span>
         </div>
-        <div className="progress" style={{ margin: "8px 0 14px" }}><span style={{ width: `${pct}%` }} /></div>
-        {next ? (
+        <div className="progress" style={{ margin: "8px 0 14px" }}><span style={{ width: `${plan.length ? (planDone / plan.length) * 100 : pct}%` }} /></div>
+        {firstOpen ? (
           <>
-            <p className="small muted" style={{ marginBottom: 2 }}>Bài tiếp theo · {next.minutes} phút</p>
-            <h2 style={{ color: "#fff" }}>{next.title}</h2>
-            <Link href={`/lesson/${next.id}`} className="btn white block" style={{ marginTop: 8 }}>Học tiếp</Link>
+            <p className="small muted" style={{ marginBottom: 2 }}>Việc tiếp theo · khoảng {Math.max(1, firstOpen.minutes)} phút</p>
+            <h2 style={{ color: "#fff" }}>{firstOpen.label}: {firstOpen.detail}</h2>
+            <Link href={firstOpen.href} className="btn white block" style={{ marginTop: 8 }}>Bắt đầu</Link>
           </>
-        ) : ready ? (
-          <>
-            <h2 style={{ color: "#fff" }}>Bạn đã học xong {stage.name}!</h2>
-            <p className="small muted">Làm bài kiểm tra cuối chặng, đạt từ 70% là lên chặng mới.</p>
-            <Link href={`/stage-test/${stage.id}`} className="btn white block">Làm kiểm tra cuối chặng</Link>
-          </>
-        ) : noContent ? (
+        ) : noContent && plan.length === 0 ? (
           <>
             <h2 style={{ color: "#fff" }}>Nội dung chặng {stage.id} đang soạn</h2>
-            <p className="small muted">Hôm nay bạn ôn từ vựng, luyện Nói hoặc Viết nhé.</p>
+            <p className="small muted">Hôm nay bạn luyện Nói hoặc Viết nhé.</p>
             <Link href="/practice" className="btn white block">Vào Luyện</Link>
           </>
         ) : (
           <>
-            <h2 style={{ color: "#fff" }}>Hôm nay xong bài mới rồi</h2>
-            <Link href="/path" className="btn white block">Xem lộ trình</Link>
+            <h2 style={{ color: "#fff" }}>Xong kế hoạch hôm nay! 🎉</h2>
+            <p className="small muted" style={{ marginBottom: 8 }}>Học thêm thì tốt, nhưng nghỉ đúng lúc giúp mai quay lại dễ hơn.</p>
+            <Link href="/practice" className="btn white block">Luyện thêm</Link>
           </>
         )}
       </div>
+
+      {plan.length > 0 && (
+        <div className="card">
+          <h3>Kế hoạch hôm nay</h3>
+          {plan.map((p) => (
+            <Link key={p.key} href={p.href} className={`plan-item${p.done ? " done" : ""}`}>
+              <span className="plan-check">{p.done ? "✓" : ""}</span>
+              <span className="grow">
+                <span className="plan-label" style={{ display: "block", fontWeight: 600 }}>{p.label}</span>
+                <span className="tiny muted">{p.detail}</span>
+              </span>
+              {!p.done && p.minutes > 0 && <span className="tiny muted">{p.minutes} ph</span>}
+            </Link>
+          ))}
+          <p className="tiny muted" style={{ marginTop: 8, marginBottom: 0 }}>Kế hoạch tự chia theo {goal} phút mỗi ngày bạn đã đặt. Ôn trước, học mới sau, để không quên bài cũ.</p>
+        </div>
+      )}
 
       {!doneToday && (
         <div className="card orange">
           <div className="row between">
             <div>
               <h3 style={{ marginBottom: 2 }}>Chỉ có 5 phút?</h3>
-              <p className="small muted" style={{ marginBottom: 0 }}>Ôn nhanh vài thẻ và một lỗi cũ để giữ chuỗi {streak > 0 ? `${streak} ngày` : "ngày học"}.</p>
+              <p className="small muted" style={{ marginBottom: 0 }}>Ôn nhanh vài thẻ và một lỗi cũ để giữ chuỗi{streak > 0 ? ` ${streak} ngày` : ""}.</p>
             </div>
             <Link href="/review?quick=1" className="btn orange sm">Ôn 5 phút</Link>
           </div>
         </div>
       )}
 
-      <div className="grid2" style={{ marginTop: 12 }}>
-        <Link href="/review" className="card" style={{ color: "inherit" }}>
-          <p className="tag">Ôn tập</p>
-          <p className="stat" style={{ marginBottom: 0 }}>{due}</p>
-          <p className="small muted" style={{ marginBottom: 0 }}>thẻ đến hạn</p>
-        </Link>
-        <Link href="/mistakes" className="card" style={{ color: "inherit", marginTop: 0 }}>
-          <p className="tag">Sổ lỗi</p>
-          <p className="stat" style={{ marginBottom: 0 }}>{mistakes.length}</p>
-          <p className="small muted" style={{ marginBottom: 0 }}>lỗi cần sửa</p>
-        </Link>
-      </div>
+      {ready && next && (
+        <div className="card">
+          <p className="small" style={{ marginBottom: 6 }}>Bạn có thể thi vượt chặng nếu thấy tự tin.</p>
+          <Link href={`/stage-test/${stage.id}`} className="small">Làm kiểm tra cuối chặng →</Link>
+        </div>
+      )}
 
       {mistakes.length > 0 && (
         <div className="card">
@@ -102,13 +132,20 @@ export default async function Today() {
               </div>
             ) : null;
           })}
-          <Link href="/mistakes" className="small">Luyện lại các lỗi →</Link>
+          <Link href="/mistakes" className="small">Mở Sổ lỗi →</Link>
         </div>
       )}
 
       <div className="card">
-        <div className="row between"><h3 style={{ marginBottom: 0 }}>7 ngày qua</h3><span className="streak">🔥 {streak} ngày</span></div>
+        <div className="row between">
+          <h3 style={{ marginBottom: 0 }}>Tuần này</h3>
+          <span className="small muted">{week.days}/6 ngày · {week.minutes}/{goal * 6} phút</span>
+        </div>
         <WeekDots days={lastDays(u.id, 7)} />
+        <p className="tiny muted" style={{ marginTop: 10, marginBottom: 0 }}>
+          {week.days >= 6 ? "Đạt mục tiêu tuần! Tuần sau giữ nhịp này nhé." :
+            `Mục tiêu 6 ngày một tuần, nghỉ 1 ngày. ${freezes > 0 ? `Lỡ nghỉ thêm một ngày thì ❄ thẻ đóng băng (còn ${freezes}) tự giữ chuỗi cho bạn.` : "Chuỗi 7 ngày được thưởng một thẻ đóng băng."}`}
+        </p>
       </div>
     </Shell>
   );
