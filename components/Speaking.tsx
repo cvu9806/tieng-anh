@@ -4,6 +4,9 @@ import { compareSpeech } from "@/lib/speechScore";
 import { saveSpeaking } from "@/app/actions";
 import { speak } from "./ExerciseView";
 import MicHelp from "./MicHelp";
+import MyVoice, { SaveToggle } from "./MyVoice";
+import { canRecord, startRecording, uploadRecording, type Recorder, type Recording } from "@/lib/client/recorder";
+import { getSaveAudio, setSaveAudio } from "./useDictation";
 import { blocksMic, micProblemFromError, micProblemNow, type MicProblem } from "@/lib/client/mic";
 
 type Rec = { start: () => void; stop: () => void; abort: () => void; lang: string; interimResults: boolean; maxAlternatives: number;
@@ -19,18 +22,44 @@ export default function Speaking({ sentences }: { sentences: string[] }) {
   const recRef = useRef<Rec | null>(null);
   const target = sentences[i];
 
+  const [canRec, setCanRec] = useState(false);
+  const [saveOn, setSaveOn] = useState(true);
+  const [audio, setAudio] = useState<Recording | null>(null);
+  const [saved, setSaved] = useState<"no" | "saving" | "saved" | "failed">("no");
+  const recorder = useRef<Recorder | null>(null);
+  const lastSaid = useRef<{ text: string; score: number } | null>(null);
   useEffect(() => {
     const p = micProblemNow();
     setProblem(p);
     setSupported(!blocksMic(p));
+    setCanRec(canRecord());
+    setSaveOn(getSaveAudio());
   }, []);
+
+  const finishAudio = async () => {
+    const r = recorder.current;
+    recorder.current = null;
+    if (!r) return;
+    const a = await r.stop();
+    if (!a) return;
+    setAudio(a);
+    const said = lastSaid.current;
+    if (said) {
+      setSaved("saving");
+      const id = await uploadRecording(a, { kind: "read", ref: target, transcript: said.text, score: said.score });
+      setSaved(id ? "saved" : "failed");
+    }
+  };
 
   const result = said ? compareSpeech(target, said) : null;
 
-  const listen = () => {
+  const listen = async () => {
+    if (audio) URL.revokeObjectURL(audio.url);
+    setAudio(null); setSaved("no"); lastSaid.current = null;
+    if (saveOn && canRec) recorder.current = await startRecording();
     const w = window as unknown as { SpeechRecognition?: new () => Rec; webkitSpeechRecognition?: new () => Rec };
     const R = w.SpeechRecognition || w.webkitSpeechRecognition;
-    if (!R) return;
+    if (!R) { recorder.current?.cancel(); recorder.current = null; return; }
     const rec = new R();
     rec.lang = "en-US";
     rec.interimResults = false;
@@ -39,6 +68,7 @@ export default function Speaking({ sentences }: { sentences: string[] }) {
       const text = e.results[0][0].transcript;
       setSaid(text);
       const r = compareSpeech(target, text);
+      lastSaid.current = { text, score: r.score };
       void saveSpeaking(target, text, r.score);
     };
     rec.onerror = (e) => {
@@ -46,7 +76,7 @@ export default function Speaking({ sentences }: { sentences: string[] }) {
       setProblem(p);
       if (blocksMic(p)) setSupported(false);
     };
-    rec.onend = () => setListening(false);
+    rec.onend = () => { setListening(false); void finishAudio(); };
     recRef.current = rec;
     setProblem(null);
     setSaid("");
@@ -54,7 +84,7 @@ export default function Speaking({ sentences }: { sentences: string[] }) {
     try { rec.start(); } catch { setListening(false); setProblem("other"); }
   };
 
-  const go = (d: number) => { setI((i + d + sentences.length) % sentences.length); setSaid(""); setTyped(""); setProblem((p) => (blocksMic(p) ? p : null)); };
+  const go = (d: number) => { setI((i + d + sentences.length) % sentences.length); setSaid(""); setTyped(""); setAudio(null); setSaved("no"); setProblem((p) => (blocksMic(p) ? p : null)); };
 
   return (
     <div>
@@ -82,6 +112,8 @@ export default function Speaking({ sentences }: { sentences: string[] }) {
           {listening ? "🎙️ Đang nghe... hãy đọc" : "🎙️ Bấm để nói"}
         </button>
       )}
+      {supported !== false && <SaveToggle on={saveOn} onChange={(v) => { setSaveAudio(v); setSaveOn(v); }} available={canRec} />}
+      <MyVoice audio={audio} saved={saved} note="Bản ghi được lưu khi máy nghe được câu bạn đọc." />
       <MicHelp problem={problem} />
 
       {result && (

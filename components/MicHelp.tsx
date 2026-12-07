@@ -19,6 +19,9 @@ export default function MicHelp({ problem }: { problem: MicProblem | null }) {
   if (problem === "no-speech" || problem === "other") {
     return <div className="error" role="status" style={{ marginTop: 12 }}>Máy chưa nghe thấy gì. Nói to và gần micro hơn, rồi bấm thử lại.</div>;
   }
+  if (problem === "shared-mic") {
+    return <div className="card small" role="status" style={{ marginTop: 12 }}>Máy này không cho vừa ghi âm vừa đổi giọng nói thành chữ. Bản ghi âm vẫn được giữ: nói xong bấm Dừng, rồi gõ lại câu trả lời vào ô bên dưới. Muốn máy tự ghi chữ thì tắt “Lưu ghi âm”.</div>;
+  }
   if (problem === "network") {
     return <div className="error" role="status" style={{ marginTop: 12 }}>Nhận dạng giọng nói của trình duyệt cần có mạng internet. Kiểm tra kết nối rồi thử lại.</div>;
   }

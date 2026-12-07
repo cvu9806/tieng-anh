@@ -2,6 +2,8 @@
 import { useEffect, useState, useTransition } from "react";
 import { useDictation } from "./useDictation";
 import MicHelp from "./MicHelp";
+import MyVoice, { SaveToggle } from "./MyVoice";
+import { uploadRecording } from "@/lib/client/recorder";
 import { gradeSpeakingAnswer } from "@/app/actions";
 import type { SpeakingFeedback } from "@/lib/speakingFeedback";
 import { speak } from "./ExerciseView";
@@ -24,7 +26,8 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
   const [fb, setFb] = useState<SpeakingFeedback | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
-  const begin = () => { setErr(null); setFb(null); d.start(); };
+  const [saved, setSaved] = useState<"no" | "saving" | "saved" | "failed">("no");
+  const begin = () => { setErr(null); setFb(null); setSaved("no"); void d.start(); };
   const stop = d.stop;
 
   useEffect(() => {
@@ -32,9 +35,9 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
     const id = setTimeout(() => setPrep(prep - 1), 1000);
     return () => clearTimeout(id);
   }, [prep]);
-  const choosePart = (p: 1 | 2 | 3) => { setPart(p); setQi(0); d.reset(); setFb(null); setErr(null); setPrep(null); };
+  const choosePart = (p: 1 | 2 | 3) => { setPart(p); setQi(0); d.reset(); setFb(null); setSaved("no"); setErr(null); setPrep(null); };
   const cur = questions[qi % questions.length];
-  const next = () => { setQi((qi + 1) % questions.length); d.reset(); setFb(null); setErr(null); setPrep(null); };
+  const next = () => { setQi((qi + 1) % questions.length); d.reset(); setFb(null); setSaved("no"); setErr(null); setPrep(null); };
 
   return (
     <div>
@@ -60,11 +63,13 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
         )}
         <p className="tiny muted" style={{ marginTop: 10, marginBottom: 0 }}>{PART_TIP[part]}</p>
       </div>
-      {supported !== false && (
+      {(supported !== false || d.canRec) && (
         rec
           ? <button className="btn orange block" style={{ marginTop: 12, minHeight: 64 }} onClick={stop}>⏹ Dừng (đang ghi)</button>
           : <button className="btn block" style={{ marginTop: 12, minHeight: 64 }} onClick={begin}>🎙️ Bấm và trả lời</button>
       )}
+      <SaveToggle on={d.saveAudio} onChange={d.toggleSave} available={d.canRec} />
+      <MyVoice audio={d.audio} saved={saved} />
       <div className="card" style={{ padding: 10 }}>
         <textarea aria-label="Câu trả lời" style={{ minHeight: part === 2 ? 200 : 110, border: 0 }} value={text}
           placeholder={supported === false ? "Trình duyệt này không nhận giọng nói. Bạn nói to rồi gõ lại câu trả lời ở đây." : "Lời bạn nói sẽ hiện ở đây. Có thể sửa nếu máy nghe nhầm."}
@@ -73,7 +78,17 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
       <MicHelp problem={d.problem} />
       {err && <div className="error" style={{ marginTop: 12 }}>{err}</div>}
       <button className="btn block" style={{ marginTop: 12 }} disabled={rec || pending || text.trim().split(/\s+/).length < 3}
-        onClick={() => start(async () => { try { setFb(await gradeSpeakingAnswer(cur.id, text, secs)); } catch { setErr("Chưa chấm được, thử lại nhé."); } })}>
+        onClick={() => start(async () => {
+          try {
+            const f = await gradeSpeakingAnswer(cur.id, text, secs);
+            setFb(f);
+            if (d.audio && d.saveAudio && saved !== "saved") {
+              setSaved("saving");
+              const id = await uploadRecording(d.audio, { kind: "answer", ref: `Part ${cur.part}: ${cur.q}`, transcript: text, band: Math.floor(((f.bandLow + f.bandHigh) / 2) * 2) / 2 });
+              setSaved(id ? "saved" : "failed");
+            }
+          } catch { setErr("Chưa chấm được, thử lại nhé."); }
+        })}>
         {pending ? "Đang nhận xét..." : "Nhận xét câu trả lời"}
       </button>
       {fb && (

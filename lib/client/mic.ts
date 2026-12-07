@@ -1,6 +1,6 @@
 // Kiểm tra micro và nhận dạng giọng nói trên trình duyệt (chỉ chạy ở client).
 
-export type MicProblem = "insecure" | "unsupported" | "denied" | "no-mic" | "network" | "no-speech" | "other";
+export type MicProblem = "insecure" | "unsupported" | "denied" | "no-mic" | "network" | "no-speech" | "shared-mic" | "other";
 
 /** Vấn đề có thể biết trước khi bấm ghi âm. */
 export function micProblemNow(): MicProblem | null {

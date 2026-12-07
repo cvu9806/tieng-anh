@@ -11,6 +11,8 @@ import ExerciseView, { speak } from "./ExerciseView";
 import { useDictation } from "./useDictation";
 import MicHelp from "./MicHelp";
 import { blocksMic } from "@/lib/client/mic";
+import { uploadRecording } from "@/lib/client/recorder";
+import MyVoice from "./MyVoice";
 
 type Step = "intro" | "listening" | "reading" | "writing" | "speaking" | "done";
 type Sec = { correct: number; total: number; band: number; results: boolean[] };
@@ -271,14 +273,19 @@ function SpeakQ({ idx, q, done, pending, onSubmit }: {
         : <p className="small" style={{ marginTop: 10, fontWeight: 600 }}>{prep > 0 ? `Chuẩn bị: còn ${prep} giây` : "Hết giờ chuẩn bị, bắt đầu nói."}</p>)}
       {!done && (
         <>
-          {d.supported !== false && (d.recording
+          {(d.supported !== false || d.canRec) && (d.recording
             ? <button className="btn orange block" style={{ marginTop: 10 }} onClick={d.stop}>⏹ Dừng (đang ghi)</button>
             : <button className="btn block" style={{ marginTop: 10 }} onClick={d.start}>🎙️ Bấm và trả lời</button>)}
+          <MyVoice audio={d.audio} saved="no" note={d.saveAudio ? "Bản ghi được lưu khi bạn nộp câu này." : "Bạn đã tắt lưu ghi âm."} />
           <textarea aria-label={`Câu trả lời Part ${q.part}`} value={d.text} onChange={(e) => d.setText(e.target.value)}
             placeholder={d.supported === false ? "Trình duyệt không nhận giọng nói. Nói to rồi gõ lại câu trả lời." : "Lời bạn nói hiện ở đây, có thể sửa."}
             style={{ marginTop: 10, minHeight: q.part === 2 ? 160 : 90 }} />
           {(idx === 0 || !blocksMic(d.problem)) && <MicHelp problem={d.problem} />}
-          <button className="btn ghost block" style={{ marginTop: 8 }} disabled={pending || d.recording || n < 3} onClick={() => onSubmit(d.text, d.secs)}>Nộp câu này</button>
+          <button className="btn ghost block" style={{ marginTop: 8 }} disabled={pending || d.recording || n < 3}
+            onClick={() => {
+              onSubmit(d.text, d.secs);
+              if (d.audio && d.saveAudio) void uploadRecording(d.audio, { kind: "mock", ref: `Thi thử · Part ${q.part}: ${q.q}`, transcript: d.text });
+            }}>Nộp câu này</button>
         </>
       )}
     </div>

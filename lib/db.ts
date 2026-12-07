@@ -112,6 +112,25 @@ CREATE TABLE IF NOT EXISTS mock_attempts (
   started_at TEXT NOT NULL DEFAULT (datetime('now')),
   finished_at TEXT
 );
+CREATE TABLE IF NOT EXISTS recordings (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  kind TEXT NOT NULL,
+  ref TEXT NOT NULL,
+  transcript TEXT,
+  band REAL,
+  score REAL,
+  mime TEXT NOT NULL,
+  size INTEGER NOT NULL,
+  secs REAL,
+  storage_key TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS recordings_user ON recordings(user_id, id);
+CREATE TABLE IF NOT EXISTS audio_blobs (
+  key TEXT PRIMARY KEY,
+  data BLOB NOT NULL
+);
 CREATE TABLE IF NOT EXISTS password_resets (
   token_hash TEXT PRIMARY KEY,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -160,7 +179,7 @@ export function db(): DatabaseSync {
   return g.__db;
 }
 
-type P = string | number | null;
+type P = string | number | null | Uint8Array;
 export const one = <T>(sql: string, ...p: P[]) => db().prepare(sql).get(...p) as T | undefined;
 export const all = <T>(sql: string, ...p: P[]) => db().prepare(sql).all(...p) as T[];
 export const run = (sql: string, ...p: P[]) => db().prepare(sql).run(...p);

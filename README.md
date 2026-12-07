@@ -1,6 +1,6 @@
 # Chặng · Web học tiếng Anh từ 0 đến IELTS 8.5+ (MVP)
 
-Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1, 2 có thẻ đề và 1 phút chuẩn bị, Part 3) và Viết (15 đề từ email công sở tới Task 2 band 8), kế hoạch học mỗi ngày theo số phút người học chọn, ngày đóng băng chuỗi, mục tiêu tuần, 12 huy hiệu, trang quản trị, 2 đề thi thử rút gọn đủ 4 kỹ năng có quy ra band (/mock), nghe chép chính tả (/practice/listening), chọn giọng đọc Mỹ/Anh và tốc độ.
+Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1, 2 có thẻ đề và 1 phút chuẩn bị, Part 3) và Viết (15 đề từ email công sở tới Task 2 band 8), kế hoạch học mỗi ngày theo số phút người học chọn, ngày đóng băng chuỗi, mục tiêu tuần, 12 huy hiệu, trang quản trị, 2 đề thi thử rút gọn đủ 4 kỹ năng có quy ra band (/mock), nghe chép chính tả (/practice/listening), chọn giọng đọc Mỹ/Anh và tốc độ, lưu ghi âm khi luyện Nói để nghe lại (/practice/recordings).
 
 Đưa lên mạng: xem [DEPLOY.md](DEPLOY.md) (Railway). Giao diện ưu tiên điện thoại (font Be Vietnam Pro, nền #F6F5F1, xanh #2449D8, cam #E07A2E).
 
@@ -58,6 +58,7 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 - **Sổ lỗi**: mọi câu sai (bài học và kiểm tra) vào sổ, quay lại ngày mai rồi 3 ngày sau; đúng 2 lần cách quãng mới gạch. Làm sai thì về lại từ đầu.
 - **Kế hoạch hôm nay**: ôn thẻ đến hạn (tối đa 20) → lỗi đến hạn (tối đa 3) → bài mới hoặc kiểm tra cuối chặng → Viết (mỗi tuần một bài) → Nói, cắt theo số phút/ngày.
 - **Giữ chân**: lỡ đúng 1 ngày thì tự dùng thẻ đóng băng để giữ chuỗi; mỗi 7 ngày chuỗi được thêm 1 thẻ (giữ tối đa 2). Mục tiêu 6 ngày/tuần. 12 huy hiệu.
+- **Ghi âm**: ghi bằng MediaRecorder cùng lúc với nhận dạng giọng nói (~32 kbps, tối đa 3 phút/bản, giữ 100 bản mới nhất mỗi người). Thông tin bản ghi ở bảng `recordings`; âm thanh nằm ở kho chọn bằng `AUDIO_STORE`: `db` (mặc định, bảng `audio_blobs` trong cùng file SQLite, chuyển cơ sở dữ liệu là âm thanh đi theo) hoặc `fs` (thư mục `AUDIO_DIR`). Thêm kho dịch vụ lưu file (S3, R2) chỉ cần viết thêm một `AudioStore` trong `lib/audioStore.ts`.
 - **Thi thử**: Nghe/Đọc chấm trên server, quy ra band theo thang 40 câu; Viết và Nói dùng bộ chấm có sẵn; band tổng = trung bình 4 kỹ năng làm tròn kiểu IELTS (.25 lên .5, .75 lên số nguyên). Mỗi đoạn nghe tối đa 2 lần.
 - **Quản trị**: `/admin` cho email trong `ADMIN_EMAILS` (phân cách bằng dấu phẩy): người dùng, tỉ lệ quay lại ngày 1/7/30, phễu, bài khó nhất, câu sai nhiều nhất.
 - **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
