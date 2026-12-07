@@ -1,4 +1,5 @@
 import type { VocabItem } from "./types.ts";
+import { PHRASEBOOKS } from "./phrases.ts";
 
 // Chủ đề từ vựng theo chặng. Chặng 0-3: đời sống và công sở; chặng 4-7: chủ đề hay gặp trong IELTS.
 // Mỗi chủ đề 12 từ/cụm, có câu ví dụ. Người học thêm cả chủ đề vào thẻ ôn (lịch ôn ngắt quãng như từ của bài học).
@@ -271,5 +272,7 @@ export const TOPICS: VocabTopic[] = [
     ] },
 ];
 
-export const topicById = (id: string) => TOPICS.find((t) => t.id === id);
+/** Tìm cả chủ đề từ vựng và bộ mẫu câu (mã "p-..."). */
+export const topicById = (id: string) => TOPICS.find((t) => t.id === id) ?? PHRASEBOOKS.find((t) => t.id === id);
+export const isPhrasebook = (id: string) => id.startsWith("p-");
 export const topicCardId = (topicId: string, i: number) => `topic:${topicId}#${i}`;

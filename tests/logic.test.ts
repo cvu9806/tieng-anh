@@ -459,3 +459,23 @@ test("chọn bài Đọc/Nghe cho hôm nay: xen kẽ, ưu tiên dạng yếu, k�
   assert.ok(buildPlan({ ...plan, skillToday: 1, vocabToday: 1 }).filter((x) => x.key === "skill" || x.key === "topic").every((x) => x.done));
   assert.deepEqual(buildPlan({ ...plan, goalMinutes: 15 }).map((x) => x.key), ["lesson", "topic"], "ít thời gian thì không chen bài Đọc dài");
 });
+
+test("mẫu câu công sở: đủ dữ liệu, không trùng mã với chủ đề, kiểm tra chọn câu hợp lệ", async () => {
+  const { PHRASEBOOKS } = await import("../content/phrases.ts");
+  const { TOPICS, topicById } = await import("../content/topics.ts");
+  const { buildTopicQuiz } = await import("../lib/topicQuiz.ts");
+  const ids = [...TOPICS, ...PHRASEBOOKS].map((t) => t.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.ok(PHRASEBOOKS.length >= 12);
+  for (const p of PHRASEBOOKS) {
+    assert.ok(p.id.startsWith("p-"));
+    assert.equal(topicById(p.id), p);
+    assert.equal(p.words.length, 8, p.id);
+    assert.equal(new Set(p.words.map((w) => w.vi)).size, 8, `${p.id}: trùng nghĩa`);
+    for (const w of p.words) assert.ok(w.ex && w.ex.toLowerCase().includes(w.en.replace(/\.\.\.$/, "").replace(/[.?!]$/, "").slice(0, 12).toLowerCase()), `${p.id}: ví dụ phải chứa mẫu câu "${w.en}"`);
+    const q = buildTopicQuiz(p, Math.random, "phrase");
+    assert.equal(q.length, 8);
+    for (const x of q) if (x.kind === "pick") assert.equal(x.options[x.answer], p.words[x.word].en);
+    assert.ok(q.every((x) => x.kind !== "recall"), "mẫu câu không bắt gõ lại cả câu");
+  }
+});

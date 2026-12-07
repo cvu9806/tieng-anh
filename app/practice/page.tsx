@@ -16,6 +16,7 @@ export default async function Practice() {
     { href: "/mock", icon: "📝", title: "Thi thử IELTS", desc: "Đề rút gọn 60 phút đủ 4 kỹ năng, quy ra band." },
     { href: "/practice/listening/tests", icon: "🎧", title: "Luyện Nghe", desc: "14 bài nghe theo chặng: điền phiếu, chọn đáp án, nối thông tin, có lời thoại." },
     { href: "/practice/reading", icon: "📖", title: "Luyện Đọc", desc: "14 bài đọc theo chặng, True/False/Not Given, Matching headings, có giải thích." },
+    { href: "/practice/phrases", icon: "🗣️", title: "Mẫu câu công sở", desc: "12 tình huống: họp, email, gọi điện, khách hàng, phỏng vấn, đàm phán." },
     { href: "/practice/vocab", icon: "📚", title: "Từ vựng theo chủ đề", desc: "16 chủ đề theo chặng: công sở, rồi Environment, Technology, Education..." },
     { href: "/review", icon: "🃏", title: "Ôn từ vựng", desc: `${countDue(u.id)} thẻ đến hạn hôm nay.` },
     { href: "/mistakes", icon: "📕", title: "Sổ lỗi", desc: `${countDueMistakes(u.id)} lỗi đến hạn, ${openMistakes(u.id, 500).length} lỗi chưa sửa xong.` },

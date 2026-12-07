@@ -4,7 +4,8 @@ import type { VocabTopic } from "../content/topics.ts";
 // Nhớ lại khó hơn nhận diện nhưng giúp nhớ lâu hơn (retrieval practice), nên đặt ở cuối.
 export type TopicQ =
   | { kind: "meaning"; word: number; prompt: string; options: string[]; answer: number }
-  | { kind: "recall"; word: number; prompt: string; hint: string; answer: string };
+  | { kind: "recall"; word: number; prompt: string; hint: string; answer: string }
+  | { kind: "pick"; word: number; prompt: string; options: string[]; answer: number }; // mẫu câu: chọn câu tiếng Anh hợp nghĩa
 
 export const QUIZ_MEANING = 5;
 export const QUIZ_RECALL = 3;
@@ -20,14 +21,21 @@ export function hintOf(en: string) {
   return en.split(" ").map((w) => w[0] + " _".repeat(Math.max(0, w.length - 1))).join("   ");
 }
 
-export function buildTopicQuiz(t: VocabTopic, rand: () => number = Math.random): TopicQ[] {
+export function buildTopicQuiz(t: VocabTopic, rand: () => number = Math.random, mode: "word" | "phrase" = "word"): TopicQ[] {
   const order = shuffle(t.words.map((_, i) => i), rand);
   const meaning = order.slice(0, QUIZ_MEANING).map((w): TopicQ => {
     const others = shuffle(t.words.map((_, i) => i).filter((i) => i !== w), rand).slice(0, 3);
     const opts = shuffle([w, ...others], rand);
     return { kind: "meaning", word: w, prompt: t.words[w].en, options: opts.map((i) => t.words[i].vi), answer: opts.indexOf(w) };
   });
-  const recall = order.slice(QUIZ_MEANING, QUIZ_MEANING + QUIZ_RECALL).map((w): TopicQ => (
-    { kind: "recall", word: w, prompt: t.words[w].vi, hint: hintOf(t.words[w].en), answer: t.words[w].en }));
+  const tail = order.slice(QUIZ_MEANING, QUIZ_MEANING + QUIZ_RECALL);
+  // Mẫu câu dài: không gõ lại cả câu mà chọn đúng câu tiếng Anh cho tình huống (chiều Việt → Anh).
+  const recall = mode === "phrase"
+    ? tail.map((w): TopicQ => {
+      const others = shuffle(t.words.map((_, i) => i).filter((i) => i !== w), rand).slice(0, 3);
+      const opts = shuffle([w, ...others], rand);
+      return { kind: "pick", word: w, prompt: t.words[w].vi, options: opts.map((i) => t.words[i].en), answer: opts.indexOf(w) };
+    })
+    : tail.map((w): TopicQ => ({ kind: "recall", word: w, prompt: t.words[w].vi, hint: hintOf(t.words[w].en), answer: t.words[w].en }));
   return [...meaning, ...recall];
 }

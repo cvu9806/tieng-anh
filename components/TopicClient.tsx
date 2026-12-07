@@ -9,7 +9,7 @@ import { speak } from "./ExerciseView";
 
 type Res = { q: TopicQ; ok: boolean; typed?: string };
 
-export default function TopicClient({ topic, added: addedInit }: { topic: VocabTopic; added: number }) {
+export default function TopicClient({ topic, added: addedInit, phrase = false }: { topic: VocabTopic; added: number; phrase?: boolean }) {
   const [phase, setPhase] = useState<"learn" | "quiz" | "done">("learn");
   const [quiz, setQuiz] = useState<TopicQ[]>([]);
   const [i, setI] = useState(0);
@@ -22,17 +22,17 @@ export default function TopicClient({ topic, added: addedInit }: { topic: VocabT
   const inReview = added >= topic.words.length;
 
   const addAll = () => start(async () => { const r = await addTopicToReview(topic.id); setAdded(r.added); });
-  const startQuiz = () => { setQuiz(buildTopicQuiz(topic)); setI(0); setRes([]); setSel(null); setTyped(""); setChecked(null); setPhase("quiz"); window.scrollTo(0, 0); };
+  const startQuiz = () => { setQuiz(buildTopicQuiz(topic, Math.random, phrase ? "phrase" : "word")); setI(0); setRes([]); setSel(null); setTyped(""); setChecked(null); setPhase("quiz"); window.scrollTo(0, 0); };
 
   const AddBtn = () => inReview
-    ? <p className="small" style={{ margin: 0 }}>✅ {topic.words.length} từ đã ở trong thẻ ôn. <Link href="/review">Ôn thẻ</Link></p>
-    : <button className="btn ghost block" disabled={pending} onClick={addAll}>{pending ? "Đang thêm..." : `Thêm ${topic.words.length} từ vào thẻ ôn`}</button>;
+    ? <p className="small" style={{ margin: 0 }}>✅ {topic.words.length} {phrase ? "mẫu câu" : "từ"} đã ở trong thẻ ôn. <Link href="/review">Ôn thẻ</Link></p>
+    : <button className="btn ghost block" disabled={pending} onClick={addAll}>{pending ? "Đang thêm..." : `Thêm ${topic.words.length} ${phrase ? "mẫu câu" : "từ"} vào thẻ ôn`}</button>;
 
   if (phase === "learn") return (
     <div>
       <div className="card orange"><p className="small" style={{ margin: 0 }}>💡 {topic.tip}</p></div>
       <div className="card">
-        <h3>{topic.words.length} từ và cụm từ</h3>
+        <h3>{topic.words.length} {phrase ? "mẫu câu" : "từ và cụm từ"}</h3>
         {topic.words.map((v) => (
           <div key={v.en} className="example row">
             <div className="grow">
@@ -43,7 +43,7 @@ export default function TopicClient({ topic, added: addedInit }: { topic: VocabT
           </div>
         ))}
       </div>
-      <p className="small muted">Đọc to từng từ và câu ví dụ, rồi tự kiểm tra: cố nhớ lại giúp nhớ lâu hơn đọc đi đọc lại.</p>
+      <p className="small muted">{phrase ? "Nghe và nhại theo (shadowing) từng câu, đọc ví dụ để biết lúc dùng, rồi tự kiểm tra." : "Đọc to từng từ và câu ví dụ, rồi tự kiểm tra: cố nhớ lại giúp nhớ lâu hơn đọc đi đọc lại."}</p>
       <button className="btn block" onClick={startQuiz}>Kiểm tra nhanh (8 câu)</button>
       <div style={{ marginTop: 10 }}><AddBtn /></div>
     </div>
@@ -81,7 +81,7 @@ export default function TopicClient({ topic, added: addedInit }: { topic: VocabT
 
   const q = quiz[i];
   const last = i === quiz.length - 1;
-  const ok = q.kind === "meaning" ? sel === q.answer : checked !== "wrong";
+  const ok = q.kind !== "recall" ? sel === q.answer : checked !== "wrong";
   const check = () => {
     if (q.kind === "recall") setChecked(recallMatch(typed, q.answer));
     else setChecked(sel === q.answer ? "right" : "wrong");
@@ -99,9 +99,9 @@ export default function TopicClient({ topic, added: addedInit }: { topic: VocabT
         <div className="progress grow"><span style={{ width: `${((i + (checked ? 1 : 0)) / quiz.length) * 100}%` }} /></div>
         <span className="small muted">{i + 1}/{quiz.length}</span>
       </div>
-      <p className="tag" style={{ marginTop: 16 }}>{q.kind === "meaning" ? "Chọn nghĩa đúng" : "Tự nhớ lại từ tiếng Anh"}</p>
+      <p className="tag" style={{ marginTop: 16 }}>{q.kind === "meaning" ? "Chọn nghĩa đúng" : q.kind === "pick" ? "Bạn sẽ nói câu nào?" : "Tự nhớ lại từ tiếng Anh"}</p>
       <p className="q-prompt" style={{ fontSize: 22, fontWeight: 700 }}>{q.prompt}</p>
-      {q.kind === "meaning" ? (
+      {q.kind !== "recall" ? (
         <div className="opts">
           {q.options.map((o, k) => (
             <button key={k} className={`opt ${checked ? (k === q.answer ? "right" : k === sel ? "wrong" : "") : sel === k ? "sel" : ""}`}
@@ -122,7 +122,7 @@ export default function TopicClient({ topic, added: addedInit }: { topic: VocabT
         </div>
       ) : (
         <div className="row" style={{ gap: 8, marginTop: 16 }}>
-          <button className="btn grow" disabled={q.kind === "meaning" ? sel === null : !typed.trim()} onClick={check}>Kiểm tra</button>
+          <button className="btn grow" disabled={q.kind !== "recall" ? sel === null : !typed.trim()} onClick={check}>Kiểm tra</button>
           {q.kind === "recall" && <button className="btn ghost" onClick={() => { setChecked("wrong"); speak(topic.words[q.word].en); }}>Không nhớ</button>}
         </div>
       )}

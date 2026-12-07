@@ -7,6 +7,7 @@ import { MOCK_TESTS } from "../content/mock.ts";
 import { SPEAKING, SPEAKING_QUESTIONS } from "../content/practice.ts";
 import { TOPICS } from "../content/topics.ts";
 import { LISTENING } from "../content/listening.ts";
+import { PHRASEBOOKS } from "../content/phrases.ts";
 import { audioKey, normalizeForAudio } from "../lib/audioKey.ts";
 import { splitTurns } from "../lib/client/voice.ts";
 
@@ -27,7 +28,7 @@ for (const l of LESSONS) {
 }
 Object.values(STAGE_TESTS).flat().forEach((ex) => { if (ex.kind === "listen") add(ex.audio, "listen"); });
 PLACEMENT.forEach((ex) => { if (ex.kind === "listen") add(ex.audio, "listen"); });
-TOPICS.forEach((t) => t.words.forEach((v) => { add(v.en, "vocab"); if (v.ex) add(v.ex, "example"); }));
+[...TOPICS, ...PHRASEBOOKS].forEach((t) => t.words.forEach((v) => { add(v.en, "vocab"); if (v.ex) add(v.ex, "example"); }));
 LISTENING.forEach((t) => add(t.text, "listen"));
 for (const m of MOCK_TESTS) {
   m.listening.forEach((p) => add(p.text, "mock"));

@@ -36,6 +36,20 @@ export default function Flashcards({ cards }: { cards: C[] }) {
   };
   // Thẻ đã gặp ít nhất một lần: tự nhớ và gõ từ tiếng Anh từ nghĩa tiếng Việt (luyện truy xuất, chiều khó hơn).
   const recall = c.reps >= 1;
+  // Mẫu câu dài: không bắt gõ lại cả câu; tự nói to rồi lật thẻ để so (vẫn là nhớ lại, chiều Việt → Anh).
+  const longPhrase = c.front.trim().split(/\s+/).length > 3;
+  if (recall && longPhrase && !flipped) {
+    return (
+      <div>
+        <p className="small muted">Còn {queue.length} thẻ · tự nói câu tiếng Anh</p>
+        <div className="card flash">
+          <div className="back">{c.back}</div>
+          <p className="small muted" style={{ margin: "10px 0" }}>Nói to câu tiếng Anh bạn sẽ dùng, rồi lật thẻ để so.</p>
+          <button className="btn block" onClick={() => { setFlipped(true); speak(c.front); }}>Lật thẻ</button>
+        </div>
+      </div>
+    );
+  }
   if (recall && !flipped) {
     const check = (e: React.FormEvent) => {
       e.preventDefault();
