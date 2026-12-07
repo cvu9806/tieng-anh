@@ -8,6 +8,7 @@ import { SPEAKING, SPEAKING_QUESTIONS } from "../content/practice.ts";
 import { TOPICS } from "../content/topics.ts";
 import { LISTENING } from "../content/listening.ts";
 import { PHRASEBOOKS } from "../content/phrases.ts";
+import { ROLEPLAYS } from "../content/roleplays.ts";
 import { audioKey, normalizeForAudio } from "../lib/audioKey.ts";
 import { splitTurns } from "../lib/client/voice.ts";
 
@@ -30,6 +31,7 @@ Object.values(STAGE_TESTS).flat().forEach((ex) => { if (ex.kind === "listen") ad
 PLACEMENT.forEach((ex) => { if (ex.kind === "listen") add(ex.audio, "listen"); });
 [...TOPICS, ...PHRASEBOOKS].forEach((t) => t.words.forEach((v) => { add(v.en, "vocab"); if (v.ex) add(v.ex, "example"); }));
 LISTENING.forEach((t) => add(t.text, "listen"));
+ROLEPLAYS.forEach((r) => { r.steps.forEach((s) => { add(s.say, "example"); s.choices.forEach((c) => add(c.text, "example")); }); add(r.ending, "example"); });
 for (const m of MOCK_TESTS) {
   m.listening.forEach((p) => add(p.text, "mock"));
   m.speaking.forEach((q) => add(q.cue ? `${q.q} You should say: ${q.cue.join(", ")}.` : q.q, "question"));

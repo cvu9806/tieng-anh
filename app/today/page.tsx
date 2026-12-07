@@ -18,6 +18,7 @@ import { pickSkill, typeStats } from "@/lib/skillPick";
 import { READING } from "@/content/reading";
 import { LISTENING } from "@/content/listening";
 import { TOPICS } from "@/content/topics";
+import { ROLEPLAYS } from "@/content/roleplays";
 import { TYPE_TIPS, type ReadingType } from "@/content/readingTips";
 import { readingBest, skillDetails, topicProgress } from "@/lib/learning";
 import { dayOf } from "@/lib/dates";
@@ -46,6 +47,8 @@ export default async function Today() {
   });
   const tp = topicProgress(u.id);
   const topic = TOPICS.filter((t) => t.stage <= stage.id && !tp[t.id]).sort((a, b) => b.stage - a.stage)[0];
+  const rpNext = ROLEPLAYS.filter((r) => r.stage <= stage.id + 1 && !best[r.id]).sort((a, b) => a.stage - b.stage)[0]
+    ?? ROLEPLAYS.filter((r) => r.stage <= stage.id + 1 && best[r.id] && best[r.id].best < best[r.id].total)[0];
   const plan = buildPlan({
     goalMinutes: goal,
     dueCards: countDue(u.id), reviewedToday: counts.review ?? 0,
@@ -62,6 +65,7 @@ export default async function Today() {
       minutes: sp.minutes, href: sp.kind === "read" ? `/practice/reading/${sp.id}` : `/practice/listening/tests/${sp.id}`,
     } : null,
     skillToday: (counts.read ?? 0) + (counts.listen_test ?? 0),
+    roleplay: rpNext ? { title: rpNext.titleVi, href: `/practice/roleplay/${rpNext.id}` } : null, roleplayToday: counts.roleplay ?? 0,
     topic: topic ? { title: topic.titleVi, href: `/practice/vocab/${topic.id}` } : null, vocabToday: counts.vocab ?? 0,
   });
   const planDone = plan.filter((p) => p.done).length;

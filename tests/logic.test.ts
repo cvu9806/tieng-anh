@@ -479,3 +479,27 @@ test("mẫu câu công sở: đủ dữ liệu, không trùng mã với chủ đ
     assert.ok(q.every((x) => x.kind !== "recall"), "mẫu câu không bắt gõ lại cả câu");
   }
 });
+
+test("hội thoại nhập vai: mỗi lượt đúng một câu hay nhất, có góp ý, kế hoạch gợi ý khi dư thời gian", async () => {
+  const { ROLEPLAYS, LEVEL_POINTS } = await import("../content/roleplays.ts");
+  const { splitTurns } = await import("../lib/client/voice.ts");
+  assert.equal(new Set(ROLEPLAYS.map((r) => r.id)).size, ROLEPLAYS.length);
+  assert.ok(ROLEPLAYS.length >= 8);
+  for (const r of ROLEPLAYS) {
+    assert.ok(r.id.startsWith("rp-"));
+    assert.ok(r.steps.length >= 4, r.id);
+    for (const s of r.steps) {
+      assert.equal(s.choices.filter((c) => c.level === "best").length, 1, `${r.id}: "${s.say}" cần đúng 1 câu hay nhất`);
+      assert.ok(s.choices.some((c) => c.level === "bad"), `${r.id}: cần một lựa chọn sai để học`);
+      assert.equal(new Set(s.choices.map((c) => c.text)).size, s.choices.length);
+      for (const c of s.choices) assert.ok(c.feedback.length > 10, `${r.id}: thiếu góp ý`);
+      assert.equal(splitTurns(s.say).length, 1, "câu của đối phương không được bị tách lượt nói");
+    }
+  }
+  assert.equal(LEVEL_POINTS.best + LEVEL_POINTS.ok + LEVEL_POINTS.bad, 3);
+  const { buildPlan } = await import("../lib/dailyPlan.ts");
+  const base = { goalMinutes: 30, dueCards: 0, reviewedToday: 0, dueMistakes: 0, mistakesToday: 0, nextLesson: { id: "x", title: "B", minutes: 10 },
+    lessonsToday: 0, stage: 2, speakToday: 0, writeThisWeek: 1, stageTestReady: null, roleplay: { title: "Gọi báo đến muộn", href: "/practice/roleplay/rp-late" } };
+  assert.deepEqual(buildPlan(base).map((x) => x.key), ["lesson", "roleplay", "speak"]);
+  assert.deepEqual(buildPlan({ ...base, goalMinutes: 15 }).map((x) => x.key), ["lesson", "speak"]);
+});

@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 32 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 33 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -74,6 +74,9 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 - **Luyện Nghe** (`content/listening.ts`, `/practice/listening/tests`): 14 bài theo chặng, từ hội thoại ngắn đến kiểu IELTS Section 1–4 (điền phiếu, chọn đáp án, nối thông tin, bẫy đổi ý). Audio thật nhiều giọng (lời thoại dạng `Tên: ...`), nghe tối đa 2 lần, nộp xong xem lời thoại và giải thích. Dùng chung giao diện với luyện Đọc (`components/ReadingClient.tsx`) và bảng `reading_attempts` (mã bài `l...`).
 - **Điểm yếu theo dạng câu** (`lib/skillPick.ts`): mỗi lượt Đọc/Nghe lưu kết quả từng câu theo dạng (cột `detail` của `reading_attempts`). Dạng đúng dưới 70% (từ 4 câu) là dạng yếu; trang Tiến bộ hiện độ chính xác từng dạng và nút luyện dạng yếu nhất. Kế hoạch Hôm nay thêm một bài Đọc hoặc Nghe (xen kẽ theo ngày, đúng chặng, ưu tiên bài chưa làm và bài có dạng yếu) và một chủ đề từ vựng chưa học khi ít thẻ đến hạn.
 - **Mẫu câu công sở** (`content/phrases.ts`, `/practice/phrases`): 12 tình huống × 8 câu (small talk, gọi điện, email, họp, nêu ý kiến, nhờ vả, báo sự cố, khách hàng, thuyết trình, phỏng vấn, đàm phán, góp ý), mỗi câu có ví dụ và audio. Dùng chung trang học với chủ đề từ vựng (mã `p-...`); kiểm tra nhanh chọn nghĩa rồi chọn câu tiếng Anh hợp tình huống. Trong thẻ ôn, câu dài hơn 3 từ thì tự nói rồi lật thẻ thay vì gõ lại.
+- **Hội thoại nhập vai** (`content/roleplays.ts`, `/practice/roleplay`): 8 tình huống công sở (ngày đầu đi làm, báo đến muộn, gọi đồ uống, xin lùi hạn, khách phàn nàn, phỏng vấn, phản đối khéo, đàm phán). Mỗi lượt 3 lựa chọn mức hay nhất / được / chưa ổn, góp ý ngay, được chọn lại; điểm tính theo lựa chọn đầu tiên (lưu ở `reading_attempts`, mã `rp-...`). Câu đối phương và mọi lựa chọn có audio.
+- **Ghép cặp nhanh** (`/practice/match`): 8 cặp từ lấy từ thẻ ôn của người học (thiếu thì từ chủ đề của chặng), tính giờ, sai cộng 3 giây, kỷ lục lưu trên máy (localStorage).
+- Kế hoạch Hôm nay gợi ý một hội thoại nhập vai khi còn dư từ 8 phút.
 - **Quản trị**: `/admin` cho email trong `ADMIN_EMAILS` (phân cách bằng dấu phẩy): người dùng, tỉ lệ quay lại ngày 1/7/30, phễu, bài khó nhất, câu sai nhiều nhất.
 - **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
 - **Chuỗi ngày**: tính theo giờ Việt Nam, ngày nào có điểm là có học.

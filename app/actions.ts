@@ -29,6 +29,7 @@ import { unlockAll } from "@/lib/admin";
 import { topicById } from "@/content/topics";
 import { questionsOf, readingById } from "@/content/reading";
 import { listeningById, listeningQuestions } from "@/content/listening";
+import { LEVEL_POINTS, roleplayById } from "@/content/roleplays";
 import { addTopicCards } from "@/lib/learning";
 
 export type FormState = { error?: string; email?: string; name?: string } | undefined;
@@ -330,4 +331,26 @@ async function gradePractice(kind: "read" | "listen", id: string, answers: Answe
   logDaily(u.id, kind === "read" ? "read" : "listen_test");
   recordActivity(u.id, Math.round(5 + g.score * 15), r.minutes);
   return { results: g.results, correct: g.correct, total: g.total };
+}
+
+/** Xong một hội thoại nhập vai: picks là chỉ số lựa chọn lần đầu ở mỗi lượt (theo thứ tự trong nội dung). */
+export async function finishRoleplay(id: string, picks: number[]) {
+  const u = await requireUser();
+  const r = roleplayById(id);
+  if (!r) throw new Error("Không có hội thoại");
+  const pts = r.steps.reduce((n, st, i) => n + LEVEL_POINTS[st.choices[picks[i]]?.level ?? "bad"], 0);
+  const total = r.steps.length * 2;
+  run("INSERT INTO reading_attempts (user_id, passage_id, correct, total, seconds, detail) VALUES (?, ?, ?, ?, NULL, NULL)", u.id, r.id, pts, total);
+  logDaily(u.id, "roleplay");
+  recordActivity(u.id, Math.round(4 + (pts / total) * 8), 4);
+  return { points: pts, total };
+}
+
+/** Xong một ván ghép cặp từ. */
+export async function finishMatchGame(pairs: number, seconds: number, mistakes: number) {
+  const u = await requireUser();
+  const n = Math.max(0, Math.min(20, Math.round(Number(pairs) || 0)));
+  if (n === 0) return;
+  logDaily(u.id, "game");
+  recordActivity(u.id, (Number(mistakes) || 0) === 0 ? 4 : 3, 2);
 }

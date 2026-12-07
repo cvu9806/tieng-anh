@@ -9,7 +9,7 @@ export function speak(text: string, rate = 0.9) {
 }
 
 // Xáo trộn ổn định theo nội dung để server và client hiển thị giống nhau.
-function stableShuffle<T>(arr: T[], seed: string): T[] {
+export function stableShuffle<T>(arr: T[], seed: string): T[] {
   let h = 0;
   for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
   const a = [...arr];

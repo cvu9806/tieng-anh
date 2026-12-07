@@ -12,6 +12,7 @@ export type PlanInput = {
   weeklyDue?: boolean; weeklyToday?: number; // ôn tổng hợp tuần
   skill?: { label: string; detail: string; minutes: number; href: string } | null; skillToday?: number; // một bài Đọc hoặc Nghe
   topic?: { title: string; href: string } | null; vocabToday?: number; // chủ đề từ vựng chưa học của chặng
+  roleplay?: { title: string; href: string } | null; roleplayToday?: number; // hội thoại nhập vai
 };
 
 export type PlanItem = { key: string; label: string; detail: string; minutes: number; done: boolean; href: string };
@@ -77,6 +78,13 @@ export function buildPlan(p: PlanInput): PlanItem[] {
   if (budget >= 10 && p.writeThisWeek === 0) {
     items.push({ key: "write", label: "Viết một bài ngắn", detail: "Mỗi tuần một bài, có chấm", minutes: 15, done: false, href: "/practice/writing" });
     budget -= 15;
+  }
+  // 4b. Hội thoại nhập vai: luyện phản xạ giao tiếp, khi còn dư thời gian.
+  if ((p.roleplayToday ?? 0) > 0) {
+    items.push({ key: "roleplay", label: "Hội thoại nhập vai", detail: "Đã làm hôm nay", minutes: 0, done: true, href: "/practice/roleplay" });
+  } else if (p.roleplay && budget >= 8) {
+    items.push({ key: "roleplay", label: "Hội thoại nhập vai", detail: p.roleplay.title, minutes: 4, done: false, href: p.roleplay.href });
+    budget -= 4;
   }
   if (budget >= 3) {
     items.push({ key: "speak", label: "Luyện Nói", detail: p.stage >= 3 ? "Trả lời 2 câu hỏi IELTS" : "Đọc to 5 câu mẫu", minutes: Math.min(5, budget),
