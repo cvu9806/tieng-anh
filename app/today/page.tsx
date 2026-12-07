@@ -12,6 +12,7 @@ import { STAGE_TESTS } from "@/content/stageTests";
 import { lessonsOfStage } from "@/content/lessons";
 import { correctText } from "@/lib/grade";
 import { buildPlan } from "@/lib/dailyPlan";
+import { countDueLessons, weeklyDue } from "@/lib/review";
 import { ACHIEVEMENTS } from "@/lib/achievements";
 
 export const dynamic = "force-dynamic";
@@ -37,6 +38,8 @@ export default async function Today() {
     lessonsToday: counts.lesson ?? 0, stage: stage.id,
     speakToday: counts.speak ?? 0, writeThisWeek: week.writes,
     stageTestReady: !next && ready ? stage.id : null,
+    dueLessons: countDueLessons(u.id), mixedToday: counts.mixed ?? 0,
+    weeklyDue: weeklyDue(u.id), weeklyToday: counts.weekly ?? 0,
   });
   const planDone = plan.filter((p) => p.done).length;
   const firstOpen = plan.find((p) => !p.done);

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState, useTransition } from "react";
 import { gradeCard } from "@/app/actions";
 import { speak } from "./ExerciseView";
+import { recallMatch } from "@/lib/recall";
 
 type C = { id: string; front: string; back: string; example: string | null; reps: number };
 
@@ -10,6 +11,8 @@ export default function Flashcards({ cards }: { cards: C[] }) {
   const [queue, setQueue] = useState(cards);
   const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState(0);
+  const [typed, setTyped] = useState("");
+  const [verdict, setVerdict] = useState<null | "right" | "close" | "wrong">(null);
   const [, start] = useTransition();
 
   if (queue.length === 0) {
@@ -26,12 +29,44 @@ export default function Flashcards({ cards }: { cards: C[] }) {
   const grade = (g: "again" | "hard" | "good" | "easy") => {
     start(() => gradeCard(c.id, g));
     setFlipped(false);
+    setTyped("");
+    setVerdict(null);
     setDone(done + 1);
     setQueue(g === "again" ? [...queue.slice(1), c] : queue.slice(1));
   };
+  // Thẻ đã gặp ít nhất một lần: tự nhớ và gõ từ tiếng Anh từ nghĩa tiếng Việt (luyện truy xuất, chiều khó hơn).
+  const recall = c.reps >= 1;
+  if (recall && !flipped) {
+    const check = (e: React.FormEvent) => {
+      e.preventDefault();
+      setVerdict(recallMatch(typed, c.front));
+      setFlipped(true);
+      speak(c.front);
+    };
+    return (
+      <div>
+        <p className="small muted">Còn {queue.length} thẻ · tự nhớ rồi gõ</p>
+        <form className="card flash" onSubmit={check}>
+          <div className="back">{c.back}</div>
+          <p className="small muted" style={{ margin: "10px 0" }}>Tiếng Anh là gì? Cố nhớ trước khi xem.</p>
+          <input aria-label="Từ tiếng Anh" value={typed} onChange={(e) => setTyped(e.target.value)} autoComplete="off" autoCapitalize="off" />
+          <div className="row" style={{ gap: 8, marginTop: 10 }}>
+            <button className="btn grow" type="submit" disabled={!typed.trim()}>Kiểm tra</button>
+            <button className="btn ghost" type="button" onClick={() => { setVerdict("wrong"); setFlipped(true); speak(c.front); }}>Không nhớ</button>
+          </div>
+        </form>
+      </div>
+    );
+  }
   return (
     <div>
       <p className="small muted">Còn {queue.length} thẻ</p>
+      {verdict && (
+        <div className={`feedback ${verdict === "wrong" ? "wrong" : "right"}`} role="status" style={{ marginTop: 0, marginBottom: 10 }}>
+          <b>{verdict === "right" ? "Đúng rồi! 🎉" : verdict === "close" ? "Gần đúng, chú ý chính tả." : typed ? `Bạn gõ: ${typed}` : "Chưa nhớ ra"}</b>
+          <p className="small" style={{ margin: 0 }}>{verdict === "wrong" ? "Gợi ý: bấm Quên để thẻ quay lại ngay trong lượt này." : "Tự chấm bên dưới: nhớ nhanh thì chọn Dễ."}</p>
+        </div>
+      )}
       <div className="card flash" role="button" tabIndex={0} onClick={() => { setFlipped(true); speak(c.front); }}
         onKeyDown={(e) => { if (e.key === " " || e.key === "Enter") setFlipped(true); }}>
         <div className="front">{c.front}</div>

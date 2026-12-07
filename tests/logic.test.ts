@@ -249,3 +249,66 @@ test("đề thi thử: đáp án trắc nghiệm hợp lệ, mỗi đề đủ 4
       }
   }
 });
+
+import { adaptLevel, interleave, nextLessonReview, pickSession, scoreByLesson, type PoolItem } from "../lib/retrieval.ts";
+import { recallMatch } from "../lib/recall.ts";
+
+test("lịch ôn theo bài: giãn khi nhớ tốt, về 1 ngày khi quên", () => {
+  let s = { interval: 0, reps: 0, lapses: 0 };
+  const steps: number[] = [];
+  for (let i = 0; i < 4; i++) { const n = nextLessonReview(s, 1); steps.push(n.dueInDays); s = n; }
+  assert.deepEqual(steps, [3, 7, 15, 33]);
+  const forgot = nextLessonReview(s, 0.4);
+  assert.deepEqual([forgot.dueInDays, forgot.reps, forgot.lapses], [1, 0, 1]);
+  const meh = nextLessonReview({ interval: 10, reps: 3, lapses: 0 }, 0.6);
+  assert.equal(meh.dueInDays, 12);
+  assert.equal(nextLessonReview({ interval: 100, reps: 9, lapses: 0 }, 1).dueInDays, 120);
+});
+
+test("độ khó tự chỉnh theo kết quả gần đây", () => {
+  assert.equal(adaptLevel([]), "normal");
+  assert.equal(adaptLevel([0.5, 0.6]), "easier");
+  assert.equal(adaptLevel([1, 0.95]), "harder");
+  assert.equal(adaptLevel([1]), "normal"); // một lượt chưa đủ để tăng độ khó
+  assert.equal(adaptLevel([0.8, 0.85, 0.7]), "normal");
+});
+
+test("ôn trộn: phủ nhiều bài, xen kẽ, theo độ khó", () => {
+  const pool: PoolItem[] = [];
+  for (const l of LESSONS.slice(0, 5)) l.exercises.forEach((ex, i) => pool.push({ lessonId: l.id, exIndex: i, ex, weight: 1 }));
+  const p = pickSession(pool, { size: 10, perLesson: 2, level: "normal", seed: 42 });
+  assert.equal(p.length, 10);
+  assert.equal(new Set(p.map((x) => x.lessonId)).size, 5);
+  for (let i = 1; i < p.length; i++) assert.notEqual(p[i].lessonId, p[i - 1].lessonId, "hai câu liền nhau cùng bài");
+  assert.equal(new Set(p.map((x) => `${x.lessonId}#${x.exIndex}`)).size, 10, "không trùng câu");
+  const kindOf = (x: { lessonId: string; exIndex: number }) => LESSONS.find((l) => l.id === x.lessonId)!.exercises[x.exIndex].kind;
+  const prod = (xs: typeof p) => xs.filter((x) => ["fill", "order"].includes(kindOf(x))).length;
+  const hard = pickSession(pool, { size: 10, perLesson: 2, level: "harder", seed: 42 });
+  const easy = pickSession(pool, { size: 10, perLesson: 2, level: "easier", seed: 42 });
+  assert.ok(prod(hard) > prod(easy), `harder ${prod(hard)} > easier ${prod(easy)}`);
+  // bài trọng số cao được chọn trước khi chỉ còn chỗ cho ít bài
+  const w = pool.map((x) => ({ ...x, weight: x.lessonId === LESSONS[4].id ? 5 : 1 }));
+  assert.ok(pickSession(w, { size: 2, perLesson: 1, level: "normal", seed: 1 }).some((x) => x.lessonId === LESSONS[4].id));
+  const r = scoreByLesson([{ lessonId: "a", exIndex: 0 }, { lessonId: "a", exIndex: 1 }, { lessonId: "b", exIndex: 0 }], [true, false, true]);
+  assert.deepEqual(r.map((x) => [x.lessonId, x.score]), [["a", 0.5], ["b", 1]]);
+  const il = interleave([{ lessonId: "a", ex: pool[0].ex }, { lessonId: "a", ex: pool[1].ex }, { lessonId: "b", ex: pool[2].ex }], () => 0.3);
+  assert.deepEqual(il.map((x) => x.lessonId), ["a", "b", "a"]);
+});
+
+test("thẻ gõ đáp án: chấp nhận lỗi gõ nhỏ", () => {
+  assert.equal(recallMatch("on time", "on time"), "right");
+  assert.equal(recallMatch("On Time.", "on time"), "right");
+  assert.equal(recallMatch("realize", "realise"), "close");
+  assert.equal(recallMatch("question", "question (v)"), "right");
+  assert.equal(recallMatch("busy", "free"), "wrong");
+  assert.equal(recallMatch("", "free"), "wrong");
+});
+
+test("kế hoạch hôm nay có ôn trộn trước bài mới và ôn tổng hợp tuần", () => {
+  const base = { goalMinutes: 30, dueCards: 5, reviewedToday: 0, dueMistakes: 0, mistakesToday: 0,
+    nextLesson: { id: "x", title: "X", minutes: 10 }, lessonsToday: 0, stage: 2, speakToday: 0, writeThisWeek: 1, stageTestReady: null };
+  const p = buildPlan({ ...base, dueLessons: 3, weeklyDue: true });
+  assert.deepEqual(p.map((x) => x.key), ["review", "mixed", "lesson", "weekly", "speak"]);
+  const d = buildPlan({ ...base, dueLessons: 0, mixedToday: 1, weeklyToday: 1 });
+  assert.ok(d.find((x) => x.key === "mixed")!.done && d.find((x) => x.key === "weekly")!.done);
+});

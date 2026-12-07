@@ -8,6 +8,8 @@ export type PlanInput = {
   stage: number;
   speakToday: number; writeThisWeek: number;
   stageTestReady: number | null;
+  dueLessons?: number; mixedToday?: number; // ôn trộn bài cũ đến hạn
+  weeklyDue?: boolean; weeklyToday?: number; // ôn tổng hợp tuần
 };
 
 export type PlanItem = { key: string; label: string; detail: string; minutes: number; done: boolean; href: string };
@@ -24,6 +26,13 @@ export function buildPlan(p: PlanInput): PlanItem[] {
       done: p.reviewedToday >= cardTarget || p.dueCards === 0, href: "/review" });
     budget -= m;
   }
+  // 1b. Ôn trộn bài cũ đến hạn (luyện truy xuất, xen kẽ). Làm trước bài mới để bài cũ không bị quên.
+  if ((p.dueLessons ?? 0) > 0 || (p.mixedToday ?? 0) > 0) {
+    const n = Math.min(10, (p.dueLessons ?? 0) * 2);
+    items.push({ key: "mixed", label: "Ôn trộn bài cũ", detail: (p.mixedToday ?? 0) > 0 ? "Đã ôn hôm nay" : `${p.dueLessons} bài đến hạn, khoảng ${Math.max(4, n)} câu`,
+      minutes: 5, done: (p.mixedToday ?? 0) > 0, href: "/practice/mixed" });
+    budget -= 5;
+  }
   // 2. Sửa lỗi đến hạn (tối đa 3 lỗi một ngày).
   const mTarget = Math.min(3, p.mistakesToday + p.dueMistakes);
   if (mTarget > 0) {
@@ -39,6 +48,13 @@ export function buildPlan(p: PlanInput): PlanItem[] {
     budget -= p.nextLesson.minutes;
   } else if (p.stageTestReady !== null && budget >= 10) {
     items.push({ key: "test", label: "Kiểm tra cuối chặng", detail: `Chặng ${p.stageTestReady}, khoảng 10 phút`, minutes: 10, done: false, href: `/stage-test/${p.stageTestReady}` });
+    budget -= 10;
+  }
+  // 3b. Ôn tổng hợp mỗi tuần một lần (ưu tiên bài yếu).
+  if ((p.weeklyToday ?? 0) > 0) {
+    items.push({ key: "weekly", label: "Ôn tổng hợp tuần", detail: "Đã làm", minutes: 0, done: true, href: "/practice/mixed?mode=weekly" });
+  } else if (p.weeklyDue && budget >= 8) {
+    items.push({ key: "weekly", label: "Ôn tổng hợp tuần", detail: "15 câu từ mọi bài đã học", minutes: 10, done: false, href: "/practice/mixed?mode=weekly" });
     budget -= 10;
   }
   // 4. Còn thời gian thì luyện kỹ năng: Viết mỗi tuần một bài, còn lại luyện Nói.

@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 export default async function Practice() {
   const u = await requireUser();
   const items = [
+    { href: "/practice/mixed", icon: "🔀", title: "Ôn trộn bài cũ", desc: "Câu từ nhiều bài đã học xen kẽ nhau, lịch ôn giãn dần, độ khó tự chỉnh." },
     { href: "/practice/speaking", icon: "🎙️", title: "Luyện Nói", desc: "Đọc to câu mẫu, máy nghe và chỉ ra từ chưa rõ." },
     { href: "/practice/writing", icon: "✍️", title: "Luyện Viết", desc: "Viết theo đề, nhận band ước tính và gợi ý sửa." },
     { href: "/practice/recordings", icon: "🎧", title: "Bản ghi của tôi", desc: "Nghe lại giọng mình khi luyện Nói, so với giọng mẫu." },

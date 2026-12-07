@@ -7,6 +7,7 @@ import { STAGES, stageById } from "@/content/stages";
 import { LESSONS } from "@/content/lessons";
 import { all, one } from "@/lib/db";
 import FinishLine from "@/components/FinishLine";
+import { memoryStats } from "@/lib/review";
 import { addDays, dayOf } from "@/lib/dates";
 
 export const dynamic = "force-dynamic";
@@ -22,6 +23,7 @@ export default async function Progress() {
   const maxMin = Math.max(u.minutes_per_day ?? 15, ...days.map((d) => d.minutes));
   const done = doneLessons(u.id);
   const cards = countCards(u.id);
+  const mem = memoryStats(u.id);
   const acc = skillAccuracy(u.id);
   const s = stageById(u.stage ?? 0);
   const writings = all<{ band_low: number; band_high: number; created_at: string }>(
@@ -69,6 +71,22 @@ export default async function Progress() {
         <div className="card" style={{ marginTop: 0 }}><p className="tag">Thời gian</p><p className="stat" style={{ marginBottom: 0 }}>{Math.round(t.minutes / 6) / 10}h</p><p className="small muted" style={{ marginBottom: 0 }}>{t.days} ngày có học</p></div>
         <div className="card" style={{ marginTop: 0 }}><p className="tag">Bài học</p><p className="stat" style={{ marginBottom: 0 }}>{done.size}</p><p className="small muted" style={{ marginBottom: 0 }}>/{LESSONS.length} bài mẫu</p></div>
         <div className="card" style={{ marginTop: 0 }}><p className="tag">Từ vựng</p><p className="stat" style={{ marginBottom: 0 }}>{cards.n}</p><p className="small muted" style={{ marginBottom: 0 }}>{cards.mature ?? 0} từ nhớ lâu</p></div>
+      </div>
+
+      <div className="card">
+        <div className="row between"><h3 style={{ margin: 0 }}>Trí nhớ bài cũ</h3><Link href="/how" className="small">Cách tính</Link></div>
+        {mem.lessons === 0 ? (
+          <p className="small muted" style={{ marginBottom: 0 }}>Học xong bài đầu tiên, bài sẽ vào lịch ôn ngắt quãng.</p>
+        ) : (
+          <>
+            <p className="small" style={{ margin: "6px 0" }}>
+              <b>{mem.strong}</b>/{mem.lessons} bài đã nhớ lâu (giãn lịch ôn từ 3 tuần trở lên)
+              {mem.recall !== null && <> · nhớ lại đúng <b>{Math.round(mem.recall * 100)}%</b> trong 30 ngày qua</>}
+            </p>
+            <div className="progress"><span style={{ width: `${(mem.strong / mem.lessons) * 100}%` }} /></div>
+            {mem.due > 0 && <Link href="/practice/mixed" className="btn ghost block" style={{ marginTop: 10 }}>Ôn {mem.due} bài đến hạn</Link>}
+          </>
+        )}
       </div>
 
       <div className="card">

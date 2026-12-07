@@ -18,6 +18,8 @@ import {
   completeLesson, exercisesOf, lessonStatuses, logDaily, markAchievementsSeen, recordActivity, recordMistakes, resolveMistake, reviewCard,
 } from "@/lib/learning";
 import type { Grade } from "@/lib/srs";
+import { finishSession, scheduleFirstReview, type ReviewMode } from "@/lib/review";
+import type { Level, Picked } from "@/lib/retrieval";
 import { gradeWritingHeuristic, type WritingFeedback } from "@/lib/writingHeuristic";
 import { gradeSpeakingAI, gradeWritingAI } from "@/lib/writingAI";
 import { speakingHeuristic, type SpeakingFeedback } from "@/lib/speakingFeedback";
@@ -159,6 +161,7 @@ export async function submitLesson(lessonId: string, answers: Answer[]) {
   const g = gradeAll(lesson.exercises, answers);
   recordMistakes(u.id, `lesson:${lessonId}`, lesson.exercises, answers, g.results);
   const r = completeLesson(u, lesson, g.score);
+  if (r.passed) scheduleFirstReview(u.id, lessonId);
   revalidatePath("/today");
   revalidatePath("/path");
   return { ...g, ...r };
@@ -182,6 +185,15 @@ export async function submitStageTest(stage: number, answers: Answer[]) {
   }
   revalidatePath("/path");
   return { ...g, passed, promoted };
+}
+
+// ---------- Ôn trộn bài cũ và ôn tổng hợp tuần ----------
+export async function submitReviewSession(mode: ReviewMode, level: Level, picked: Picked[], answers: Answer[]) {
+  const u = await requireUser();
+  if (mode !== "daily" && mode !== "weekly") throw new Error("Sai kiểu ôn");
+  const lv: Level = level === "easier" || level === "harder" ? level : "normal";
+  // Không gọi revalidatePath: trang ôn sẽ dựng lại và mất màn kết quả. Trang Hôm nay luôn dựng mới (force-dynamic).
+  return finishSession(u.id, mode, lv, picked.map((p) => ({ lessonId: String(p.lessonId), exIndex: Number(p.exIndex) })), answers);
 }
 
 // ---------- Ôn tập và sổ lỗi ----------

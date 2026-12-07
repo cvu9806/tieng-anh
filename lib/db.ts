@@ -161,6 +161,27 @@ CREATE TABLE IF NOT EXISTS achievements (
   seen INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (user_id, code)
 );
+CREATE TABLE IF NOT EXISTS lesson_reviews (
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  lesson_id TEXT NOT NULL,
+  interval INTEGER NOT NULL DEFAULT 0,
+  reps INTEGER NOT NULL DEFAULT 0,
+  lapses INTEGER NOT NULL DEFAULT 0,
+  due TEXT NOT NULL,
+  last_score REAL,
+  last_at TEXT,
+  PRIMARY KEY (user_id, lesson_id)
+);
+CREATE TABLE IF NOT EXISTS review_sessions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  mode TEXT NOT NULL,
+  score REAL NOT NULL,
+  n INTEGER NOT NULL,
+  level TEXT NOT NULL,
+  detail TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards(user_id, due);
 CREATE INDEX IF NOT EXISTS idx_mistakes_user ON mistakes(user_id, resolved);
 `;
