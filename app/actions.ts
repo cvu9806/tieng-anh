@@ -26,6 +26,7 @@ import { gradeSpeakingAI, gradeWritingAI } from "@/lib/writingAI";
 import { speakingHeuristic, type SpeakingFeedback } from "@/lib/speakingFeedback";
 import { speakingQuestion } from "@/content/practice";
 import { topicById } from "@/content/topics";
+import { questionsOf, readingById } from "@/content/reading";
 import { addTopicCards } from "@/lib/learning";
 
 export type FormState = { error?: string; email?: string; name?: string } | undefined;
@@ -301,4 +302,18 @@ export async function finishTopicQuiz(topicId: string, score: number) {
   const s = Math.max(0, Math.min(1, Number(score) || 0));
   logDaily(u.id, "vocab");
   recordActivity(u.id, s >= 0.8 ? 5 : 3, 3);
+}
+
+/** Chấm bài đọc trên server (đáp án không tin client). */
+export async function submitReading(passageId: string, answers: Answer[], seconds: number | null) {
+  const u = await requireUser();
+  const r = readingById(passageId);
+  if (!r) throw new Error("Không có bài đọc");
+  const qs = questionsOf(r);
+  const g = gradeAll(qs, answers.slice(0, qs.length));
+  run("INSERT INTO reading_attempts (user_id, passage_id, correct, total, seconds) VALUES (?, ?, ?, ?, ?)",
+    u.id, r.id, g.correct, g.total, seconds == null ? null : Math.max(0, Math.min(7200, Math.round(Number(seconds) || 0))));
+  logDaily(u.id, "read");
+  recordActivity(u.id, Math.round(5 + g.score * 15), r.minutes);
+  return { results: g.results, correct: g.correct, total: g.total };
 }

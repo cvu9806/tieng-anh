@@ -172,6 +172,16 @@ CREATE TABLE IF NOT EXISTS lesson_reviews (
   last_at TEXT,
   PRIMARY KEY (user_id, lesson_id)
 );
+CREATE TABLE IF NOT EXISTS reading_attempts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  passage_id TEXT NOT NULL,
+  correct INTEGER NOT NULL,
+  total INTEGER NOT NULL,
+  seconds INTEGER,
+  created_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE INDEX IF NOT EXISTS reading_attempts_user ON reading_attempts(user_id, passage_id);
 CREATE TABLE IF NOT EXISTS review_sessions (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,

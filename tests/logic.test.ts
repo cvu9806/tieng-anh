@@ -381,3 +381,31 @@ test("chủ đề từ vựng: đủ chặng, không trùng, kiểm tra nhanh h�
   }
   assert.equal(hintOf("work-life balance"), "w _ _ _ _ _ _ _ _   b _ _ _ _ _ _");
 });
+
+test("bài đọc: đủ chặng, đáp án hợp lệ, từ điền có trong bài", async () => {
+  const { READING, questionsOf, TFNG, YNNG } = await import("../content/reading.ts");
+  const { normalize } = await import("../lib/grade.ts");
+  assert.equal(new Set(READING.map((r) => r.id)).size, READING.length);
+  for (let s = 0; s <= 7; s++) assert.ok(READING.some((r) => r.stage === s), `chặng ${s} chưa có bài đọc`);
+  for (const r of READING) {
+    const text = normalize(r.paragraphs.map((p) => p.text).join(" "));
+    assert.ok(questionsOf(r).length >= 5, r.id);
+    for (const s of r.sections) {
+      if (s.type === "headings") {
+        const opts = JSON.stringify((s.questions[0] as any).options);
+        for (const q of s.questions) assert.equal(JSON.stringify((q as any).options), opts, `${r.id}: tiêu đề phải dùng chung danh sách`);
+        assert.equal(new Set(s.questions.map((q: any) => q.answer)).size, s.questions.length, `${r.id}: mỗi tiêu đề chỉ dùng 1 lần`);
+        for (const q of s.questions) assert.ok(r.paragraphs.some((p) => `Paragraph ${p.label}` === q.prompt), `${r.id}: ${q.prompt} không có`);
+      }
+      for (const q of s.questions) {
+        if (q.kind === "mcq") {
+          assert.ok(q.answer >= 0 && q.answer < q.options.length, `${r.id}: ${q.prompt}`);
+          if (s.type === "tfng") assert.deepEqual(q.options, TFNG);
+          if (s.type === "ynng") assert.deepEqual(q.options, YNNG);
+        } else {
+          assert.ok(q.answers.some((a) => text.includes(normalize(a)) || /^\d+$/.test(a)), `${r.id}: "${q.answers[0]}" không có trong bài`);
+        }
+      }
+    }
+  }
+});

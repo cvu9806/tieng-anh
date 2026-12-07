@@ -189,6 +189,13 @@ export function topicProgress(userId: number): Record<string, { added: number; m
   return out;
 }
 
+/** Điểm tốt nhất và số lần làm mỗi bài đọc. */
+export function readingBest(userId: number): Record<string, { best: number; total: number; tries: number }> {
+  const rows = all<{ passage_id: string; best: number; total: number; tries: number }>(
+    "SELECT passage_id, MAX(correct) AS best, MAX(total) AS total, COUNT(*) AS tries FROM reading_attempts WHERE user_id = ? GROUP BY passage_id", userId);
+  return Object.fromEntries(rows.map((r) => [r.passage_id, { best: r.best, total: r.total, tries: r.tries }]));
+}
+
 export type Card = { card_id: string; front: string; back: string; example: string | null; ease: number; interval: number; reps: number; lapses: number; due: string };
 
 export function dueCards(userId: number, limit = 20) {

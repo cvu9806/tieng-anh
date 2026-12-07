@@ -14,6 +14,7 @@ export default async function Practice() {
     { href: "/practice/recordings", icon: "🎧", title: "Bản ghi của tôi", desc: "Nghe lại giọng mình khi luyện Nói, so với giọng mẫu." },
     { href: "/practice/listening", icon: "🎧", title: "Nghe chép chính tả", desc: "Nghe từng câu rồi gõ lại, xem mình sót từ nào." },
     { href: "/mock", icon: "📝", title: "Thi thử IELTS", desc: "Đề rút gọn 60 phút đủ 4 kỹ năng, quy ra band." },
+    { href: "/practice/reading", icon: "📖", title: "Luyện Đọc", desc: "14 bài đọc theo chặng, True/False/Not Given, Matching headings, có giải thích." },
     { href: "/practice/vocab", icon: "📚", title: "Từ vựng theo chủ đề", desc: "16 chủ đề theo chặng: công sở, rồi Environment, Technology, Education..." },
     { href: "/review", icon: "🃏", title: "Ôn từ vựng", desc: `${countDue(u.id)} thẻ đến hạn hôm nay.` },
     { href: "/mistakes", icon: "📕", title: "Sổ lỗi", desc: `${countDueMistakes(u.id)} lỗi đến hạn, ${openMistakes(u.id, 500).length} lỗi chưa sửa xong.` },
