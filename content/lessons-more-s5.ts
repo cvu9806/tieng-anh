@@ -1,0 +1,257 @@
+import type { Lesson } from "./types.ts";
+
+// Giai đoạn 2: thêm bài cho Chặng 5 (lên 15 bài).
+export const MORE_S5: Lesson[] = [
+  {
+    id: "s5-u2-l3", stage: 5, unit: "Reading và Listening", title: "Listening Part 2: bản đồ và sơ đồ", minutes: 16, skill: "listening",
+    goal: "Theo được lời chỉ đường để định vị địa điểm trên bản đồ, dạng hay mất điểm ở band 6.",
+    explain: [
+      { heading: "Định hướng trước", body: "Tìm điểm bạn đang đứng (You are here, entrance), hướng bắc, và các địa điểm đã có tên. Đọc tên các ô cần điền để biết thứ tự nghe." },
+      { heading: "Từ chỉ vị trí", body: "opposite (đối diện), next to (cạnh), between A and B, in the corner, at the far end (ở cuối), on your left/right, just past (vừa đi qua), behind, in front of, north/south of." },
+      { heading: "Từ chỉ hướng đi", body: "go straight ahead, turn left, take the second path, follow the path round, go through the gate, cross the bridge. Vẽ mũi tên lên bản đồ khi nghe." },
+    ],
+    examples: [
+      { en: "The cafe is opposite the main entrance, next to the gift shop.", vi: "Quán cà phê đối diện cổng chính, cạnh cửa hàng quà tặng." },
+      { en: "Go straight ahead and take the second path on your right.", vi: "Đi thẳng rồi rẽ vào lối thứ hai bên phải." },
+      { en: "The lake is at the far end of the park, just past the bridge.", vi: "Hồ ở cuối công viên, vừa qua cây cầu." },
+    ],
+    vocab: [
+      { en: "opposite", vi: "đối diện" },
+      { en: "at the far end", vi: "ở tận cuối" },
+      { en: "just past", vi: "vừa đi qua" },
+      { en: "in the corner", vi: "ở góc" },
+    ],
+    exercises: [
+      { kind: "listen", audio: "Welcome to the community centre. You're standing at the main entrance. The library is straight ahead, at the far end of the corridor. The cafe is on your left, opposite the reception desk.", prompt: "Thư viện ở đâu?", options: ["Bên trái cổng", "Cuối hành lang, đi thẳng", "Đối diện lễ tân"], answer: 1, explain: "straight ahead, at the far end of the corridor." },
+      { kind: "listen", audio: "Welcome to the community centre. You're standing at the main entrance. The library is straight ahead, at the far end of the corridor. The cafe is on your left, opposite the reception desk.", prompt: "Quán cà phê nằm đối diện cái gì?", options: ["Thư viện", "Quầy lễ tân", "Cổng chính"], answer: 1, explain: "opposite the reception desk." },
+      { kind: "mcq", prompt: "'between the bank and the post office' nghĩa là:", options: ["Sau ngân hàng", "Nằm giữa ngân hàng và bưu điện", "Đối diện bưu điện"], answer: 1, explain: "between A and B." },
+      { kind: "mcq", prompt: "'Just past the bridge' là:", options: ["Ngay trước cây cầu", "Vừa đi qua cây cầu", "Dưới cây cầu"], answer: 1, explain: "just past = vừa đi qua." },
+      { kind: "fill", prompt: "The toilets are in the ___ of the room, next to the window. (góc)", answers: ["corner"], explain: "in the corner." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["second", "Take", "the", "path", "right", "on", "your"], answer: "Take the second path on your right", explain: "Câu chỉ đường." },
+    ],
+  },
+  {
+    id: "s5-u4-l1", stage: 5, unit: "Writing Task 2 nâng cao", title: "Dạng Advantages – Disadvantages: cân nhắc và kết luận rõ", minutes: 17, skill: "writing",
+    goal: "Viết bài lợi – hại có quan điểm rõ khi đề hỏi 'outweigh'.",
+    explain: [
+      { heading: "Hai kiểu đề", body: "1) 'What are the advantages and disadvantages?' → trình bày cả hai, không bắt buộc ý kiến. 2) 'Do the advantages outweigh the disadvantages?' → PHẢI nói rõ bên nào nặng hơn ngay từ mở bài và lặp lại ở kết bài." },
+      { heading: "Bố cục cho dạng outweigh", body: "Mở bài: paraphrase + I believe the benefits outweigh the drawbacks. Thân 1: bất lợi (bên yếu hơn), có nhượng bộ. Thân 2: lợi ích (bên mạnh hơn), phát triển sâu hơn. Kết: khẳng định lại." },
+      { heading: "Ngôn ngữ cân nhắc", body: "Admittedly, ... / It is true that... However, ... / On balance, ... / These drawbacks are relatively minor compared with..." },
+    ],
+    examples: [
+      { en: "On balance, I believe the benefits of online learning outweigh its drawbacks.", vi: "Cân nhắc kỹ, tôi tin lợi ích của học trực tuyến lớn hơn hạn chế." },
+      { en: "Admittedly, students may feel isolated without face-to-face contact.", vi: "Phải thừa nhận, học viên có thể thấy cô lập khi không gặp trực tiếp." },
+      { en: "However, these drawbacks are relatively minor compared with the flexibility it offers.", vi: "Tuy nhiên, những hạn chế này khá nhỏ so với sự linh hoạt mà nó mang lại." },
+    ],
+    vocab: [
+      { en: "drawback", vi: "hạn chế, điểm bất lợi" },
+      { en: "on balance", vi: "cân nhắc mọi mặt" },
+      { en: "admittedly", vi: "phải thừa nhận rằng" },
+      { en: "relatively minor", vi: "tương đối nhỏ" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Đề: 'Do the advantages outweigh the disadvantages?' Mở bài cần:", options: ["Chỉ paraphrase đề", "Paraphrase + nêu rõ bên nào lớn hơn", "Liệt kê tất cả lợi ích"], answer: 1, explain: "Dạng outweigh bắt buộc có quan điểm." },
+      { kind: "mcq", prompt: "Đoạn thân nào nên dài và sâu hơn?", options: ["Bên mình cho là yếu hơn", "Bên mình cho là nặng hơn", "Bằng nhau tuyệt đối"], answer: 1, explain: "Phát triển kỹ hơn bên mình ủng hộ." },
+      { kind: "mcq", prompt: "Từ dùng để nhượng bộ:", options: ["Admittedly,", "Therefore,", "For instance,"], answer: 0, explain: "Admittedly = phải thừa nhận." },
+      { kind: "fill", prompt: "On ___, the benefits are greater. (cân nhắc mọi mặt)", answers: ["balance"], explain: "On balance." },
+      { kind: "listen", audio: "If the question asks whether advantages outweigh disadvantages, sitting on the fence is the biggest mistake. The examiner needs to see a clear position throughout the essay.", prompt: "Lỗi lớn nhất là gì?", options: ["Viết quá dài", "Không chọn bên rõ ràng", "Dùng ví dụ cá nhân"], answer: 1, explain: "sitting on the fence = lưng chừng, không chọn bên." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["outweigh", "The", "benefits", "the", "drawbacks"], answer: "The benefits outweigh the drawbacks", explain: "outweigh + tân ngữ." },
+    ],
+  },
+  {
+    id: "s5-u4-l2", stage: 5, unit: "Writing Task 2 nâng cao", title: "Dạng Problem – Solution: giải pháp khớp với vấn đề", minutes: 17, skill: "writing",
+    goal: "Viết bài vấn đề – giải pháp mà mỗi giải pháp trả lời đúng một vấn đề đã nêu.",
+    explain: [
+      { heading: "Bố cục", body: "Thân 1: 2 vấn đề (hoặc nguyên nhân), mỗi cái có giải thích. Thân 2: 2 giải pháp tương ứng theo cùng thứ tự. Giám khảo thích thấy giải pháp 'khớp' vấn đề." },
+      { heading: "Giải pháp cụ thể", body: "Nêu AI làm, LÀM GÌ, VÌ SAO hiệu quả: 'Local governments could offer tax breaks to companies that let staff work remotely, which would reduce rush-hour traffic.' Tránh: 'People should be more aware'." },
+      { heading: "Ngôn ngữ", body: "Vấn đề: A major problem is... / This leads to... Giải pháp: One effective solution would be to... / This could be addressed by + V-ing / ... would help to + V." },
+    ],
+    examples: [
+      { en: "A major problem caused by tourism is the rising cost of housing for local people.", vi: "Một vấn đề lớn do du lịch gây ra là giá nhà tăng với người dân địa phương." },
+      { en: "This could be addressed by limiting the number of short-term rentals.", vi: "Có thể giải quyết bằng cách giới hạn số nhà cho thuê ngắn hạn." },
+      { en: "Such a measure would help to keep rents affordable for residents.", vi: "Biện pháp đó sẽ giúp giữ giá thuê phù hợp với cư dân." },
+    ],
+    vocab: [
+      { en: "address a problem", vi: "giải quyết vấn đề" },
+      { en: "tackle", vi: "xử lý, đối phó" },
+      { en: "incentive", vi: "ưu đãi, động lực" },
+      { en: "tax break", vi: "giảm thuế" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Giải pháp nào cụ thể nhất cho ô nhiễm do xe máy?", options: ["People should care more about the environment.", "Cities could expand metro lines and offer cheap monthly passes, so fewer people need motorbikes.", "Pollution is bad."], answer: 1, explain: "Ai làm, làm gì, vì sao hiệu quả." },
+      { kind: "mcq", prompt: "Thân bài 2 nêu giải pháp theo thứ tự nào?", options: ["Ngẫu nhiên", "Khớp thứ tự các vấn đề ở thân bài 1", "Giải pháp ngắn trước"], answer: 1, explain: "Khớp vấn đề giúp mạch lạc." },
+      { kind: "mcq", prompt: "This problem could be addressed by ___ more teachers.", options: ["hire", "to hire", "hiring"], answer: 2, explain: "by + V-ing." },
+      { kind: "fill", prompt: "Governments should ___ the problem of plastic waste. (xử lý, 6 chữ cái)", answers: ["tackle", "address"], explain: "tackle / address a problem." },
+      { kind: "listen", audio: "One problem with living in a big city is loneliness. A practical solution would be for local councils to fund community clubs, which give people a regular place to meet their neighbours.", prompt: "Giải pháp được nêu là gì?", options: ["Chuyển về nông thôn", "Chính quyền tài trợ câu lạc bộ cộng đồng", "Dùng mạng xã hội nhiều hơn"], answer: 1, explain: "local councils to fund community clubs." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["solution", "One", "would", "be", "to", "tax", "plastic"], answer: "One solution would be to tax plastic", explain: "One solution would be to + V." },
+    ],
+  },
+  {
+    id: "s5-u4-l3", stage: 5, unit: "Writing Task 2 nâng cao", title: "Câu phức cho band 6.5+: rút gọn mệnh đề và phân từ", minutes: 16, skill: "grammar",
+    goal: "Viết câu phức chính xác để đạt tiêu chí Grammatical Range ở band 6.5–7.",
+    explain: [
+      { heading: "Rút gọn mệnh đề quan hệ", body: "People who live in cities... → People living in cities... (chủ động → V-ing). Products which are made in Vietnam... → Products made in Vietnam... (bị động → V3)." },
+      { heading: "Mệnh đề phân từ", body: "Having finished the report, she went home. (Sau khi làm xong). Faced with high costs, many firms closed. (Đối mặt với...). Chủ ngữ hai vế phải là một." },
+      { heading: "Lỗi treo", body: "SAI: Walking to work, the rain started. (mưa không đi bộ). ĐÚNG: Walking to work, I got caught in the rain." },
+    ],
+    examples: [
+      { en: "People living in large cities often suffer from stress.", vi: "Người sống ở thành phố lớn thường bị căng thẳng." },
+      { en: "Faced with rising costs, many small businesses have closed.", vi: "Đối mặt với chi phí tăng, nhiều doanh nghiệp nhỏ đã đóng cửa." },
+      { en: "Having finished their degrees, many graduates move abroad.", vi: "Học xong đại học, nhiều sinh viên ra nước ngoài." },
+    ],
+    vocab: [
+      { en: "participle", vi: "phân từ" },
+      { en: "graduate", vi: "người tốt nghiệp" },
+      { en: "suffer from", vi: "chịu, bị (bệnh, vấn đề)" },
+      { en: "be faced with", vi: "đối mặt với" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Rút gọn: 'Students who study abroad gain independence.'", options: ["Students studied abroad gain independence.", "Students studying abroad gain independence.", "Students to study abroad gain independence."], answer: 1, explain: "Chủ động → V-ing." },
+      { kind: "mcq", prompt: "Rút gọn: 'Goods which are imported from China are cheap.'", options: ["Goods importing from China", "Goods imported from China", "Goods import from China"], answer: 1, explain: "Bị động → V3." },
+      { kind: "mcq", prompt: "Câu nào bị lỗi treo?", options: ["Arriving late, I missed the start.", "Arriving late, the meeting had already started.", "Having arrived late, I apologised."], answer: 1, explain: "Cuộc họp không 'arriving late'." },
+      { kind: "fill", prompt: "___ finished the project, the team celebrated. (Having/Have)", answers: ["having"], explain: "Having + V3." },
+      { kind: "listen", audio: "Faced with a shortage of nurses, the hospital started recruiting staff from overseas.", prompt: "Bệnh viện đã làm gì?", options: ["Cắt giảm y tá", "Tuyển nhân viên từ nước ngoài", "Đóng cửa một khoa"], answer: 1, explain: "recruiting staff from overseas." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["in", "People", "cities", "living", "work", "longer"], answer: "People living in cities work longer", explain: "Rút gọn mệnh đề quan hệ." },
+    ],
+  },
+  {
+    id: "s5-u5-l1", stage: 5, unit: "Reading nâng cao", title: "Matching Features: nối ý kiến với nhà nghiên cứu", minutes: 16, skill: "reading",
+    goal: "Nối nhận định với đúng người nói, khi tên xuất hiện nhiều lần trong bài.",
+    explain: [
+      { heading: "Scan tên trước", body: "Khoanh tất cả chỗ xuất hiện mỗi tên trong bài (kể cả họ được nhắc lại: 'Smith argues... Later, Smith...'). Một người có thể nói ở nhiều đoạn." },
+      { heading: "Đối chiếu ý, không đối chiếu từ", body: "Nhận định trong câu hỏi đã được paraphrase. Đọc kỹ câu quanh tên, chú ý động từ báo cáo: claims, doubts, suggests, found, warns." },
+      { heading: "Động từ báo cáo nói lên thái độ", body: "claims/argues (khẳng định, có thể chưa chắc), doubts/questions (nghi ngờ), found/showed (có bằng chứng), warns (cảnh báo), suggests (gợi ý, chưa chắc)." },
+    ],
+    examples: [
+      { en: "Professor Lee claims that bilingual children are better at multitasking.", vi: "Giáo sư Lee khẳng định trẻ song ngữ đa nhiệm tốt hơn." },
+      { en: "However, Dr Brown questions whether the effect lasts into adulthood.", vi: "Tuy nhiên, tiến sĩ Brown nghi ngờ hiệu ứng đó có kéo dài đến tuổi trưởng thành không." },
+      { en: "A later study by Garcia found no significant difference.", vi: "Một nghiên cứu sau của Garcia không thấy khác biệt đáng kể." },
+    ],
+    vocab: [
+      { en: "claim", vi: "khẳng định" },
+      { en: "question (v)", vi: "đặt nghi vấn" },
+      { en: "warn", vi: "cảnh báo" },
+      { en: "significant", vi: "đáng kể" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "\"Dr Brown questions whether the effect lasts.\" Brown:", options: ["Chắc chắn hiệu ứng kéo dài", "Nghi ngờ hiệu ứng kéo dài", "Không bàn đến"], answer: 1, explain: "questions whether = nghi ngờ." },
+      { kind: "mcq", prompt: "Đọc: \"Lee claims bilingual children multitask better. Garcia found no significant difference.\" Ai nói 'bằng chứng không ủng hộ lợi thế này'?", options: ["Lee", "Garcia", "Cả hai"], answer: 1, explain: "found no significant difference." },
+      { kind: "mcq", prompt: "Động từ báo cáo thể hiện có bằng chứng:", options: ["suggests", "claims", "found"], answer: 2, explain: "found / showed / demonstrated." },
+      { kind: "fill", prompt: "Experts ___ that sea levels could rise by one metre. (cảnh báo)", answers: ["warn"], explain: "warn = cảnh báo." },
+      { kind: "listen", audio: "While Patel believes that remote work increases productivity, Novak warns that it may damage creativity, because people have fewer unplanned conversations.", prompt: "Ai lo ngại về sự sáng tạo?", options: ["Patel", "Novak", "Không ai"], answer: 1, explain: "Novak warns... damage creativity." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["no", "Garcia", "difference", "found"], answer: "Garcia found no difference", explain: "found + kết quả." },
+    ],
+  },
+  {
+    id: "s5-u5-l2", stage: 5, unit: "Reading nâng cao", title: "Yes / No / Not Given: quan điểm của tác giả", minutes: 16, skill: "reading",
+    goal: "Phân biệt quan điểm tác giả với thông tin thực tế và với ý của người khác trong bài.",
+    explain: [
+      { heading: "Khác TRUE/FALSE", body: "YES/NO/NOT GIVEN hỏi tác giả NGHĨ gì (claims, views), không hỏi sự kiện. Thường gặp ở bài đọc có tính tranh luận." },
+      { heading: "Dấu hiệu quan điểm", body: "Tính từ đánh giá (worrying, encouraging, misguided), trạng từ (clearly, unfortunately, surprisingly), động từ khuyết thiếu (should, must), cụm I would argue / It seems..." },
+      { heading: "Ý người khác ≠ ý tác giả", body: "'Some critics argue that...' là ý người khác. Nếu tác giả sau đó viết 'This view is mistaken', thì tác giả NO với nhận định đó." },
+    ],
+    examples: [
+      { en: "Some critics argue that video games make children violent.", vi: "Một số nhà phê bình cho rằng trò chơi điện tử khiến trẻ hung hăng." },
+      { en: "This view, however, is not supported by the evidence.", vi: "Tuy nhiên, quan điểm này không có bằng chứng ủng hộ." },
+      { en: "It is encouraging that more schools now teach coding.", vi: "Đáng mừng là nhiều trường giờ dạy lập trình." },
+    ],
+    vocab: [
+      { en: "critic", vi: "người phê bình" },
+      { en: "misguided", vi: "sai lầm, lầm lạc" },
+      { en: "encouraging", vi: "đáng mừng, khích lệ" },
+      { en: "evidence", vi: "bằng chứng" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Bài: \"Some critics argue games cause violence. This view, however, is not supported by the evidence.\" Nhận định 'Games make children violent' theo tác giả:", options: ["YES", "NO", "NOT GIVEN"], answer: 1, explain: "Tác giả bác bỏ ý của critics." },
+      { kind: "mcq", prompt: "Bài: \"It is encouraging that more schools teach coding.\" Nhận định: 'The writer welcomes the increase in coding classes.'", options: ["YES", "NO", "NOT GIVEN"], answer: 0, explain: "encouraging = tác giả thấy tích cực." },
+      { kind: "mcq", prompt: "Bài nói nhiều trường dạy lập trình nhưng không nói tác giả nghĩ gì về giáo viên. Nhận định: 'The writer thinks coding teachers are underpaid.'", options: ["YES", "NO", "NOT GIVEN"], answer: 2, explain: "Không có quan điểm về lương giáo viên." },
+      { kind: "fill", prompt: "The claim is not supported by the ___. (bằng chứng)", answers: ["evidence"], explain: "evidence." },
+      { kind: "listen", audio: "Many people assume that city life is always more stressful. In my view, this is an oversimplification: rural areas have their own pressures, such as isolation and a lack of services.", prompt: "Người nói nghĩ gì về ý 'sống ở thành phố luôn căng thẳng hơn'?", options: ["Hoàn toàn đúng", "Là đơn giản hóa quá mức", "Không có ý kiến"], answer: 1, explain: "this is an oversimplification." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["view", "This", "misguided", "is"], answer: "This view is misguided", explain: "Tác giả bác bỏ một quan điểm." },
+    ],
+  },
+  {
+    id: "s5-u6-l1", stage: 5, unit: "Speaking Part 3 và từ vựng", title: "Speaking Part 3: trả lời sâu bằng khung giải thích – ví dụ – so sánh", minutes: 16, skill: "speaking",
+    goal: "Trả lời câu hỏi trừu tượng Part 3 trong 40–60 giây, có lập luận và ví dụ.",
+    explain: [
+      { heading: "Khung trả lời", body: "1) Trả lời thẳng: I'd say that... 2) Giải thích: mainly because... 3) Ví dụ: For instance, in Vietnam... 4) Mở rộng: so sánh quá khứ/hiện tại, hoặc hai nhóm người: Whereas in the past..., nowadays..." },
+      { heading: "Nói về xu hướng", body: "There's been a shift towards... / It's becoming increasingly common for... / This is largely due to..." },
+      { heading: "Hedging (nói giảm chắc chắn)", body: "It depends on... / To some extent... / I suppose... / It's hard to generalise, but... Giúp câu trả lời tinh tế hơn, hợp với câu hỏi rộng." },
+    ],
+    examples: [
+      { en: "I'd say that young people read less nowadays, mainly because of social media.", vi: "Tôi cho là giới trẻ ngày nay đọc ít hơn, chủ yếu vì mạng xã hội." },
+      { en: "Whereas in the past people wrote letters, nowadays they send instant messages.", vi: "Ngày trước người ta viết thư, còn bây giờ thì nhắn tin tức thì." },
+      { en: "It's hard to generalise, but there's been a shift towards working for small start-ups.", vi: "Khó nói chung, nhưng đã có sự dịch chuyển sang làm cho công ty khởi nghiệp nhỏ." },
+    ],
+    vocab: [
+      { en: "a shift towards", vi: "sự chuyển dịch sang" },
+      { en: "increasingly", vi: "ngày càng" },
+      { en: "generalise", vi: "khái quát hóa" },
+      { en: "to some extent", vi: "ở một mức độ nào đó" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu trả lời Part 3 tốt hơn cho 'Why do people move to cities?':", options: ["Because of jobs.", "Mainly for job opportunities. For instance, most tech companies are based in Hanoi or Ho Chi Minh City, so young graduates have little choice.", "I don't live in a city."], answer: 1, explain: "Lý do + ví dụ cụ thể." },
+      { kind: "mcq", prompt: "Cụm 'hedging' phù hợp:", options: ["Definitely, always.", "It depends on the person, but generally...", "Everyone knows that..."], answer: 1, explain: "Nói giảm mức chắc chắn." },
+      { kind: "mcq", prompt: "It's becoming ___ common for couples to marry later.", options: ["increase", "increasingly", "increased"], answer: 1, explain: "Trạng từ bổ nghĩa cho tính từ common." },
+      { kind: "fill", prompt: "There's been a ___ towards online shopping. (sự chuyển dịch)", answers: ["shift"], explain: "a shift towards." },
+      { kind: "listen", audio: "To some extent, yes. Whereas my parents stayed in one company for thirty years, people my age change jobs every two or three years, largely because they want to learn new skills.", prompt: "Theo người nói, vì sao người trẻ hay đổi việc?", options: ["Vì lương thấp", "Vì muốn học kỹ năng mới", "Vì bị sa thải"], answer: 1, explain: "largely because they want to learn new skills." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["hard", "It's", "generalise", "to"], answer: "It's hard to generalise", explain: "Câu hedging." },
+    ],
+  },
+  {
+    id: "s5-u6-l2", stage: 5, unit: "Speaking Part 3 và từ vựng", title: "Từ vựng chủ đề: Môi trường", minutes: 15, skill: "vocab",
+    goal: "Dùng collocation về môi trường chính xác cho Writing Task 2 và Speaking Part 3.",
+    explain: [
+      { heading: "Vấn đề", body: "climate change, global warming, air pollution, deforestation (phá rừng), plastic waste, carbon emissions (khí thải carbon), extreme weather events." },
+      { heading: "Hành động", body: "reduce/cut emissions, switch to renewable energy (năng lượng tái tạo), protect endangered species (loài nguy cấp), raise awareness of, impose a tax on." },
+      { heading: "Collocation hay sai", body: "do harm to / cause damage to the environment (không nói 'make damage'). have an impact on. take measures to + V." },
+    ],
+    examples: [
+      { en: "Governments should impose a tax on single-use plastic.", vi: "Chính phủ nên đánh thuế nhựa dùng một lần." },
+      { en: "Switching to renewable energy would cut carbon emissions significantly.", vi: "Chuyển sang năng lượng tái tạo sẽ cắt giảm đáng kể khí thải carbon." },
+      { en: "Deforestation has a serious impact on endangered species.", vi: "Phá rừng ảnh hưởng nghiêm trọng đến các loài nguy cấp." },
+    ],
+    vocab: [
+      { en: "renewable energy", vi: "năng lượng tái tạo" },
+      { en: "carbon emissions", vi: "khí thải carbon" },
+      { en: "deforestation", vi: "nạn phá rừng" },
+      { en: "endangered species", vi: "loài có nguy cơ tuyệt chủng" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Collocation đúng:", options: ["make damage to the environment", "cause damage to the environment", "do damage on the environment"], answer: 1, explain: "cause damage to." },
+      { kind: "mcq", prompt: "Solar and wind power are examples of:", options: ["fossil fuels", "renewable energy", "carbon emissions"], answer: 1, explain: "Năng lượng tái tạo." },
+      { kind: "mcq", prompt: "Governments must take ___ to protect forests.", options: ["measures", "actions to", "steps on"], answer: 0, explain: "take measures to + V." },
+      { kind: "fill", prompt: "Cutting down forests is called ___. (phá rừng)", answers: ["deforestation"], explain: "deforestation." },
+      { kind: "listen", audio: "Although individuals can recycle and use less plastic, I'd argue that the biggest impact comes from governments switching to renewable energy.", prompt: "Theo người nói, tác động lớn nhất đến từ đâu?", options: ["Cá nhân tái chế", "Chính phủ chuyển sang năng lượng tái tạo", "Ít dùng nhựa"], answer: 1, explain: "the biggest impact comes from governments switching to renewable energy." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["cut", "We", "emissions", "must", "carbon"], answer: "We must cut carbon emissions", explain: "cut emissions." },
+    ],
+  },
+  {
+    id: "s5-u6-l3", stage: 5, unit: "Speaking Part 3 và từ vựng", title: "Từ vựng chủ đề: Công nghệ và Giáo dục", minutes: 15, skill: "vocab",
+    goal: "Có sẵn cụm từ chính xác cho hai chủ đề ra nhiều nhất trong IELTS.",
+    explain: [
+      { heading: "Công nghệ", body: "rely on / be dependent on technology, screen time, digital literacy (kỹ năng số), cyberbullying (bắt nạt trên mạng), automation (tự động hóa), artificial intelligence, invade privacy." },
+      { heading: "Giáo dục", body: "tuition fees (học phí), compulsory education (giáo dục bắt buộc), vocational training (đào tạo nghề), rote learning (học vẹt), critical thinking, academic performance, distance learning." },
+      { heading: "Kết hợp hai chủ đề", body: "Technology has transformed the way students learn. / Online platforms have made education more accessible to people in rural areas." },
+    ],
+    examples: [
+      { en: "Many teenagers are heavily dependent on their smartphones.", vi: "Nhiều thiếu niên phụ thuộc nặng vào điện thoại." },
+      { en: "Schools should focus on critical thinking rather than rote learning.", vi: "Trường học nên tập trung vào tư duy phản biện thay vì học vẹt." },
+      { en: "Online platforms have made education more accessible to people in rural areas.", vi: "Các nền tảng trực tuyến đã giúp người ở nông thôn tiếp cận giáo dục dễ hơn." },
+    ],
+    vocab: [
+      { en: "rote learning", vi: "học vẹt" },
+      { en: "vocational training", vi: "đào tạo nghề" },
+      { en: "automation", vi: "tự động hóa" },
+      { en: "accessible", vi: "dễ tiếp cận" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Học thuộc lòng không hiểu gọi là:", options: ["critical thinking", "rote learning", "distance learning"], answer: 1, explain: "rote learning." },
+      { kind: "mcq", prompt: "Training for a specific job such as plumbing:", options: ["vocational training", "compulsory education", "tuition fees"], answer: 0, explain: "Đào tạo nghề." },
+      { kind: "mcq", prompt: "Many people are too dependent ___ technology.", options: ["of", "on", "with"], answer: 1, explain: "dependent on." },
+      { kind: "fill", prompt: "Machines replacing human workers is called ___. (tự động hóa)", answers: ["automation"], explain: "automation." },
+      { kind: "listen", audio: "In my opinion, the main benefit of online courses is that they make education accessible to people who live far from universities or who work full time.", prompt: "Lợi ích chính của khóa học trực tuyến theo người nói:", options: ["Rẻ hơn", "Giúp nhiều người tiếp cận giáo dục hơn", "Chất lượng cao hơn"], answer: 1, explain: "make education accessible." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["transformed", "Technology", "has", "education"], answer: "Technology has transformed education", explain: "has + V3." },
+    ],
+  },
+];

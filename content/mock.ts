@@ -1,4 +1,5 @@
 import type { Exercise } from "./types.ts";
+import { MORE_MOCKS } from "./mock-more.ts";
 
 // Đề thi thử rút gọn đủ 4 kỹ năng (khoảng 60 phút). Nghe và Đọc chấm tự động, Viết và Nói dùng bộ chấm có sẵn.
 // Câu hỏi Nghe/Đọc chỉ dùng kiểu mcq và fill (không có audio riêng: audio là cả đoạn của phần thi).
@@ -188,6 +189,7 @@ export const MOCK_TESTS: MockTest[] = [
       { part: 3, q: "Some people say technology makes us less social. To what extent do you agree?" },
     ],
   },
+  ...MORE_MOCKS,
 ];
 
 export const mockById = (id: string) => MOCK_TESTS.find((m) => m.id === id);

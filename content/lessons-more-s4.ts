@@ -1,0 +1,257 @@
+import type { Lesson } from "./types.ts";
+
+// Giai đoạn 2: thêm bài cho Chặng 4 (lên 15 bài).
+export const MORE_S4: Lesson[] = [
+  {
+    id: "s4-u3-l3", stage: 4, unit: "Listening", title: "Listening Part 4: bài giảng và điền ghi chú", minutes: 16, skill: "listening",
+    goal: "Theo dõi bài giảng một người nói, đoán trước loại từ cần điền và không lạc chỗ.",
+    explain: [
+      { heading: "Trước khi nghe", body: "Có khoảng 30–45 giây đọc câu hỏi. Gạch chân từ khóa và đoán loại từ cần điền: danh từ số ít/số nhiều, số, tính từ. Ví dụ: 'a ___ increase' → thường là tính từ hoặc số (a 20% increase)." },
+      { heading: "Bám theo câu dẫn", body: "Part 4 không có nghỉ giữa bài. Người giảng dùng câu dẫn: Now let's turn to... / Another factor is... / Finally... Nghe câu dẫn để biết đang ở câu hỏi nào." },
+      { heading: "Chính tả và giới hạn từ", body: "ONE WORD ONLY nghĩa là chỉ 1 từ. Sai chính tả hoặc thiếu -s số nhiều đều mất điểm. Đáp án thường là từ nghe được nguyên văn, còn từ trong đề đã được nói khác đi (paraphrase)." },
+    ],
+    examples: [
+      { en: "Now let's turn to the second reason, which is cost.", vi: "Bây giờ chuyển sang lý do thứ hai, đó là chi phí." },
+      { en: "Researchers measured the noise levels in forty classrooms.", vi: "Các nhà nghiên cứu đo độ ồn ở 40 lớp học." },
+      { en: "The most surprising finding concerned the use of plants.", vi: "Phát hiện bất ngờ nhất liên quan đến việc dùng cây xanh." },
+    ],
+    vocab: [
+      { en: "finding", vi: "kết quả nghiên cứu, phát hiện" },
+      { en: "measure", vi: "đo lường" },
+      { en: "factor", vi: "yếu tố" },
+      { en: "concern", vi: "liên quan đến; mối lo" },
+    ],
+    exercises: [
+      { kind: "listen", audio: "Today's lecture is about urban bees. Surprisingly, bees often do better in cities than in the countryside. The main reason is variety: city gardens and parks contain hundreds of different flowers, while modern farms usually grow just one crop. The second factor is chemicals. Farmers spray pesticides, but most city councils have now banned them in public parks.", prompt: "Theo bài giảng, lý do chính ong sống tốt ở thành phố là gì?", options: ["Thành phố ấm hơn", "Hoa ở thành phố đa dạng hơn", "Thành phố có ít ong hơn"], answer: 1, explain: "The main reason is variety: hundreds of different flowers." },
+      { kind: "listen", audio: "Today's lecture is about urban bees. Surprisingly, bees often do better in cities than in the countryside. The main reason is variety: city gardens and parks contain hundreds of different flowers, while modern farms usually grow just one crop. The second factor is chemicals. Farmers spray pesticides, but most city councils have now banned them in public parks.", prompt: "Yếu tố thứ hai là gì?", options: ["Hóa chất trừ sâu", "Thời tiết", "Số lượng công viên"], answer: 0, explain: "The second factor is chemicals." },
+      { kind: "mcq", prompt: "Ghi chú: 'Farms usually grow only one ___.' Từ cần điền là loại từ gì?", options: ["Động từ", "Danh từ số ít", "Trạng từ"], answer: 1, explain: "Sau 'one' là danh từ số ít: crop." },
+      { kind: "mcq", prompt: "Câu nào báo hiệu người giảng chuyển sang ý mới?", options: ["For example, ...", "Now let's turn to...", "In other words, ..."], answer: 1, explain: "turn to = chuyển sang." },
+      { kind: "fill", prompt: "Most city councils have banned ___ in public parks. (ONE WORD ONLY)", answers: ["pesticides"], explain: "banned them = pesticides. Nhớ -s số nhiều." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["turn", "Now", "to", "let's", "cost"], answer: "Now let's turn to cost", explain: "Câu dẫn chuyển ý." },
+    ],
+  },
+  {
+    id: "s4-u4-l1", stage: 4, unit: "Reading chiến lược", title: "Paraphrase: nhận ra cùng một ý nói bằng từ khác", minutes: 15, skill: "vocab",
+    goal: "Nhận ra từ đồng nghĩa và cấu trúc nói lại, kỹ năng then chốt của cả Nghe và Đọc IELTS.",
+    explain: [
+      { heading: "Vì sao quan trọng", body: "Câu hỏi IELTS hiếm khi dùng đúng từ trong bài. Bài viết: 'the number of cars rose' → câu hỏi: 'car ownership increased'. Tìm ý, không tìm từ giống hệt." },
+      { heading: "3 kiểu paraphrase", body: "1) Đồng nghĩa: buy → purchase, help → assist. 2) Đổi loại từ: grow (động từ) → growth (danh từ). 3) Đổi cấu trúc: Many people use bikes → Bikes are used by many people." },
+      { heading: "Bẫy", body: "Từ giống hệt trong đề thường là bẫy. Chú ý từ chỉ mức độ: all/some/most, always/often, can/must làm nghĩa thay đổi." },
+    ],
+    examples: [
+      { en: "The government plans to reduce air pollution in large cities.", vi: "Chính phủ định giảm ô nhiễm không khí ở các thành phố lớn." },
+      { en: "Authorities intend to cut the level of dirty air in major urban areas.", vi: "Chính quyền dự định giảm mức không khí bẩn ở các đô thị lớn (cùng ý, khác từ)." },
+      { en: "There has been a significant growth in online shopping.", vi: "Mua sắm trực tuyến đã tăng đáng kể." },
+    ],
+    vocab: [
+      { en: "purchase", vi: "mua (trang trọng)" },
+      { en: "assist", vi: "giúp đỡ" },
+      { en: "major", vi: "lớn, chủ yếu" },
+      { en: "intend to", vi: "dự định" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Paraphrase của 'elderly people':", options: ["young adults", "senior citizens", "old buildings"], answer: 1, explain: "senior citizens = người cao tuổi." },
+      { kind: "mcq", prompt: "'Sales grew rapidly' nói lại là:", options: ["There was a rapid growth in sales.", "Sales were slow.", "Sales grew rapid."], answer: 0, explain: "Đổi động từ → danh từ: grew → growth." },
+      { kind: "mcq", prompt: "Bài: 'Some experts believe...' Câu hỏi: 'All experts agree that...' Kết luận:", options: ["Cùng nghĩa", "Khác nghĩa (some ≠ all)", "Không liên quan"], answer: 1, explain: "Từ chỉ mức độ đổi → nghĩa đổi." },
+      { kind: "fill", prompt: "help = ___ (đồng nghĩa trang trọng, bắt đầu bằng a)", answers: ["assist"], explain: "help = assist." },
+      { kind: "listen", audio: "Most residents now travel to work by public transport rather than by car.", prompt: "Câu nào cùng nghĩa?", options: ["The majority of locals commute by bus or train.", "Everyone drives to work.", "Few people use public transport."], answer: 0, explain: "most residents = the majority of locals; travel to work = commute." },
+      { kind: "order", prompt: "Sắp xếp thành câu bị động cùng nghĩa với 'Many people use bikes'", words: ["used", "Bikes", "by", "are", "many", "people"], answer: "Bikes are used by many people", explain: "Đổi chủ động → bị động." },
+    ],
+  },
+  {
+    id: "s4-u4-l2", stage: 4, unit: "Reading chiến lược", title: "Reading: câu hỏi trắc nghiệm (Multiple Choice)", minutes: 16, skill: "reading",
+    goal: "Định vị đoạn chứa đáp án và loại trừ phương án sai có căn cứ.",
+    explain: [
+      { heading: "Các bước", body: "1) Đọc câu hỏi, gạch từ khóa (tên riêng, số, từ hiếm). 2) Tìm đoạn chứa từ khóa. 3) Đọc kỹ 2–3 câu quanh đó. 4) So từng phương án với bài." },
+      { heading: "Vì sao phương án sai", body: "Sai thông tin (bài nói ngược lại); đúng nhưng không trả lời câu hỏi; có từ giống bài nhưng nghĩa khác; quá chung hoặc quá tuyệt đối (always, all, never)." },
+      { heading: "Thứ tự", body: "Câu hỏi trắc nghiệm thường theo thứ tự bài. Nếu câu 3 ở đoạn C, câu 4 nhiều khả năng ở đoạn C hoặc D." },
+    ],
+    examples: [
+      { en: "The study, which followed two thousand workers, was carried out over five years.", vi: "Nghiên cứu theo dõi 2.000 người lao động, kéo dài 5 năm." },
+      { en: "Contrary to expectations, the older employees adapted to the software more quickly.", vi: "Trái với dự đoán, nhân viên lớn tuổi thích nghi phần mềm nhanh hơn." },
+      { en: "The writer suggests that the results should be treated with caution.", vi: "Tác giả cho rằng nên thận trọng với kết quả." },
+    ],
+    vocab: [
+      { en: "carry out", vi: "tiến hành" },
+      { en: "contrary to", vi: "trái với" },
+      { en: "adapt to", vi: "thích nghi với" },
+      { en: "with caution", vi: "một cách thận trọng" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Đọc: \"Contrary to expectations, older employees adapted to the new software more quickly than younger ones.\" Ý đúng:", options: ["Nhân viên trẻ học nhanh hơn, như dự đoán", "Nhân viên lớn tuổi học nhanh hơn, ngoài dự đoán", "Hai nhóm như nhau"], answer: 1, explain: "Contrary to expectations = trái dự đoán." },
+      { kind: "mcq", prompt: "Đọc: \"Coffee was first drunk in Yemen in the 15th century, although the plant itself came from Ethiopia.\" Cây cà phê có nguồn gốc ở:", options: ["Yemen", "Ethiopia", "Không rõ"], answer: 1, explain: "the plant itself came from Ethiopia. Yemen là nơi uống đầu tiên (bẫy)." },
+      { kind: "mcq", prompt: "Phương án có từ 'always' hoặc 'all' thường:", options: ["Luôn đúng", "Cần kiểm tra kỹ vì dễ quá tuyệt đối", "Luôn sai"], answer: 1, explain: "Từ tuyệt đối hay là dấu hiệu bẫy, nhưng vẫn phải đối chiếu bài." },
+      { kind: "mcq", prompt: "Đọc: \"While the scheme reduced traffic, shop owners complained that fewer customers visited.\" Mặt hạn chế của chương trình:", options: ["Giao thông tăng", "Cửa hàng ít khách hơn", "Chi phí cao"], answer: 1, explain: "fewer customers visited." },
+      { kind: "fill", prompt: "Đọc: \"The study was carried out over five years.\" The study lasted ___ years. (số)", answers: ["5", "five"], explain: "over five years." },
+      { kind: "listen", audio: "Although the museum is free, visitors are asked to book a time slot online, especially at weekends.", prompt: "Khách cần làm gì?", options: ["Mua vé", "Đặt khung giờ trên mạng", "Chỉ đến vào cuối tuần"], answer: 1, explain: "book a time slot online." },
+    ],
+  },
+  {
+    id: "s4-u4-l3", stage: 4, unit: "Reading chiến lược", title: "Đọc nhanh trong 20 phút: skim, scan và phân bổ thời gian", minutes: 14, skill: "reading",
+    goal: "Đọc một bài 700 từ trong 20 phút mà không bị kẹt ở câu khó.",
+    explain: [
+      { heading: "Phân bổ thời gian", body: "3 bài trong 60 phút, không có thời gian chép đáp án thêm. Bài 1: ~17 phút, bài 2: ~20 phút, bài 3: ~23 phút. Câu nào quá 2 phút → đánh dấu, đi tiếp, quay lại sau." },
+      { heading: "Skim 2 phút", body: "Đọc tiêu đề, câu đầu mỗi đoạn, câu cuối bài. Ghi 3–4 từ ý chính cạnh mỗi đoạn: 'A – history', 'B – problem'..." },
+      { heading: "Không bỏ trống", body: "Không bị trừ điểm khi sai. Hết giờ thì đoán: TRUE/FALSE/NOT GIVEN đoán NOT GIVEN ít khi tệ hơn đoán bừa." },
+    ],
+    examples: [
+      { en: "The first paragraph introduces the history of the bicycle.", vi: "Đoạn đầu giới thiệu lịch sử xe đạp." },
+      { en: "Skip the difficult question and come back to it later.", vi: "Bỏ qua câu khó và quay lại sau." },
+      { en: "Write a few key words next to each paragraph.", vi: "Ghi vài từ khóa cạnh mỗi đoạn." },
+    ],
+    vocab: [
+      { en: "skim", vi: "đọc lướt lấy ý chính" },
+      { en: "scan", vi: "đọc tìm chi tiết" },
+      { en: "allocate", vi: "phân bổ" },
+      { en: "key word", vi: "từ khóa" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Một câu đã mất 3 phút chưa ra, nên:", options: ["Cố đến khi ra", "Đánh dấu, làm câu khác, quay lại sau", "Bỏ cả bài"], answer: 1, explain: "Không để một câu ăn thời gian của câu khác." },
+      { kind: "mcq", prompt: "Reading IELTS Academic có bao nhiêu bài đọc trong 60 phút?", options: ["2", "3", "4"], answer: 1, explain: "3 bài, 40 câu." },
+      { kind: "mcq", prompt: "Đọc tiêu đề: \"The Hidden Cost of Fast Fashion\". Bài nhiều khả năng nói về:", options: ["Mẹo mua quần áo rẻ", "Tác hại khó thấy của thời trang nhanh", "Lịch sử may mặc"], answer: 1, explain: "Hidden cost = cái giá ẩn." },
+      { kind: "fill", prompt: "Đọc lấy ý chính gọi là ___ (5 chữ cái)", answers: ["skim", "skimming"], explain: "skim = đọc lướt." },
+      { kind: "listen", audio: "In the reading test, you have sixty minutes for forty questions, and there is no extra time to transfer your answers.", prompt: "Có thêm thời gian chép đáp án không?", options: ["Có 10 phút", "Không có", "Có 5 phút"], answer: 1, explain: "no extra time to transfer your answers." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["come", "it", "Skip", "and", "back", "to", "it"], answer: "Skip it and come back to it", explain: "Bỏ qua rồi quay lại." },
+    ],
+  },
+  {
+    id: "s4-u5-l1", stage: 4, unit: "Writing Task 2 nền tảng", title: "Phân tích đề Task 2: nhận dạng 4 dạng đề", minutes: 15, skill: "writing",
+    goal: "Đọc đề trong 2 phút, biết đề hỏi gì và phải trả lời mấy phần.",
+    explain: [
+      { heading: "4 dạng chính", body: "1) Opinion: To what extent do you agree or disagree? 2) Discussion: Discuss both views and give your opinion. 3) Advantages/Disadvantages: Do the advantages outweigh the disadvantages? 4) Problem/Solution hoặc Cause/Effect: What are the causes? What can be done?" },
+      { heading: "Trả lời đủ phần", body: "Đề có 2 câu hỏi thì thân bài phải trả lời cả 2. Thiếu một phần là Task Response khó qua band 5." },
+      { heading: "Gạch chủ đề và giới hạn", body: "Ví dụ 'Children should learn a foreign language at primary school': chủ đề = ngoại ngữ; giới hạn = trẻ em, tiểu học. Viết lan sang người lớn là lạc đề." },
+    ],
+    examples: [
+      { en: "To what extent do you agree or disagree?", vi: "Bạn đồng ý hay phản đối đến mức nào?" },
+      { en: "Discuss both views and give your own opinion.", vi: "Bàn cả hai quan điểm và nêu ý kiến của bạn." },
+      { en: "Do the advantages of this trend outweigh the disadvantages?", vi: "Lợi ích của xu hướng này có lớn hơn bất lợi không?" },
+    ],
+    vocab: [
+      { en: "outweigh", vi: "lớn hơn, nặng hơn" },
+      { en: "to what extent", vi: "đến mức nào" },
+      { en: "trend", vi: "xu hướng" },
+      { en: "measure", vi: "biện pháp" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "\"Some say university should be free. Others disagree. Discuss both views and give your opinion.\" Dạng:", options: ["Opinion", "Discussion", "Problem/Solution"], answer: 1, explain: "Discuss both views." },
+      { kind: "mcq", prompt: "\"Why do many young people move to cities? What problems does this cause?\" Cần trả lời:", options: ["1 câu hỏi", "2 câu hỏi: nguyên nhân và vấn đề", "Chỉ nêu ý kiến"], answer: 1, explain: "Hai câu hỏi → hai đoạn thân bài." },
+      { kind: "mcq", prompt: "Đề về 'teenagers using social media'. Viết chủ yếu về người cao tuổi là:", options: ["Mở rộng hay", "Lạc đề", "Bắt buộc"], answer: 1, explain: "Giới hạn là teenagers." },
+      { kind: "fill", prompt: "Do the advantages ___ the disadvantages? (lớn hơn)", answers: ["outweigh"], explain: "outweigh." },
+      { kind: "listen", audio: "Always spend two or three minutes planning before you write. Decide your position, choose two main ideas, and think of one example for each.", prompt: "Khi lập dàn ý nên chọn bao nhiêu ý chính?", options: ["Một", "Hai", "Bốn"], answer: 1, explain: "choose two main ideas." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["what", "To", "extent", "you", "do", "agree"], answer: "To what extent do you agree", explain: "Câu hỏi dạng Opinion." },
+    ],
+  },
+  {
+    id: "s4-u5-l2", stage: 4, unit: "Writing Task 2 nền tảng", title: "Đoạn thân bài: câu chủ đề, giải thích, ví dụ", minutes: 16, skill: "writing",
+    goal: "Viết một đoạn thân bài 80–100 từ có câu chủ đề rõ và ví dụ cụ thể.",
+    explain: [
+      { heading: "Khung 4 bước", body: "1) Câu chủ đề: nêu 1 ý chính. 2) Giải thích: This is because... / This means that... 3) Ví dụ: For example, ... / A case in point is... 4) Câu chốt: Therefore, ... nối về đề bài." },
+      { heading: "Một đoạn một ý", body: "Mỗi đoạn chỉ phát triển một ý cho sâu, thay vì liệt kê 3–4 ý nông. Liệt kê là lỗi phổ biến khiến điểm Coherence thấp." },
+      { heading: "Ví dụ tốt", body: "Cụ thể, có thể tin được: 'In Vietnam, many office workers now study online in the evening' tốt hơn 'For example, many people do it'. Không cần số liệu thật, nhưng đừng bịa nghiên cứu cụ thể." },
+    ],
+    examples: [
+      { en: "The main advantage of working from home is that employees save time on commuting.", vi: "Lợi ích chính của làm ở nhà là nhân viên tiết kiệm thời gian đi lại." },
+      { en: "This means that they have more energy for their work and their families.", vi: "Điều này nghĩa là họ có thêm sức cho công việc và gia đình." },
+      { en: "For example, in Ho Chi Minh City, many workers spend over an hour in traffic every day.", vi: "Ví dụ, ở TP.HCM nhiều người mất hơn một giờ kẹt xe mỗi ngày." },
+    ],
+    vocab: [
+      { en: "topic sentence", vi: "câu chủ đề" },
+      { en: "a case in point", vi: "một ví dụ điển hình" },
+      { en: "commuting", vi: "việc đi lại đến chỗ làm" },
+      { en: "consequently", vi: "do đó" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu chủ đề tốt nhất cho đoạn về lợi ích của học online:", options: ["There are many things about online learning.", "One key benefit of online learning is flexibility.", "I like online learning very much."], answer: 1, explain: "Nêu đúng một ý rõ ràng." },
+      { kind: "mcq", prompt: "Đoạn liệt kê 4 lợi ích, mỗi cái một câu. Vấn đề là:", options: ["Quá sâu", "Ý nông, thiếu giải thích và ví dụ", "Không có vấn đề"], answer: 1, explain: "Một đoạn nên phát triển một ý." },
+      { kind: "mcq", prompt: "Câu nào là câu giải thích (bước 2)?", options: ["For example, my cousin...", "This is because students can study at any time.", "In conclusion, ..."], answer: 1, explain: "This is because... giải thích ý." },
+      { kind: "fill", prompt: "A case in ___ is Singapore, where public transport is cheap. (một ví dụ điển hình)", answers: ["point"], explain: "a case in point." },
+      { kind: "listen", audio: "Your example does not need real statistics. A clear, believable situation from daily life is enough, and it is safer than inventing a study.", prompt: "Lời khuyên về ví dụ:", options: ["Phải có số liệu thật", "Tình huống đời thường rõ ràng là đủ", "Nên bịa một nghiên cứu"], answer: 1, explain: "A clear, believable situation... is enough." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["is", "This", "because", "they", "save", "time"], answer: "This is because they save time", explain: "Câu giải thích." },
+    ],
+  },
+  {
+    id: "s4-u5-l3", stage: 4, unit: "Writing Task 2 nền tảng", title: "Writing Task 1: mở bài và câu tổng quan (overview)", minutes: 15, skill: "writing",
+    goal: "Viết mở bài paraphrase đề và câu overview nêu 2 đặc điểm nổi bật nhất.",
+    explain: [
+      { heading: "Mở bài", body: "Viết lại đề bằng từ khác, 1 câu: 'The graph shows the number of tourists...' → 'The line graph illustrates how many tourists visited... between 2010 and 2020.'" },
+      { heading: "Overview là bắt buộc", body: "Không có overview thì Task Achievement khó vượt band 5. Overview nêu xu hướng chung hoặc điểm lớn nhất/nhỏ nhất, KHÔNG có số liệu cụ thể. Mở đầu: Overall, ..." },
+      { heading: "Chọn đặc điểm", body: "Hỏi: cái gì tăng/giảm mạnh nhất? cái gì cao nhất suốt giai đoạn? có điểm đổi chiều không? Chọn 2 điều nổi bật nhất." },
+    ],
+    examples: [
+      { en: "The line graph illustrates how many tourists visited three countries between 2010 and 2020.", vi: "Biểu đồ đường thể hiện số du khách đến ba nước từ 2010 đến 2020." },
+      { en: "Overall, the number of visitors to all three countries increased, with Thailand remaining the most popular.", vi: "Nhìn chung, khách đến cả ba nước đều tăng, Thái Lan luôn được ưa chuộng nhất." },
+      { en: "Overall, spending on food fell, whereas spending on technology rose significantly.", vi: "Nhìn chung, chi tiêu cho ăn uống giảm, còn chi cho công nghệ tăng mạnh." },
+    ],
+    vocab: [
+      { en: "illustrate", vi: "minh họa, thể hiện" },
+      { en: "overall", vi: "nhìn chung" },
+      { en: "proportion", vi: "tỉ lệ" },
+      { en: "over the period", vi: "trong suốt giai đoạn" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu overview tốt:", options: ["In 2010, sales were 20 million.", "Overall, sales of e-books rose steadily, while printed book sales declined.", "I think e-books are better."], answer: 1, explain: "Xu hướng chung, không số liệu, không ý kiến cá nhân." },
+      { kind: "mcq", prompt: "Overview có nên chứa số liệu cụ thể không?", options: ["Có, càng nhiều càng tốt", "Không, số liệu để ở thân bài", "Chỉ một số"], answer: 1, explain: "Số liệu chi tiết để ở thân bài." },
+      { kind: "mcq", prompt: "Paraphrase 'The chart shows' tốt:", options: ["The chart show", "The bar chart compares", "The chart is showing about"], answer: 1, explain: "compares / illustrates / gives information about." },
+      { kind: "fill", prompt: "___, the proportion of young people living alone increased. (Nhìn chung)", answers: ["overall"], explain: "Overall mở đầu overview." },
+      { kind: "listen", audio: "A common mistake is to copy the question word for word. Examiners do not count copied words, so your introduction should use your own language.", prompt: "Vì sao không nên chép nguyên đề?", options: ["Giám khảo không tính các từ chép", "Bài sẽ quá ngắn", "Đề có lỗi"], answer: 0, explain: "Examiners do not count copied words." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["graph", "The", "illustrates", "line", "sales"], answer: "The line graph illustrates sales", explain: "Mở bài Task 1." },
+    ],
+  },
+  {
+    id: "s4-u6-l1", stage: 4, unit: "Speaking và từ vựng", title: "Speaking Part 1: công việc, quê hương, sở thích", minutes: 14, skill: "speaking",
+    goal: "Trả lời các chủ đề Part 1 quen thuộc bằng 2–3 câu với từ vựng band 6.",
+    explain: [
+      { heading: "Work", body: "I work as a ... at ... / I'm in charge of... / What I enjoy most is... / The downside is that... Tránh: My job is accountant (thiếu an)." },
+      { heading: "Hometown", body: "I'm from ..., a coastal city in the central region. / It's well known for... / It has changed a lot: there are far more high-rise buildings now." },
+      { heading: "Hobbies", body: "In my free time, I'm really into... / I've been doing it for about two years. / It helps me unwind after a long day." },
+    ],
+    examples: [
+      { en: "I work as a project coordinator at a logistics company.", vi: "Tôi làm điều phối dự án ở một công ty logistics." },
+      { en: "I'm from Hue, a historic city in central Vietnam that's well known for its food.", vi: "Tôi đến từ Huế, thành phố cổ ở miền Trung nổi tiếng về ẩm thực." },
+      { en: "I'm really into running. It helps me unwind after a long day.", vi: "Tôi rất mê chạy bộ. Nó giúp tôi thư giãn sau một ngày dài." },
+    ],
+    vocab: [
+      { en: "be in charge of", vi: "phụ trách" },
+      { en: "the downside", vi: "mặt trừ, điểm không hay" },
+      { en: "be into", vi: "mê, thích" },
+      { en: "unwind", vi: "thư giãn" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu đúng:", options: ["I work as accountant.", "I work as an accountant.", "I am work accountant."], answer: 1, explain: "work as + a/an + nghề." },
+      { kind: "mcq", prompt: "Trả lời Part 1 tốt nhất cho 'Do you like your hometown?':", options: ["Yes.", "Yes, I do. It's a quiet coastal town, so life is relaxed, although there aren't many jobs.", "Yes, I like my hometown because I like it."], answer: 1, explain: "Trả lời + lý do + một chi tiết." },
+      { kind: "mcq", prompt: "'I'm in charge of the sales team' nghĩa là:", options: ["Tôi là thành viên đội bán hàng", "Tôi phụ trách đội bán hàng", "Tôi rời đội bán hàng"], answer: 1, explain: "in charge of = phụ trách." },
+      { kind: "fill", prompt: "Reading helps me ___ after work. (thư giãn, 6 chữ cái)", answers: ["unwind", "relax"], explain: "unwind = relax." },
+      { kind: "listen", audio: "What I enjoy most about my job is meeting new clients. The downside is that I often have to work late at the end of the month.", prompt: "Điểm không hay của công việc là gì?", options: ["Gặp khách mới", "Hay phải làm muộn cuối tháng", "Lương thấp"], answer: 1, explain: "The downside is that I often have to work late." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["really", "I'm", "into", "cooking"], answer: "I'm really into cooking", explain: "be into + danh từ/V-ing." },
+    ],
+  },
+  {
+    id: "s4-u6-l2", stage: 4, unit: "Speaking và từ vựng", title: "Nói trôi chảy: từ nối khi nói và cách câu giờ tự nhiên", minutes: 13, skill: "speaking",
+    goal: "Giữ mạch nói không ngắt quãng dài, dùng từ nối và cụm câu giờ tự nhiên thay vì 'ờ, ờ'.",
+    explain: [
+      { heading: "Câu giờ tự nhiên", body: "Well, ... / That's an interesting question. / Let me think... / I've never really thought about that, but... Dùng một lần, đừng lạm dụng." },
+      { heading: "Từ nối khi nói", body: "Thêm ý: Also, / On top of that, ... Đối lập: But then again, / Having said that, ... Kết quả: So, ... Ví dụ: For instance, / Like, ... (thân mật)." },
+      { heading: "Fluency khác tốc độ", body: "Fluency and Coherence chấm việc nói liền mạch, có tổ chức, không phải nói nhanh. Nói chậm vừa, ít ngắt quãng dài, tự sửa lỗi nhanh là tốt." },
+    ],
+    examples: [
+      { en: "That's an interesting question. I've never really thought about it, but I'd say yes.", vi: "Câu hỏi thú vị đấy. Tôi chưa bao giờ nghĩ kỹ, nhưng chắc là có." },
+      { en: "Having said that, living in a big city can be quite stressful.", vi: "Dù nói vậy, sống ở thành phố lớn có thể khá căng thẳng." },
+      { en: "On top of that, public transport is cheap and convenient.", vi: "Thêm vào đó, giao thông công cộng rẻ và tiện." },
+    ],
+    vocab: [
+      { en: "having said that", vi: "dù nói vậy" },
+      { en: "on top of that", vi: "thêm vào đó" },
+      { en: "let me think", vi: "để tôi nghĩ đã" },
+      { en: "fluency", vi: "độ trôi chảy" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Cụm để đưa ý trái ngược khi nói:", options: ["On top of that", "Having said that", "For instance"], answer: 1, explain: "Having said that = dù nói vậy." },
+      { kind: "mcq", prompt: "Fluency trong IELTS Speaking chủ yếu là:", options: ["Nói thật nhanh", "Nói liền mạch, có tổ chức, ít ngắt quãng dài", "Không bao giờ dừng lại"], answer: 1, explain: "Không phải tốc độ." },
+      { kind: "mcq", prompt: "Khi gặp câu hỏi khó, nên:", options: ["Im lặng 10 giây", "Well, that's a tough one, but I suppose...", "I don't know."], answer: 1, explain: "Câu giờ tự nhiên rồi trả lời." },
+      { kind: "fill", prompt: "On ___ of that, it's very cheap. (thêm vào đó)", answers: ["top"], explain: "On top of that." },
+      { kind: "listen", audio: "Well, I've never really thought about that before, but I'd say people today are busier. On top of that, they spend more time on their phones.", prompt: "Người nói đưa ra mấy ý?", options: ["Một", "Hai", "Ba"], answer: 1, explain: "busier + more time on phones." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["an", "That's", "question", "interesting"], answer: "That's an interesting question", explain: "Câu giờ tự nhiên." },
+    ],
+  },
+];

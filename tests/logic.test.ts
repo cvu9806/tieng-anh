@@ -234,3 +234,18 @@ test("nghe chép và micro", () => {
   assert.equal(micProblemFromError("audio-capture"), "no-mic");
   assert.ok(blocksMic("insecure") && !blocksMic("no-speech"));
 });
+
+test("đề thi thử: đáp án trắc nghiệm hợp lệ, mỗi đề đủ 4 kỹ năng", async () => {
+  const { MOCK_TESTS } = await import("../content/mock.ts");
+  const ids = new Set<string>();
+  for (const m of MOCK_TESTS) {
+    assert.ok(!ids.has(m.id), `trùng id ${m.id}`);
+    ids.add(m.id);
+    assert.ok(m.listening.length >= 2 && m.reading.length >= 2 && m.speaking.length >= 3, m.id);
+    for (const p of [...m.listening, ...m.reading])
+      for (const q of p.questions) {
+        if (q.kind === "mcq") assert.ok(q.answer >= 0 && q.answer < q.options.length, `${m.id}: ${q.prompt}`);
+        else assert.ok(q.answers.length > 0, `${m.id}: ${q.prompt}`);
+      }
+  }
+});
