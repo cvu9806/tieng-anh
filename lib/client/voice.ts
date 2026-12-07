@@ -1,6 +1,8 @@
 // Giọng đọc tiếng Anh của trình duyệt: chọn giọng tốt nhất, nhớ lựa chọn của người học,
 // đọc hội thoại bằng 2 giọng, chia câu dài để Chrome không cắt giữa chừng.
 
+import { audioKey, normalizeForAudio } from "../audioKey.ts";
+
 export type Accent = "us" | "uk";
 export type VoicePrefs = { accent: Accent; speed: number };
 const KEY = "voice-prefs";
@@ -42,7 +44,9 @@ export function splitTurns(text: string): { speaker: string | null; text: string
   const marks: { name: string; at: number; end: number }[] = [];
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) marks.push({ name: m[1], at: m.index, end: m.index + m[0].length });
-  if (marks.length < 2) return [{ speaker: null, text: text.trim() }];
+  // Chỉ coi là hội thoại khi có ít nhất 2 người nói và 3 lượt (tránh nhầm "Paragraph: ... Heading: ...").
+  const NOT_PEOPLE = new Set(["Paragraph", "Heading", "Answer", "Question", "Note", "Claim", "Example", "Topic", "Task", "Part"]);
+  if (marks.length < 3 || new Set(marks.map((m) => m.name)).size < 2 || marks.some((m) => NOT_PEOPLE.has(m.name))) return [{ speaker: null, text: text.trim() }];
   const turns: { speaker: string | null; text: string }[] = [];
   if (marks[0].at > 0 && text.slice(0, marks[0].at).trim()) turns.push({ speaker: null, text: text.slice(0, marks[0].at).trim() });
   marks.forEach((mk, i) => turns.push({ speaker: mk.name, text: text.slice(mk.end, i + 1 < marks.length ? marks[i + 1].at : undefined).trim() }));
@@ -62,11 +66,41 @@ export function chunk(text: string, max = 180): string[] {
   return out;
 }
 
-/** Đọc văn bản. rate là tốc độ gốc của bài (vd 0.65 cho "nghe chậm"), nhân với tốc độ người học chọn. */
+let current: HTMLAudioElement | null = null;
+const missing = new Set<string>();
+
+/**
+ * Đọc văn bản. Có file audio thật tạo sẵn (public/audio, xem scripts/gen_audio.py) thì phát file,
+ * không có thì dùng giọng đọc của trình duyệt. rate: tốc độ gốc của bài (0.9 bình thường, 0.65 "nghe chậm"),
+ * nhân với tốc độ người học chọn.
+ */
 export function speakText(text: string, rate = 0.9): boolean {
+  if (typeof window === "undefined") return false;
+  stopSpeaking();
+  const key = audioKey(normalizeForAudio(text));
+  if (missing.has(key) || typeof Audio === "undefined") return ttsSpeak(text, rate);
+  const a = new Audio(`/audio/${key}.mp3`);
+  a.playbackRate = Math.max(0.5, Math.min(2, (rate / 0.9) * getPrefs().speed));
+  let fell = false;
+  const fallback = () => {
+    if (fell || current !== a) return;
+    fell = true;
+    missing.add(key);
+    current = null;
+    ttsSpeak(text, rate);
+  };
+  a.onerror = fallback;
+  current = a;
+  a.play().catch((e: DOMException) => { if (e?.name !== "AbortError") fallback(); });
+  return true;
+}
+
+/** Đọc bằng giọng của trình duyệt (dự phòng khi không có file audio). */
+export function ttsSpeak(text: string, rate = 0.9): boolean {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return false;
   const synth = window.speechSynthesis;
   synth.cancel();
+  if (current) { current.pause(); current = null; }
   const prefs = getPrefs();
   const voices = englishVoices(prefs.accent);
   const turns = splitTurns(text);
@@ -88,5 +122,13 @@ export function speakText(text: string, rate = 0.9): boolean {
 }
 
 export function stopSpeaking() {
+  if (current) { current.pause(); current = null; }
   if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+/** Có file audio thật cho đoạn này không (dùng để hiện nhãn "giọng thật"). */
+export async function hasRealAudio(text: string): Promise<boolean> {
+  const key = audioKey(normalizeForAudio(text));
+  if (missing.has(key)) return false;
+  try { const r = await fetch(`/audio/${key}.mp3`, { method: "HEAD" }); if (!r.ok) missing.add(key); return r.ok; } catch { return false; }
 }

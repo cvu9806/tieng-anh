@@ -43,7 +43,7 @@ Khi đưa web lên dịch vụ có https thì không cần bước này.
 ```
 app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
 components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
-content/        nội dung học: 8 chặng, 49 bài mẫu đủ 8 chặng 0–7, 2 đề thi thử (content/mock.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
+content/        nội dung học: 8 chặng, 65 bài (chặng 0 và 1 mỗi chặng 15 bài), 2 đề thi thử (content/mock.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
 lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
 tests/          test logic (node --test)
 ```
@@ -60,13 +60,19 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 - **Giữ chân**: lỡ đúng 1 ngày thì tự dùng thẻ đóng băng để giữ chuỗi; mỗi 7 ngày chuỗi được thêm 1 thẻ (giữ tối đa 2). Mục tiêu 6 ngày/tuần. 12 huy hiệu.
 - **Ghi âm**: ghi bằng MediaRecorder cùng lúc với nhận dạng giọng nói (~32 kbps, tối đa 3 phút/bản, giữ 100 bản mới nhất mỗi người). Thông tin bản ghi ở bảng `recordings`; âm thanh nằm ở kho chọn bằng `AUDIO_STORE`: `db` (mặc định, bảng `audio_blobs` trong cùng file SQLite, chuyển cơ sở dữ liệu là âm thanh đi theo) hoặc `fs` (thư mục `AUDIO_DIR`). Thêm kho dịch vụ lưu file (S3, R2) chỉ cần viết thêm một `AudioStore` trong `lib/audioStore.ts`.
 - **Thi thử**: Nghe/Đọc chấm trên server, quy ra band theo thang 40 câu; Viết và Nói dùng bộ chấm có sẵn; band tổng = trung bình 4 kỹ năng làm tròn kiểu IELTS (.25 lên .5, .75 lên số nguyên). Mỗi đoạn nghe tối đa 2 lần.
+- **Audio thật**: câu ví dụ, từ mới, bài nghe, đề thi thử và câu hỏi Nói có file mp3 sẵn trong `public/audio/` (tạo bằng Kokoro TTS, mô hình giấy phép Apache 2.0, chạy offline). Tên file là mã băm của câu (`lib/audioKey.ts`); thiếu file thì app tự dùng giọng đọc của trình duyệt. Sau khi thêm hay sửa nội dung, tạo lại audio:
+  ```
+  node --experimental-strip-types scripts/audio-texts.ts > /tmp/texts.json
+  python scripts/gen_audio.py /tmp/texts.json   # cần kokoro-onnx, ffmpeg; mô hình đặt ở scripts/tts/ (xem đầu file)
+  python scripts/gen_audio.py /tmp/texts.json --prune   # xóa file không còn dùng
+  ```
 - **Quản trị**: `/admin` cho email trong `ADMIN_EMAILS` (phân cách bằng dấu phẩy): người dùng, tỉ lệ quay lại ngày 1/7/30, phễu, bài khó nhất, câu sai nhiều nhất.
 - **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
 - **Chuỗi ngày**: tính theo giờ Việt Nam, ngày nào có điểm là có học.
 
 ## Chưa làm trong MVP
 
-- Mỗi chặng mới có 4–7 bài mẫu, cần thêm nhiều bài để đủ số giờ chuẩn; đề thi thử mới là bản rút gọn (~60 phút), Nghe dùng giọng đọc của trình duyệt; bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
+- Chặng 2–7 mới có 5–6 bài, đang bổ sung lên 15 bài mỗi chặng; đề thi thử mới là bản rút gọn (~60 phút); bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
 - Chấm phát âm chi tiết (cần dịch vụ chấm phát âm riêng). Nhận xét Nói hiện dựa trên bản ghi chữ.
 - Thanh toán, hạn mức gói miễn phí (trang Gói và giá chỉ để giới thiệu).
 - Nhắc qua Zalo hoặc thông báo đẩy, đăng nhập Google.

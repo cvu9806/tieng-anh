@@ -43,7 +43,7 @@ export default function VoiceSettings({ compact = false }: { compact?: boolean }
         <span className="tiny muted" style={{ marginRight: 8 }}>{voiceName ? `Đang dùng: ${voiceName}` : "Máy chưa có giọng tiếng Anh riêng, sẽ dùng giọng mặc định."}</span>
         <button type="button" className="speak-btn" style={{ whiteSpace: "nowrap", flexShrink: 0 }} onClick={() => speakText("Hello! This is how I sound. Let's practise English together.")}>▶ Nghe thử</button>
       </div>
-      {!compact && <p className="tiny muted" style={{ marginBottom: 0 }}>IELTS dùng nhiều giọng (Anh, Úc, Mỹ). Nên luyện cả hai giọng. Lựa chọn được lưu trên máy này.</p>}
+      {!compact && <p className="tiny muted" style={{ marginBottom: 0 }}>Bài nghe trong app dùng audio thật với nhiều giọng Anh và Mỹ như đề IELTS; tốc độ chọn ở đây áp dụng cho mọi bài. Giọng Mỹ/Anh ở trên dùng cho những câu chưa có audio (đọc bằng giọng của máy). Lựa chọn được lưu trên máy này.</p>}
     </div>
   );
 }

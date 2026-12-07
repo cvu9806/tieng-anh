@@ -1,0 +1,256 @@
+import type { Lesson } from "./types.ts";
+
+// Giai đoạn 2: thêm bài cho Chặng 1 (lên 15 bài).
+export const MORE_S1: Lesson[] = [
+  {
+    id: "s1-u4-l1", stage: 1, unit: "Thói quen làm việc", title: "Trạng từ tần suất: always, usually, sometimes, never", minutes: 11, skill: "grammar",
+    goal: "Nói mức độ thường xuyên của một việc và đặt trạng từ đúng chỗ.",
+    explain: [
+      { heading: "Thang tần suất", body: "always (luôn luôn, 100%) > usually (thường, ~80%) > often (hay, ~60%) > sometimes (thỉnh thoảng, ~40%) > rarely (hiếm khi, ~10%) > never (không bao giờ, 0%)." },
+      { heading: "Vị trí", body: "Đứng TRƯỚC động từ thường: I usually start at 8. Đứng SAU to be: She is always on time." },
+      { heading: "Hỏi tần suất", body: "How often do you work from home? – Twice a week. / Once a month. / Every day." },
+    ],
+    examples: [
+      { en: "I usually check my email before the meeting.", vi: "Tôi thường kiểm tra email trước cuộc họp." },
+      { en: "He is never late for work.", vi: "Anh ấy không bao giờ đi làm muộn." },
+      { en: "How often do you work from home? Twice a week.", vi: "Bạn làm ở nhà bao lâu một lần? Hai lần một tuần." },
+    ],
+    vocab: [
+      { en: "on time", vi: "đúng giờ" },
+      { en: "twice a week", vi: "hai lần một tuần" },
+      { en: "once a month", vi: "một lần một tháng" },
+      { en: "rarely", vi: "hiếm khi" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu đúng:", options: ["I check usually my email.", "I usually check my email.", "Usually I check my email always."], answer: 1, explain: "Trạng từ đứng trước động từ thường." },
+      { kind: "mcq", prompt: "Câu đúng:", options: ["She always is busy.", "She is always busy.", "Always she busy."], answer: 1, explain: "Sau to be." },
+      { kind: "mcq", prompt: "0% là:", options: ["rarely", "sometimes", "never"], answer: 2, explain: "never = không bao giờ." },
+      { kind: "fill", prompt: "How ___ do you go to the gym? (bao lâu một lần)", answers: ["often"], explain: "How often." },
+      { kind: "listen", audio: "I usually work from home on Mondays, but I always come to the office on Fridays for the team meeting.", prompt: "Thứ Sáu người nói làm ở đâu?", options: ["Ở nhà", "Ở văn phòng", "Ở quán cà phê"], answer: 1, explain: "always come to the office on Fridays." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["is", "He", "late", "never"], answer: "He is never late", explain: "is + never." },
+    ],
+  },
+  {
+    id: "s1-u4-l2", stage: 1, unit: "Thói quen làm việc", title: "Đếm được, không đếm được: some, any, much, many", minutes: 12, skill: "grammar",
+    goal: "Dùng đúng some/any và much/many với danh từ ở chỗ làm.",
+    explain: [
+      { heading: "Đếm được và không đếm được", body: "Đếm được: a meeting, two meetings. Không đếm được (không thêm -s, không dùng a): information, advice, work, money, water, furniture." },
+      { heading: "some và any", body: "some trong câu khẳng định và khi mời/nhờ: I have some questions. Would you like some tea? any trong câu phủ định và câu hỏi: We don't have any paper. Do you have any questions?" },
+      { heading: "much và many", body: "many + đếm được số nhiều: How many emails? much + không đếm được: How much time? Trong câu khẳng định thường dùng a lot of." },
+    ],
+    examples: [
+      { en: "Do you have any questions?", vi: "Bạn có câu hỏi nào không?" },
+      { en: "I don't have much time today.", vi: "Hôm nay tôi không có nhiều thời gian." },
+      { en: "How many people are in the meeting?", vi: "Cuộc họp có bao nhiêu người?" },
+    ],
+    vocab: [
+      { en: "information", vi: "thông tin (không đếm được)" },
+      { en: "advice", vi: "lời khuyên (không đếm được)" },
+      { en: "paper", vi: "giấy" },
+      { en: "a lot of", vi: "nhiều" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "We don't have ___ paper.", options: ["some", "any", "many"], answer: 1, explain: "Phủ định → any." },
+      { kind: "mcq", prompt: "How ___ emails did you get?", options: ["much", "many", "any"], answer: 1, explain: "emails đếm được → many." },
+      { kind: "mcq", prompt: "Câu đúng:", options: ["Can you give me an information?", "Can you give me some information?", "Can you give me informations?"], answer: 1, explain: "information không đếm được." },
+      { kind: "fill", prompt: "How ___ time do we have? (bao nhiêu)", answers: ["much"], explain: "time không đếm được → much." },
+      { kind: "listen", audio: "We need some more chairs for the training. We don't have any in the store room.", prompt: "Phòng kho có ghế không?", options: ["Có nhiều", "Không có cái nào", "Có vài cái"], answer: 1, explain: "We don't have any." },
+      { kind: "order", prompt: "Sắp xếp thành câu hỏi", words: ["any", "Do", "have", "you", "questions"], answer: "Do you have any questions", explain: "Câu hỏi → any." },
+    ],
+  },
+  {
+    id: "s1-u4-l3", stage: 1, unit: "Thói quen làm việc", title: "Hẹn lịch họp: Are you free...? How about...?", minutes: 11, skill: "speaking",
+    goal: "Hỏi lịch, đề xuất giờ khác và chốt lịch họp bằng lời nói.",
+    explain: [
+      { heading: "Hỏi lịch", body: "Are you free on Thursday afternoon? / Do you have time tomorrow morning? / When is a good time for you?" },
+      { heading: "Đề xuất và từ chối nhẹ", body: "How about 3 o'clock? / What about Friday? Từ chối: Sorry, I'm busy then. / I'm afraid I can't make it." },
+      { heading: "Chốt lịch", body: "Great, Thursday at 3 works for me. / See you then. / I'll send you an invite." },
+    ],
+    examples: [
+      { en: "Are you free on Thursday afternoon?", vi: "Chiều thứ Năm bạn rảnh không?" },
+      { en: "Sorry, I'm busy then. How about Friday morning?", vi: "Xin lỗi, lúc đó tôi bận. Sáng thứ Sáu thì sao?" },
+      { en: "Friday at ten works for me. I'll send you an invite.", vi: "10 giờ thứ Sáu được. Tôi sẽ gửi lời mời họp." },
+    ],
+    vocab: [
+      { en: "free", vi: "rảnh" },
+      { en: "busy", vi: "bận" },
+      { en: "make it", vi: "đến được, sắp xếp được" },
+      { en: "invite", vi: "lời mời (họp)" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Đề xuất giờ khác:", options: ["How about 4 o'clock?", "I am 4 o'clock.", "4 o'clock is me."], answer: 0, explain: "How about + thời gian?" },
+      { kind: "mcq", prompt: "Từ chối lịch sự:", options: ["No.", "I'm afraid I can't make it.", "I don't want."], answer: 1, explain: "I'm afraid... lịch sự." },
+      { kind: "fill", prompt: "Are you ___ on Monday? (rảnh)", answers: ["free"], explain: "free = rảnh." },
+      { kind: "listen", audio: "Tuesday is difficult for me. How about Wednesday at half past two?", prompt: "Người nói đề xuất lúc nào?", options: ["Thứ Ba 2:30", "Thứ Tư 2:30", "Thứ Tư 2:00"], answer: 1, explain: "Wednesday at half past two." },
+      { kind: "listen", audio: "Great, Wednesday at two thirty works for me. I'll send you an invite.", prompt: "Người nói sẽ làm gì?", options: ["Gọi lại", "Gửi lời mời họp", "Hủy họp"], answer: 1, explain: "I'll send you an invite." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["works", "That", "me", "for"], answer: "That works for me", explain: "That works for me = lịch đó được với tôi." },
+    ],
+  },
+  {
+    id: "s1-u5-l1", stage: 1, unit: "Kể lại", title: "Quá khứ đơn: câu hỏi và phủ định với did / didn't", minutes: 12, skill: "grammar",
+    goal: "Hỏi và trả lời về việc đã làm: Did you send it? No, I didn't.",
+    explain: [
+      { heading: "Phủ định", body: "didn't + động từ nguyên mẫu: I didn't go (không phải didn't went)." },
+      { heading: "Câu hỏi", body: "Did + chủ ngữ + động từ nguyên mẫu: Did you finish the report? – Yes, I did. / No, I didn't." },
+      { heading: "Câu hỏi có từ hỏi", body: "What did you do yesterday? Where did you go last weekend? When did she arrive?" },
+    ],
+    examples: [
+      { en: "Did you send the invoice? Yes, I did.", vi: "Bạn đã gửi hóa đơn chưa? Rồi." },
+      { en: "I didn't see the email.", vi: "Tôi đã không thấy email." },
+      { en: "What did you do last weekend?", vi: "Cuối tuần trước bạn làm gì?" },
+    ],
+    vocab: [
+      { en: "invoice", vi: "hóa đơn" },
+      { en: "arrive", vi: "đến nơi" },
+      { en: "last weekend", vi: "cuối tuần trước" },
+      { en: "yesterday", vi: "hôm qua" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu đúng:", options: ["I didn't went.", "I didn't go.", "I not go."], answer: 1, explain: "didn't + V nguyên mẫu." },
+      { kind: "mcq", prompt: "___ you call the client?", options: ["Do", "Did", "Was"], answer: 1, explain: "Quá khứ → Did." },
+      { kind: "mcq", prompt: "Where did she ___ last week?", options: ["went", "go", "goes"], answer: 1, explain: "did + V nguyên mẫu." },
+      { kind: "fill", prompt: "Did you finish it? – No, I ___. (viết tắt)", answers: ["didn't"], explain: "No, I didn't." },
+      { kind: "listen", audio: "I didn't go to the meeting yesterday because I was at the client's office.", prompt: "Hôm qua người nói ở đâu?", options: ["Ở cuộc họp", "Ở văn phòng khách hàng", "Ở nhà"], answer: 1, explain: "I was at the client's office." },
+      { kind: "order", prompt: "Sắp xếp thành câu hỏi", words: ["did", "What", "do", "you", "yesterday"], answer: "What did you do yesterday", explain: "What + did + you + V." },
+    ],
+  },
+  {
+    id: "s1-u5-l2", stage: 1, unit: "Kể lại", title: "Kể chuyến công tác: first, then, after that, finally", minutes: 12, skill: "writing",
+    goal: "Viết 5–6 câu kể lại một chuyến công tác theo đúng trình tự.",
+    explain: [
+      { heading: "Từ nối trình tự", body: "First (đầu tiên), Then (sau đó), After that (sau đó nữa), Finally (cuối cùng). Đặt ở đầu câu, theo sau thường có dấu phẩy với After that và Finally." },
+      { heading: "Dùng quá khứ đơn", body: "Kể chuyện đã xảy ra: we flew, we met, we visited. Chú ý động từ bất quy tắc: fly → flew, meet → met, take → took, have → had." },
+      { heading: "Thêm một câu cảm nhận", body: "It was a useful trip. / The client was very friendly. Câu cuối khiến đoạn văn tự nhiên hơn." },
+    ],
+    examples: [
+      { en: "First, we flew to Da Nang on Monday morning.", vi: "Đầu tiên, chúng tôi bay đi Đà Nẵng sáng thứ Hai." },
+      { en: "Then we met the client at their factory.", vi: "Sau đó chúng tôi gặp khách hàng ở nhà máy của họ." },
+      { en: "Finally, we had dinner together. It was a useful trip.", vi: "Cuối cùng, chúng tôi ăn tối cùng nhau. Đó là một chuyến đi có ích." },
+    ],
+    vocab: [
+      { en: "business trip", vi: "chuyến công tác" },
+      { en: "factory", vi: "nhà máy" },
+      { en: "flew", vi: "đã bay (fly)" },
+      { en: "useful", vi: "có ích" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Từ dùng cho bước cuối:", options: ["First", "Then", "Finally"], answer: 2, explain: "Finally = cuối cùng." },
+      { kind: "mcq", prompt: "Quá khứ của 'meet':", options: ["meeted", "met", "meet"], answer: 1, explain: "meet → met." },
+      { kind: "mcq", prompt: "Quá khứ của 'take':", options: ["took", "taked", "taken"], answer: 0, explain: "take → took." },
+      { kind: "fill", prompt: "We ___ to Hanoi by plane. (fly, quá khứ)", answers: ["flew"], explain: "fly → flew." },
+      { kind: "listen", audio: "First, we visited the new factory. Then we had lunch with the director. After that, we signed the contract.", prompt: "Việc thứ ba là gì?", options: ["Thăm nhà máy", "Ăn trưa với giám đốc", "Ký hợp đồng"], answer: 2, explain: "After that, we signed the contract." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["a", "It", "trip", "useful", "was"], answer: "It was a useful trip", explain: "It was + a + tính từ + danh từ." },
+    ],
+  },
+  {
+    id: "s1-u5-l3", stage: 1, unit: "Kể lại", title: "Email ngắn đầu tiên: chào, mục đích, kết", minutes: 12, skill: "writing",
+    goal: "Viết email 3–5 câu cho đồng nghiệp với bố cục đúng.",
+    explain: [
+      { heading: "Bố cục 4 phần", body: "1) Chào: Hi Lan, / Dear Mr Nam, 2) Mục đích: I'm writing to... / Just a quick note to... 3) Nội dung chính, 1–2 câu. 4) Kết: Thanks, / Best regards, + tên." },
+      { heading: "Hi hay Dear?", body: "Hi + tên cho đồng nghiệp thân. Dear + Mr/Ms + họ hoặc Dear + tên cho thư trang trọng hơn. Đừng viết 'Dear Mr Lan' khi Lan là tên." },
+      { heading: "Câu hay dùng", body: "Please find the file attached. (Tệp đính kèm.) Let me know if you have any questions. (Có câu hỏi thì báo tôi.)" },
+    ],
+    examples: [
+      { en: "Hi Lan, just a quick note to say the meeting is now at 3 pm.", vi: "Chào Lan, báo nhanh là cuộc họp đổi sang 3 giờ chiều." },
+      { en: "Please find the report attached.", vi: "Báo cáo đính kèm trong thư." },
+      { en: "Let me know if you have any questions. Best regards, Minh", vi: "Có câu hỏi gì thì báo tôi nhé. Trân trọng, Minh" },
+    ],
+    vocab: [
+      { en: "attached", vi: "đính kèm" },
+      { en: "best regards", vi: "trân trọng" },
+      { en: "quick note", vi: "lời nhắn nhanh" },
+      { en: "let me know", vi: "cho tôi biết" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Mở đầu email cho đồng nghiệp thân:", options: ["Hi Lan,", "Dear Sir or Madam,", "Hey you,"], answer: 0, explain: "Hi + tên." },
+      { kind: "mcq", prompt: "Câu báo có tệp đính kèm:", options: ["Please find the file attached.", "The file is attach.", "I attach you."], answer: 0, explain: "Please find... attached." },
+      { kind: "mcq", prompt: "Câu kết phù hợp:", options: ["Bye bye!!!", "Best regards,", "End."], answer: 1, explain: "Best regards, + tên." },
+      { kind: "fill", prompt: "Let me ___ if you have any questions. (biết)", answers: ["know"], explain: "Let me know." },
+      { kind: "fill", prompt: "Just a quick ___ to say thank you. (lời nhắn)", answers: ["note"], explain: "a quick note." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["the", "Please", "attached", "find", "report"], answer: "Please find the report attached", explain: "Please find + tệp + attached." },
+    ],
+  },
+  {
+    id: "s1-u6-l1", stage: 1, unit: "Con người và nơi chốn", title: "Mô tả đồng nghiệp: tính cách và ngoại hình", minutes: 11, skill: "vocab",
+    goal: "Mô tả một người bằng 3–4 câu: What is she like? What does she look like?",
+    explain: [
+      { heading: "Hai câu hỏi khác nhau", body: "What is he like? hỏi TÍNH CÁCH: He's friendly and helpful. What does he look like? hỏi NGOẠI HÌNH: He's tall with short hair." },
+      { heading: "Tính cách", body: "friendly (thân thiện), helpful (hay giúp đỡ), hard-working (chăm chỉ), patient (kiên nhẫn), funny (vui tính), quiet (ít nói)." },
+      { heading: "Ngoại hình", body: "tall/short (cao/thấp), long/short hair (tóc dài/ngắn), wears glasses (đeo kính). Ví dụ: She's short with long black hair and she wears glasses." },
+    ],
+    examples: [
+      { en: "What is your manager like? She's patient and very helpful.", vi: "Quản lý của bạn là người thế nào? Chị ấy kiên nhẫn và rất hay giúp đỡ." },
+      { en: "He's tall with short hair and he wears glasses.", vi: "Anh ấy cao, tóc ngắn và đeo kính." },
+    ],
+    vocab: [
+      { en: "helpful", vi: "hay giúp đỡ" },
+      { en: "hard-working", vi: "chăm chỉ" },
+      { en: "patient", vi: "kiên nhẫn" },
+      { en: "wear glasses", vi: "đeo kính" },
+      { en: "quiet", vi: "ít nói" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "'What is she like?' hỏi về:", options: ["Ngoại hình", "Tính cách", "Sở thích"], answer: 1, explain: "be like = tính cách." },
+      { kind: "mcq", prompt: "'What does he look like?' trả lời:", options: ["He's tall with short hair.", "He likes football.", "He's friendly."], answer: 0, explain: "look like = ngoại hình." },
+      { kind: "fill", prompt: "She always helps new staff. She's very ___. (hay giúp đỡ)", answers: ["helpful"], explain: "helpful." },
+      { kind: "mcq", prompt: "Từ trái nghĩa với 'talkative' (nói nhiều):", options: ["quiet", "funny", "tall"], answer: 0, explain: "quiet = ít nói." },
+      { kind: "listen", audio: "Our new designer is quite quiet, but she's very hard-working. She's short with long hair.", prompt: "Nhà thiết kế mới là người thế nào?", options: ["Nói nhiều, lười", "Ít nói nhưng chăm chỉ", "Vui tính, cao"], answer: 1, explain: "quiet... very hard-working." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["glasses", "He", "wears"], answer: "He wears glasses", explain: "wear glasses = đeo kính." },
+    ],
+  },
+  {
+    id: "s1-u6-l2", stage: 1, unit: "Con người và nơi chốn", title: "Nghe thông báo ở sân bay và văn phòng", minutes: 12, skill: "listening",
+    goal: "Bắt đúng thông tin chính trong thông báo: số chuyến bay, cửa, giờ, phòng.",
+    explain: [
+      { heading: "Thông báo có khuôn", body: "Sân bay: 'Flight VN 245 to Singapore is now boarding at gate 12.' Văn phòng: 'The fire alarm test will take place at 10 am.' Biết khuôn thì dễ đoán chỗ chứa thông tin." },
+      { heading: "Nghe từ khóa", body: "boarding (đang lên máy bay), delayed (bị trễ), cancelled (bị hủy), gate (cửa ra máy bay), will take place (sẽ diễn ra)." },
+      { heading: "Số và chữ cái", body: "Số chuyến bay đọc từng số: VN two four five. Cửa: gate twelve. Giờ: ten fifteen = 10:15." },
+    ],
+    examples: [
+      { en: "Flight VN 245 to Singapore is now boarding at gate 12.", vi: "Chuyến bay VN245 đi Singapore đang lên máy bay ở cửa 12." },
+      { en: "The training has been moved to room 4 on the third floor.", vi: "Buổi đào tạo đã chuyển sang phòng 4 tầng ba." },
+    ],
+    vocab: [
+      { en: "boarding", vi: "đang lên máy bay" },
+      { en: "gate", vi: "cửa ra máy bay" },
+      { en: "delayed", vi: "bị trễ" },
+      { en: "cancelled", vi: "bị hủy" },
+      { en: "announcement", vi: "thông báo" },
+    ],
+    exercises: [
+      { kind: "listen", audio: "Attention please. Flight VN two four five to Singapore is now boarding at gate twelve.", prompt: "Chuyến bay lên ở cửa nào?", options: ["Cửa 2", "Cửa 12", "Cửa 20"], answer: 1, explain: "gate twelve." },
+      { kind: "listen", audio: "We are sorry to announce that flight QH one six zero to Da Nang is delayed by forty minutes.", prompt: "Chuyến đi Đà Nẵng thế nào?", options: ["Bị hủy", "Trễ 40 phút", "Trễ 14 phút"], answer: 1, explain: "delayed by forty minutes." },
+      { kind: "listen", audio: "Good morning everyone. The fire alarm test will take place at ten fifteen today. Please do not leave the building.", prompt: "Thử chuông báo cháy lúc mấy giờ?", options: ["10:50", "10:15", "11:15"], answer: 1, explain: "ten fifteen." },
+      { kind: "mcq", prompt: "'cancelled' nghĩa là:", options: ["bị trễ", "bị hủy", "đang lên máy bay"], answer: 1, explain: "cancelled = bị hủy." },
+      { kind: "fill", prompt: "The flight is now ___ at gate 5. (đang lên máy bay)", answers: ["boarding"], explain: "boarding." },
+      { kind: "listen", audio: "Please note that the training has been moved from room two to room four on the third floor.", prompt: "Buổi đào tạo giờ ở đâu?", options: ["Phòng 2", "Phòng 4, tầng 3", "Phòng 3, tầng 4"], answer: 1, explain: "moved... to room four on the third floor." },
+    ],
+  },
+  {
+    id: "s1-u6-l3", stage: 1, unit: "Con người và nơi chốn", title: "in / on / at chỉ nơi chốn", minutes: 10, skill: "grammar",
+    goal: "Dùng đúng in, on, at khi nói đang ở đâu.",
+    explain: [
+      { heading: "in: bên trong không gian", body: "in the office, in the meeting room, in Hanoi, in Vietnam, in the car." },
+      { heading: "on: trên bề mặt, tầng, phương tiện công cộng", body: "on the desk, on the wall, on the second floor, on the bus, on the train." },
+      { heading: "at: một điểm, một địa chỉ", body: "at the door, at reception, at work, at home, at 25 Ly Thuong Kiet Street. Mẹo: at work, at home, at school không có the." },
+    ],
+    examples: [
+      { en: "I'm at work now. I'm in the meeting room on the fifth floor.", vi: "Tôi đang ở chỗ làm, trong phòng họp ở tầng năm." },
+      { en: "The visitor is waiting at reception.", vi: "Khách đang đợi ở quầy lễ tân." },
+    ],
+    vocab: [
+      { en: "reception", vi: "quầy lễ tân" },
+      { en: "visitor", vi: "khách" },
+      { en: "wall", vi: "tường" },
+      { en: "at home", vi: "ở nhà" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "The calendar is ___ the wall.", options: ["in", "on", "at"], answer: 1, explain: "Trên bề mặt → on." },
+      { kind: "mcq", prompt: "Our office is ___ the third floor.", options: ["in", "on", "at"], answer: 1, explain: "Tầng → on." },
+      { kind: "mcq", prompt: "I'm ___ work now.", options: ["in", "on", "at"], answer: 2, explain: "at work." },
+      { kind: "fill", prompt: "She lives ___ Ho Chi Minh City.", answers: ["in"], explain: "Thành phố → in." },
+      { kind: "listen", audio: "Your visitor is waiting at reception on the ground floor.", prompt: "Khách đang đợi ở đâu?", options: ["Phòng họp", "Quầy lễ tân tầng trệt", "Bãi đỗ xe"], answer: 1, explain: "at reception on the ground floor." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["on", "I'm", "bus", "the"], answer: "I'm on the bus", explain: "Phương tiện công cộng → on." },
+    ],
+  },
+];
