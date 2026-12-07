@@ -341,3 +341,19 @@ test("xếp chặng: mỗi mức có ít nhất 6 câu, chọn ngẫu nhiên gi�
   assert.ok(seen.size >= 3);
   assert.ok([...seen].every((i) => PLACEMENT[i].level === 3));
 });
+
+
+test("đề Viết có bài mẫu, câu hỏi Nói có câu trả lời mẫu", () => {
+  assert.ok(WRITING.length >= 22);
+  assert.equal(new Set(WRITING.map((w) => w.id)).size, WRITING.length);
+  for (const w of WRITING) {
+    assert.ok(w.model, `thiếu bài mẫu ${w.id}`);
+    const words = w.model!.text.split(/\s+/).length;
+    assert.ok(words >= w.minWords, `${w.id}: bài mẫu ${words} từ < ${w.minWords}`);
+  }
+  for (let s = 0; s <= 7; s++) assert.ok(WRITING.filter((w) => w.stage === s).length >= 2, `chặng ${s} ít đề Viết`);
+  assert.equal(new Set(SPEAKING_QUESTIONS.map((q) => q.id)).size, SPEAKING_QUESTIONS.length);
+  for (const q of SPEAKING_QUESTIONS) assert.ok(q.sample, `thiếu mẫu ${q.id}`);
+  for (const q of SPEAKING_QUESTIONS.filter((x) => x.part === 2)) assert.equal(q.cue?.length, 4, q.id);
+  for (let s = 0; s <= 7; s++) assert.ok(SPEAKING[s].length >= 10);
+});

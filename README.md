@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 26 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 27 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -67,6 +67,7 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
   python scripts/gen_audio.py /tmp/texts.json --prune   # xóa file không còn dùng
   ```
 - **Học theo khoa học** (`lib/retrieval.ts`, `lib/review.ts`, trang `/how`): mỗi bài đã qua có lịch ôn riêng (bảng `lesson_reviews`: 1 → 3 → 7 → 15 → 33 ngày..., tối đa 120; dưới 50% về lại 1 ngày). `/practice/mixed` là ôn trộn các bài đến hạn, câu xen kẽ khác bài; độ khó tự chỉnh theo 3 lượt gần nhất (dưới 65% nhẹ hơn, trên 90% nhiều câu tự điền hơn). `/practice/mixed?mode=weekly` là ôn tổng hợp tuần 15 câu, ưu tiên bài yếu và lâu chưa ôn. Thẻ từ đã gặp phải tự gõ từ tiếng Anh trước khi lật. Kết quả lượt ôn ở bảng `review_sessions`.
+- **Bài mẫu**: 22 đề Viết (ít nhất 2 đề/chặng), đề nào cũng có bài mẫu đủ số từ tối thiểu kèm band và "Điểm hay" (`content/writing-models.ts`); bài mẫu chỉ hiện sau khi nộp, để người học tự viết trước rồi so sánh. 36 câu hỏi Nói (Part 1/2/3) có câu trả lời mẫu có audio, hiện sau khi nhận xét (`content/speaking-more.ts`).
 - **Quản trị**: `/admin` cho email trong `ADMIN_EMAILS` (phân cách bằng dấu phẩy): người dùng, tỉ lệ quay lại ngày 1/7/30, phễu, bài khó nhất, câu sai nhiều nhất.
 - **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
 - **Chuỗi ngày**: tính theo giờ Việt Nam, ngày nào có điểm là có học.

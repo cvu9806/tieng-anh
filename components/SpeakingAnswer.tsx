@@ -102,6 +102,14 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
             {fb.points.map((p) => <div key={p.name} className="example small row"><span>{p.ok ? "✅" : "⚠️"}</span><span className="grow"><b>{p.name}:</b> {p.note}</span></div>)}
           </div>
           {fb.suggestions.length > 0 && <div className="card"><h3>Gợi ý</h3><ul className="small" style={{ margin: 0, paddingLeft: 18 }}>{fb.suggestions.map((s) => <li key={s}>{s}</li>)}</ul></div>}
+          {cur.sample && (
+            <div className="card">
+              <h3>Câu trả lời mẫu</h3>
+              <p className="small muted" style={{ marginBottom: 6 }}>Nghe và so với câu của bạn: mẫu trả lời thẳng, giải thích, rồi thêm ví dụ.</p>
+              <p className="small" style={{ marginBottom: 8 }}>{cur.sample}</p>
+              <button className="speak-btn" onClick={() => speak(cur.sample!)}>▶ Nghe mẫu</button>
+            </div>
+          )}
           {fb.better && (
             <div className="card">
               <h3>Câu trả lời mẫu tốt hơn</h3>

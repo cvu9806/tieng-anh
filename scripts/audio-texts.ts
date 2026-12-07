@@ -30,5 +30,6 @@ for (const m of MOCK_TESTS) {
 }
 Object.values(SPEAKING).flat().forEach((s) => add(s, "speaking"));
 SPEAKING_QUESTIONS.forEach((q) => add(q.cue ? `${q.q} You should say: ${q.cue.join(", ")}.` : q.q, "question"));
+SPEAKING_QUESTIONS.forEach((q) => { if (q.sample) add(q.sample, "listen"); });
 
 console.log(JSON.stringify([...out.values()]));

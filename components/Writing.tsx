@@ -25,6 +25,7 @@ export default function Writing({ prompts, aiOn }: { prompts: WritingPrompt[]; a
         <p className="tag">Đề bài · tối thiểu {p.minWords} từ</p>
         <p style={{ fontWeight: 600 }}>{p.task}</p>
         <ul className="small muted" style={{ margin: 0, paddingLeft: 18 }}>{p.tips.map((t) => <li key={t}>{t}</li>)}</ul>
+        {p.model && <p className="tiny muted" style={{ margin: "8px 0 0" }}>Có bài mẫu {p.model.band}, hiện sau khi bạn nộp bài: tự viết trước rồi so sánh sẽ nhớ lâu hơn.</p>}
       </div>
       <div className="card" style={{ padding: 10 }}>
         <textarea aria-label="Bài viết" value={text} onChange={(e) => setText(e.target.value)} placeholder="Viết bài bằng tiếng Anh ở đây..." style={{ border: 0 }} />
@@ -59,6 +60,15 @@ export default function Writing({ prompts, aiOn }: { prompts: WritingPrompt[]; a
               <h3>Gợi ý sửa</h3>
               <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>{fb.suggestions.map((s) => <li key={s} style={{ marginBottom: 6 }}>{s}</li>)}</ul>
             </div>
+          )}
+          {p.model && (
+            <details className="card" open>
+              <summary style={{ cursor: "pointer" }}><b>Bài mẫu tham khảo · {p.model.band}</b></summary>
+              <p className="small muted" style={{ margin: "8px 0" }}>Đặt bài của bạn cạnh bài mẫu: mẫu mở bài, nối ý và dùng từ thế nào? Chọn 1–2 điểm để áp dụng ở bài sau.</p>
+              {p.model.text.split("\n").filter(Boolean).map((para, i) => <p key={i} className="small" style={{ marginBottom: 8 }}>{para}</p>)}
+              <h3 style={{ marginTop: 12 }}>Điểm hay</h3>
+              <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>{p.model.notes.map((n) => <li key={n}>{n}</li>)}</ul>
+            </details>
           )}
         </div>
       )}

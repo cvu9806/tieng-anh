@@ -1,5 +1,9 @@
+import { WRITING_EXTRA } from "./writing-more.ts";
+import { WRITING_MODELS, type WritingModel } from "./writing-models.ts";
+import { SPEAKING_EXTRA, SPEAKING_QUESTIONS_EXTRA, SPEAKING_SAMPLES } from "./speaking-more.ts";
+
 // Câu luyện Nói theo chặng (đọc to, trình duyệt nhận dạng và so khớp).
-export const SPEAKING: Record<number, string[]> = {
+const SPEAKING_BASE: Record<number, string[]> = {
   0: ["Hi, I'm Lan. Nice to meet you.", "I'm an engineer.", "I start work at eight thirty.", "The meeting is on Monday at nine.", "Does she work from home?", "My email is lan at abc dot com."],
   1: ["I'm working on the sales report.", "Could you send me the file, please?", "There are ten people in my team.", "We met the client last week.", "Sorry, I can't join the call at three.", "Did you finish the slides?"],
   3: ["If you sign today, we'll cover the shipping.", "The issue has already been fixed.", "She's the designer who created our logo.", "I see your point, but the deadline is too tight.", "Unless the client confirms, we'll postpone the launch.", "Sorry to interrupt, but we only have five minutes left."],
@@ -10,9 +14,13 @@ export const SPEAKING: Record<number, string[]> = {
   2: ["I've already sent the proposal.", "Could we move the meeting to Thursday?", "Sales in May were higher than in April.", "I'm afraid I can't make it on Tuesday.", "She has worked here for three years.", "I'll send you the agenda tonight."],
 };
 
-export type WritingPrompt = { id: string; stage: number; title: string; task: string; minWords: number; tips: string[] };
+export const SPEAKING: Record<number, string[]> = Object.fromEntries(
+  Object.entries(SPEAKING_BASE).map(([k, v]) => [k, [...v, ...(SPEAKING_EXTRA[Number(k)] ?? [])]]),
+);
 
-export const WRITING: WritingPrompt[] = [
+export type WritingPrompt = { id: string; stage: number; title: string; task: string; minWords: number; tips: string[]; model?: WritingModel };
+
+const WRITING_BASE: WritingPrompt[] = [
   { id: "w0-intro", stage: 0, title: "Giới thiệu bản thân", minWords: 30,
     task: "Write 4–6 sentences to introduce yourself to a new team: your name, your job, your working hours and one thing you do every day.",
     tips: ["Dùng I'm / I work in...", "Dùng hiện tại đơn cho thói quen", "Có ít nhất 1 từ tần suất (usually, always...)"] },
@@ -51,10 +59,15 @@ export const WRITING: WritingPrompt[] = [
     tips: ["Trả lời thẳng: outweigh hay không", "Từ vựng chính xác: bias, transparency, accountability", "Tránh lỗi danh từ không đếm được: research, evidence"] },
 ];
 
-// Câu hỏi Speaking để trả lời tự do. Part 1 từ chặng 3, Part 2 (thẻ đề) từ chặng 4, Part 3 từ chặng 5.
-export type SpeakingQuestion = { id: string; part: 1 | 2 | 3; q: string; cue?: string[] };
+/** Đề Viết theo chặng, kèm bài mẫu (nếu có). */
+export const WRITING: WritingPrompt[] = [...WRITING_BASE, ...WRITING_EXTRA]
+  .sort((a, b) => a.stage - b.stage)
+  .map((w) => ({ ...w, model: WRITING_MODELS[w.id] }));
 
-export const SPEAKING_QUESTIONS: SpeakingQuestion[] = [
+// Câu hỏi Speaking để trả lời tự do. Part 1 từ chặng 3, Part 2 (thẻ đề) từ chặng 4, Part 3 từ chặng 5.
+export type SpeakingQuestion = { id: string; part: 1 | 2 | 3; q: string; cue?: string[]; sample?: string };
+
+const SPEAKING_QUESTIONS_BASE: SpeakingQuestion[] = [
   { id: "p1-job", part: 1, q: "Do you work or are you a student?" },
   { id: "p1-like", part: 1, q: "What do you like most about your job?" },
   { id: "p1-commute", part: 1, q: "How do you usually get to work?" },
@@ -80,5 +93,8 @@ export const SPEAKING_QUESTIONS: SpeakingQuestion[] = [
   { id: "p3-change", part: 3, q: "Why are some people resistant to change, even when it is likely to benefit them?" },
   { id: "p3-tech", part: 3, q: "Do you think technology has made people's working lives better or worse overall?" },
 ];
+
+export const SPEAKING_QUESTIONS: SpeakingQuestion[] = [...SPEAKING_QUESTIONS_BASE, ...SPEAKING_QUESTIONS_EXTRA]
+  .map((q) => ({ ...q, sample: SPEAKING_SAMPLES[q.id] }));
 
 export const speakingQuestion = (id: string) => SPEAKING_QUESTIONS.find((x) => x.id === id);
