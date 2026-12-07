@@ -1,0 +1,257 @@
+import type { Lesson } from "./types.ts";
+
+// Giai đoạn 2: thêm bài cho Chặng 6 (band 7.0–7.5, lên 15 bài).
+export const MORE_S6: Lesson[] = [
+  {
+    id: "s6-u3-l3", stage: 6, unit: "Writing Task 1 nâng cao", title: "Bảng số liệu và biểu đồ kết hợp: chọn số, nhóm ý", minutes: 18, skill: "writing",
+    goal: "Viết Task 1 cho bảng nhiều số và đề có hai biểu đồ, chọn số liệu đáng nói thay vì chép hết.",
+    explain: [
+      { heading: "Không chép hết bảng", body: "Bảng 4 cột × 5 dòng có 20 con số; bài band 7 chỉ dùng khoảng 8–10. Chọn: cao nhất, thấp nhất, thay đổi lớn nhất, ngoại lệ đi ngược xu hướng chung." },
+      { heading: "Nhóm theo đặc điểm", body: "Thân 1: các mục tăng; thân 2: các mục giảm hoặc ổn định. Hoặc nhóm theo quy mô: nhóm lớn – nhóm nhỏ. Nhóm tốt giúp đạt Coherence and Cohesion band 7." },
+      { heading: "Hai biểu đồ", body: "Overview nêu ý chính của CẢ HAI biểu đồ, và nếu được thì chỉ ra mối liên hệ: 'While the number of students rose, the proportion studying science fell.' Mỗi đoạn thân bài có thể dành cho một biểu đồ." },
+    ],
+    examples: [
+      { en: "Japan and Korea followed a similar pattern, with spending roughly doubling over the period.", vi: "Nhật và Hàn có xu hướng giống nhau, chi tiêu tăng gần gấp đôi trong giai đoạn này." },
+      { en: "By contrast, Italy was the only country where the figure declined.", vi: "Ngược lại, Ý là nước duy nhất có số liệu giảm." },
+      { en: "While total enrolment rose steadily, the proportion of students choosing science fell.", vi: "Trong khi tổng số sinh viên tăng đều, tỉ lệ chọn khối khoa học lại giảm." },
+    ],
+    vocab: [
+      { en: "roughly double", vi: "tăng gần gấp đôi" },
+      { en: "the only exception", vi: "ngoại lệ duy nhất" },
+      { en: "account for", vi: "chiếm (tỉ lệ)" },
+      { en: "a similar pattern", vi: "xu hướng tương tự" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Bảng có 20 con số. Cách làm tốt nhất:", options: ["Mô tả lần lượt cả 20 số", "Chọn số nổi bật và nhóm các mục giống nhau", "Chỉ viết overview"], answer: 1, explain: "Chọn lọc và nhóm." },
+      { kind: "mcq", prompt: "Overview cho đề hai biểu đồ cần:", options: ["Chỉ nói biểu đồ thứ nhất", "Nêu ý chính của cả hai, nếu được thì nối chúng với nhau", "Nêu số liệu chi tiết nhất"], answer: 1, explain: "Cả hai biểu đồ." },
+      { kind: "mcq", prompt: "Women ___ 60% of part-time workers.", options: ["accounted for", "accounted", "counted on"], answer: 0, explain: "account for = chiếm." },
+      { kind: "fill", prompt: "By ___, Italy was the only country where spending fell. (ngược lại)", answers: ["contrast"], explain: "By contrast." },
+      { kind: "listen", audio: "In your Task 1, look for the exception. If four countries rose and one fell, that single decline is worth a sentence on its own.", prompt: "Lời khuyên về ngoại lệ:", options: ["Bỏ qua ngoại lệ", "Viết riêng một câu cho ngoại lệ", "Chỉ nhắc ở kết bài"], answer: 1, explain: "worth a sentence on its own." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["only", "Italy", "the", "was", "exception"], answer: "Italy was the only exception", explain: "the only exception." },
+    ],
+  },
+  {
+    id: "s6-u4-l1", stage: 6, unit: "Từ vựng học thuật", title: "Động từ học thuật: undermine, exacerbate, mitigate, foster", minutes: 16, skill: "vocab",
+    goal: "Thay động từ chung chung (make, get, help, cause) bằng động từ học thuật chính xác.",
+    explain: [
+      { heading: "Làm xấu đi", body: "undermine (làm suy yếu dần: undermine trust), exacerbate (làm trầm trọng thêm một vấn đề có sẵn: exacerbate inequality), hinder (cản trở: hinder progress), deter (ngăn, làm nản: deter crime)." },
+      { heading: "Làm tốt lên", body: "foster (nuôi dưỡng: foster creativity), enhance (nâng cao: enhance quality), mitigate (giảm nhẹ tác hại: mitigate the effects of), alleviate (làm dịu: alleviate poverty)." },
+      { heading: "Dùng đúng tân ngữ", body: "exacerbate/mitigate/alleviate đi với vấn đề (problem, pressure, effects). foster/enhance đi với điều tốt. Sai: 'mitigate the benefits'." },
+    ],
+    examples: [
+      { en: "Long working hours can undermine employees' health and productivity.", vi: "Làm việc nhiều giờ có thể làm suy yếu sức khỏe và năng suất của nhân viên." },
+      { en: "Rising rents have exacerbated the housing crisis in major cities.", vi: "Giá thuê tăng đã làm khủng hoảng nhà ở ở các thành phố lớn trầm trọng thêm." },
+      { en: "Group projects can foster teamwork, while green spaces mitigate the effects of heat.", vi: "Dự án nhóm giúp nuôi dưỡng tinh thần đồng đội, còn mảng xanh giảm nhẹ tác động của nắng nóng." },
+    ],
+    vocab: [
+      { en: "undermine", vi: "làm suy yếu (dần)" },
+      { en: "exacerbate", vi: "làm trầm trọng thêm" },
+      { en: "mitigate", vi: "giảm nhẹ (tác hại)" },
+      { en: "foster", vi: "nuôi dưỡng, thúc đẩy" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Planting trees can ___ the effects of air pollution.", options: ["exacerbate", "mitigate", "foster"], answer: 1, explain: "Giảm nhẹ tác hại → mitigate." },
+      { kind: "mcq", prompt: "Cutting teachers' pay may ___ the quality of education.", options: ["undermine", "enhance", "alleviate"], answer: 0, explain: "Làm suy yếu chất lượng." },
+      { kind: "mcq", prompt: "Collocation SAI:", options: ["foster creativity", "alleviate poverty", "mitigate the benefits"], answer: 2, explain: "mitigate đi với tác hại, không với lợi ích." },
+      { kind: "fill", prompt: "High fines are intended to ___ people from littering. (ngăn, làm nản; 5 chữ cái)", answers: ["deter"], explain: "deter someone from V-ing." },
+      { kind: "listen", audio: "Social media can foster a sense of community, but for some teenagers it exacerbates feelings of anxiety.", prompt: "Mạng xã hội ảnh hưởng xấu thế nào với một số thiếu niên?", options: ["Làm giảm lo âu", "Làm lo âu trầm trọng hơn", "Không ảnh hưởng"], answer: 1, explain: "exacerbates feelings of anxiety." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["exacerbated", "Rents", "the", "crisis", "have"], answer: "Rents have exacerbated the crisis", explain: "have + V3 + vấn đề." },
+    ],
+  },
+  {
+    id: "s6-u4-l2", stage: 6, unit: "Từ vựng học thuật", title: "Collocation chủ đề: Kinh tế, Việc làm và Đô thị", minutes: 16, skill: "vocab",
+    goal: "Có cụm từ chính xác cho các đề Task 2 về kinh tế, việc làm và đô thị hóa.",
+    explain: [
+      { heading: "Kinh tế", body: "economic growth, a booming/sluggish economy (bùng nổ/ì ạch), the cost of living, income inequality, boost the economy, a downturn (suy thoái)." },
+      { heading: "Việc làm", body: "job security (sự ổn định công việc), the gig economy (kinh tế việc làm tự do), a skills shortage (thiếu hụt kỹ năng), work-life balance, be made redundant (bị cắt giảm)." },
+      { heading: "Đô thị", body: "urban sprawl (đô thị lan tràn), affordable housing, traffic congestion, rural–urban migration, put a strain on infrastructure (gây áp lực lên hạ tầng)." },
+    ],
+    examples: [
+      { en: "Rapid rural–urban migration puts a strain on public infrastructure.", vi: "Di cư nhanh từ nông thôn ra thành thị gây áp lực lên hạ tầng công cộng." },
+      { en: "Workers in the gig economy often lack job security.", vi: "Người làm trong kinh tế việc làm tự do thường thiếu sự ổn định." },
+      { en: "A skills shortage can slow down economic growth.", vi: "Thiếu hụt kỹ năng có thể làm chậm tăng trưởng kinh tế." },
+    ],
+    vocab: [
+      { en: "the cost of living", vi: "chi phí sinh hoạt" },
+      { en: "job security", vi: "sự ổn định công việc" },
+      { en: "urban sprawl", vi: "đô thị lan tràn" },
+      { en: "put a strain on", vi: "gây áp lực lên" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Collocation đúng:", options: ["make a strain on", "put a strain on", "do a strain to"], answer: 1, explain: "put a strain on." },
+      { kind: "mcq", prompt: "'He was made redundant' nghĩa là:", options: ["Anh ấy được thăng chức", "Anh ấy bị cắt giảm, mất việc", "Anh ấy làm thêm giờ"], answer: 1, explain: "be made redundant = bị cắt giảm." },
+      { kind: "mcq", prompt: "Kinh tế tăng trưởng yếu, ì ạch:", options: ["a booming economy", "a sluggish economy", "a strong economy"], answer: 1, explain: "sluggish = ì ạch." },
+      { kind: "fill", prompt: "Many young people cannot find ___ housing in big cities. (giá phải chăng)", answers: ["affordable"], explain: "affordable housing." },
+      { kind: "listen", audio: "Although the gig economy offers flexibility, it rarely provides job security, sick pay or a pension.", prompt: "Mặt hạn chế của kinh tế việc làm tự do:", options: ["Không linh hoạt", "Thiếu ổn định và phúc lợi", "Lương quá cao"], answer: 1, explain: "rarely provides job security, sick pay or a pension." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["of", "The", "living", "cost", "rising", "is"], answer: "The cost of living is rising", explain: "the cost of living." },
+    ],
+  },
+  {
+    id: "s6-u4-l3", stage: 6, unit: "Từ vựng học thuật", title: "Collocation chủ đề: Sức khỏe, Già hóa dân số và Xã hội", minutes: 16, skill: "vocab",
+    goal: "Dùng từ chính xác cho đề về y tế, dân số già và các vấn đề xã hội.",
+    explain: [
+      { heading: "Sức khỏe", body: "a sedentary lifestyle (lối sống ít vận động), preventive healthcare (y tế dự phòng), obesity rates, mental well-being, place a burden on the healthcare system." },
+      { heading: "Già hóa dân số", body: "an ageing population, life expectancy (tuổi thọ), the working-age population, raise the retirement age, pension schemes." },
+      { heading: "Xã hội", body: "social cohesion (gắn kết xã hội), marginalised groups (nhóm yếu thế), community engagement, a sense of belonging." },
+    ],
+    examples: [
+      { en: "A sedentary lifestyle is one of the main causes of rising obesity rates.", vi: "Lối sống ít vận động là một nguyên nhân chính khiến tỉ lệ béo phì tăng." },
+      { en: "An ageing population places a heavy burden on pension schemes.", vi: "Dân số già tạo gánh nặng lớn cho hệ thống lương hưu." },
+      { en: "Community centres can strengthen social cohesion and a sense of belonging.", vi: "Nhà văn hóa cộng đồng có thể tăng gắn kết xã hội và cảm giác thuộc về." },
+    ],
+    vocab: [
+      { en: "sedentary", vi: "ít vận động" },
+      { en: "life expectancy", vi: "tuổi thọ trung bình" },
+      { en: "preventive healthcare", vi: "y tế dự phòng" },
+      { en: "social cohesion", vi: "sự gắn kết xã hội" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Ngồi nhiều, ít vận động:", options: ["sedentary", "sustainable", "secondary"], answer: 0, explain: "sedentary lifestyle." },
+      { kind: "mcq", prompt: "An ageing population ___ a burden on the healthcare system.", options: ["does", "places", "makes up"], answer: 1, explain: "place a burden on." },
+      { kind: "mcq", prompt: "Đầu tư vào khám sức khỏe định kỳ để phòng bệnh là:", options: ["preventive healthcare", "emergency care", "private insurance"], answer: 0, explain: "Y tế dự phòng." },
+      { kind: "fill", prompt: "Life ___ in Vietnam has risen to over 73 years. (tuổi thọ)", answers: ["expectancy"], explain: "life expectancy." },
+      { kind: "listen", audio: "As life expectancy increases and birth rates fall, the working-age population shrinks, which is why several countries have raised the retirement age.", prompt: "Vì sao nhiều nước tăng tuổi nghỉ hưu?", options: ["Vì thiếu việc làm", "Vì dân số trong độ tuổi lao động giảm", "Vì người già muốn làm tiếp"], answer: 1, explain: "the working-age population shrinks." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["is", "expectancy", "Life", "rising"], answer: "Life expectancy is rising", explain: "life expectancy." },
+    ],
+  },
+  {
+    id: "s6-u5-l1", stage: 6, unit: "Ngữ pháp band 7", title: "Mạo từ trong văn học thuật: a, the hay không dùng", minutes: 16, skill: "grammar",
+    goal: "Sửa lỗi mạo từ, lỗi phổ biến nhất khiến người Việt khó vượt band 7 Grammar.",
+    explain: [
+      { heading: "Nói chung, không mạo từ", body: "Danh từ số nhiều hoặc không đếm được nói chung: Technology changes quickly. Children need exercise. Sai: The technology changes... (khi nói chung)." },
+      { heading: "the: xác định", body: "Đã nhắc trước, duy nhất, hoặc có cụm bổ nghĩa: the government, the environment, the internet, the number of students, the quality of life. the + so sánh nhất: the highest." },
+      { heading: "a/an: một cái bất kỳ, nghề, cụm cố định", body: "a significant increase, a wide range of, a large number of, a solution to. Danh từ đếm được số ít không đứng trơ: Sai: 'Government should build hospital.'" },
+    ],
+    examples: [
+      { en: "Technology has changed the way people communicate.", vi: "Công nghệ đã thay đổi cách mọi người giao tiếp." },
+      { en: "The number of students studying abroad has risen sharply.", vi: "Số sinh viên du học đã tăng mạnh." },
+      { en: "The government should build a new hospital in every province.", vi: "Chính phủ nên xây một bệnh viện mới ở mỗi tỉnh." },
+    ],
+    vocab: [
+      { en: "the number of", vi: "số lượng (+ danh từ số nhiều, động từ số ít)" },
+      { en: "a number of", vi: "một số (+ động từ số nhiều)" },
+      { en: "a wide range of", vi: "nhiều loại" },
+      { en: "the quality of life", vi: "chất lượng sống" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu đúng (nói chung):", options: ["The education is important.", "Education is important.", "An education is important for the all."], answer: 1, explain: "Không đếm được, nói chung → không mạo từ." },
+      { kind: "mcq", prompt: "___ number of cars in Hanoi has doubled.", options: ["A", "The", "∅ (không dùng)"], answer: 1, explain: "The number of + V số ít." },
+      { kind: "mcq", prompt: "Câu đúng:", options: ["Government should build hospital.", "The government should build more hospitals.", "Government should build the hospital."], answer: 1, explain: "the government; danh từ đếm được không đứng trơ." },
+      { kind: "fill", prompt: "___ internet has transformed education. (mạo từ)", answers: ["the"], explain: "the internet: duy nhất." },
+      { kind: "listen", audio: "A number of students have complained that the library closes too early.", prompt: "Động từ sau 'A number of students' chia thế nào?", options: ["has (số ít)", "have (số nhiều)", "Cả hai đều được"], answer: 1, explain: "A number of + V số nhiều; The number of + V số ít." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["changed", "Technology", "has", "society"], answer: "Technology has changed society", explain: "Nói chung → không mạo từ." },
+    ],
+  },
+  {
+    id: "s6-u5-l2", stage: 6, unit: "Ngữ pháp band 7", title: "Điều kiện hỗn hợp và cấu trúc giả định: were to, provided that, should", minutes: 16, skill: "grammar",
+    goal: "Dùng câu điều kiện nâng cao để nêu giả định và hệ quả trong Task 2 và Part 3.",
+    explain: [
+      { heading: "Điều kiện hỗn hợp", body: "Quá khứ → hiện tại: If governments had invested in railways decades ago, traffic would not be so bad today. Hiện tại → quá khứ: If I were more organised, I would have finished earlier." },
+      { heading: "were to / should (trang trọng)", body: "If the government were to ban cars, ... (giả định ít khả năng). Should you need help, ... = If you need help (đảo ngữ, rất trang trọng)." },
+      { heading: "Thay cho if", body: "provided that / as long as (miễn là), unless (trừ khi = if not), otherwise (nếu không thì), in the event of + danh từ." },
+    ],
+    examples: [
+      { en: "If the city had built a metro twenty years ago, congestion would be far less serious now.", vi: "Nếu thành phố xây metro từ 20 năm trước, kẹt xe bây giờ đã đỡ nghiêm trọng hơn nhiều." },
+      { en: "If the government were to ban plastic bags, consumers would quickly adapt.", vi: "Giả sử chính phủ cấm túi nilon, người tiêu dùng sẽ nhanh chóng thích nghi." },
+      { en: "Remote work is beneficial, provided that employees have clear targets.", vi: "Làm từ xa có lợi, miễn là nhân viên có mục tiêu rõ ràng." },
+    ],
+    vocab: [
+      { en: "provided that", vi: "miễn là" },
+      { en: "unless", vi: "trừ khi" },
+      { en: "otherwise", vi: "nếu không thì" },
+      { en: "in the event of", vi: "trong trường hợp" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "If she had taken the job in Singapore, she ___ there now.", options: ["would live", "would be living", "will live"], answer: 1, explain: "Hỗn hợp: quá khứ → hiện tại: would + V (hoặc would be V-ing)." },
+      { kind: "mcq", prompt: "___ you need further information, please contact us. (đảo ngữ trang trọng)", options: ["Should", "Would", "Had"], answer: 0, explain: "Should you need = If you need." },
+      { kind: "mcq", prompt: "Students will not improve ___ they practise regularly.", options: ["unless", "provided", "otherwise"], answer: 0, explain: "unless = if... not." },
+      { kind: "fill", prompt: "You can borrow the laptop, ___ that you return it by Friday. (miễn là)", answers: ["provided", "providing"], explain: "provided that." },
+      { kind: "listen", audio: "If we had trained more nurses ten years ago, hospitals would not be facing such severe shortages today.", prompt: "Câu này nói về:", options: ["Một việc tương lai", "Hệ quả hiện tại của việc không làm trong quá khứ", "Một việc đã xảy ra đúng như mong muốn"], answer: 1, explain: "Điều kiện hỗn hợp: quá khứ → hiện tại." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["were", "If", "to", "they", "ban", "cars"], answer: "If they were to ban cars", explain: "were to + V: giả định." },
+    ],
+  },
+  {
+    id: "s6-u5-l3", stage: 6, unit: "Ngữ pháp band 7", title: "Danh từ hóa: viết gọn và học thuật hơn", minutes: 15, skill: "grammar",
+    goal: "Biến động từ, tính từ thành cụm danh từ để câu viết cô đọng và trang trọng.",
+    explain: [
+      { heading: "Là gì", body: "Đổi động từ/tính từ thành danh từ: The government decided to... → The government's decision to... / People are increasingly aware → There is growing awareness..." },
+      { heading: "Vì sao có ích", body: "Gói một ý thành chủ ngữ để nói tiếp: 'Prices rose sharply. This rise led to...' → 'The sharp rise in prices led to...'. Câu ngắn hơn, mạch lạc hơn." },
+      { heading: "Đừng lạm dụng", body: "Quá nhiều danh từ làm câu khó đọc: 'The implementation of the reduction of emissions...' Mỗi câu 1–2 cụm danh từ hóa là đủ." },
+    ],
+    examples: [
+      { en: "The rapid expansion of cities has led to a loss of farmland.", vi: "Việc thành phố mở rộng nhanh đã làm mất đất nông nghiệp." },
+      { en: "There is growing awareness of the importance of mental health.", vi: "Nhận thức về tầm quan trọng của sức khỏe tinh thần ngày càng tăng." },
+      { en: "The introduction of tuition fees reduced the number of applicants.", vi: "Việc áp dụng học phí đã làm giảm số người nộp đơn." },
+    ],
+    vocab: [
+      { en: "expansion", vi: "sự mở rộng" },
+      { en: "awareness", vi: "nhận thức" },
+      { en: "introduction", vi: "sự áp dụng, giới thiệu" },
+      { en: "reliance on", vi: "sự phụ thuộc vào" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Danh từ hóa của 'Cities expanded rapidly':", options: ["The rapid expansion of cities", "Cities rapidly expansion", "The cities expanding rapid"], answer: 0, explain: "adj + N + of + N." },
+      { kind: "mcq", prompt: "'People rely heavily on cars.' →", options: ["People's heavy reliance on cars", "People's heavily rely on cars", "The heavy relying cars"], answer: 0, explain: "rely → reliance on." },
+      { kind: "mcq", prompt: "Câu lạm dụng danh từ hóa:", options: ["The rise in prices hurt families.", "The implementation of the reduction of the consumption of energy is needed.", "Growing awareness has changed habits."], answer: 1, explain: "Chồng quá nhiều cụm of." },
+      { kind: "fill", prompt: "decide → ___ (danh từ)", answers: ["decision"], explain: "decision." },
+      { kind: "listen", audio: "The introduction of a sugar tax led to a significant reduction in soft drink sales within two years.", prompt: "Thuế đường dẫn tới điều gì?", options: ["Doanh số nước ngọt tăng", "Doanh số nước ngọt giảm đáng kể", "Giá đường giảm"], answer: 1, explain: "a significant reduction in soft drink sales." },
+      { kind: "order", prompt: "Sắp xếp thành cụm đúng", words: ["of", "The", "expansion", "rapid", "cities"], answer: "The rapid expansion of cities", explain: "Danh từ hóa." },
+    ],
+  },
+  {
+    id: "s6-u6-l1", stage: 6, unit: "Listening và Reading band 7", title: "Listening Part 3: ai nghĩ gì, ai đồng ý với ai", minutes: 16, skill: "listening",
+    goal: "Theo dõi cuộc thảo luận nhiều người, nhận ra ý kiến cuối cùng chứ không phải ý đầu tiên được nhắc.",
+    explain: [
+      { heading: "Ý kiến hay đổi", body: "Người nói thường nêu một ý rồi tự sửa hoặc bị người kia thuyết phục: 'I was going to suggest X, but actually Y makes more sense.' Đáp án là Y." },
+      { heading: "Đồng ý và phản đối kín", body: "Đồng ý: Exactly. / That's a fair point. / I couldn't agree more. Phản đối nhẹ: I'm not so sure. / I see what you mean, but... / Possibly, although..." },
+      { heading: "Câu hỏi thái độ", body: "Câu hỏi 'What does the tutor think about...?' → nghe tính từ, trạng từ đánh giá: rather disappointing, surprisingly useful, a bit too ambitious." },
+    ],
+    examples: [
+      { en: "I was going to use a survey, but actually interviews would give us richer data.", vi: "Tôi định dùng khảo sát, nhưng thật ra phỏng vấn sẽ cho dữ liệu phong phú hơn." },
+      { en: "I see what you mean, but I'm not sure we have enough time.", vi: "Tôi hiểu ý bạn, nhưng tôi không chắc chúng ta đủ thời gian." },
+      { en: "The tutor thought our first draft was a bit too ambitious.", vi: "Thầy cho rằng bản nháp đầu của chúng ta hơi quá tham vọng." },
+    ],
+    vocab: [
+      { en: "a fair point", vi: "ý hợp lý" },
+      { en: "I couldn't agree more", vi: "tôi hoàn toàn đồng ý" },
+      { en: "ambitious", vi: "tham vọng" },
+      { en: "make more sense", vi: "hợp lý hơn" },
+    ],
+    exercises: [
+      { kind: "listen", audio: "Anna: Shall we present the results as a table? Ben: I was thinking about a table too, but actually a bar chart would make the differences much clearer. Anna: That's a fair point. Let's do that.", prompt: "Họ chọn cách trình bày nào?", options: ["Bảng", "Biểu đồ cột", "Chỉ trình bày bằng lời"], answer: 1, explain: "actually a bar chart... Let's do that." },
+      { kind: "listen", audio: "Anna: What did you think of the guest lecture? Ben: Honestly, I expected more practical examples. The theory was fine, but rather disappointing overall.", prompt: "Ben thấy bài giảng thế nào?", options: ["Rất thực tế", "Khá thất vọng", "Quá khó"], answer: 1, explain: "rather disappointing overall." },
+      { kind: "mcq", prompt: "'I see what you mean, but...' thể hiện:", options: ["Hoàn toàn đồng ý", "Phản đối nhẹ nhàng", "Không hiểu"], answer: 1, explain: "Ghi nhận rồi phản đối." },
+      { kind: "mcq", prompt: "'I couldn't agree more' nghĩa là:", options: ["Tôi không đồng ý", "Tôi hoàn toàn đồng ý", "Tôi chưa quyết"], answer: 1, explain: "Không thể đồng ý hơn được nữa." },
+      { kind: "fill", prompt: "Interviews would make more ___. (hợp lý hơn)", answers: ["sense"], explain: "make more sense." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["a", "That's", "point", "fair"], answer: "That's a fair point", explain: "Đồng ý lịch sự." },
+    ],
+  },
+  {
+    id: "s6-u6-l2", stage: 6, unit: "Listening và Reading band 7", title: "Reading: Matching Sentence Endings", minutes: 16, skill: "reading",
+    goal: "Nối nửa đầu câu với nửa sau đúng cả nghĩa lẫn ngữ pháp, loại nhanh phương án nhiễu.",
+    explain: [
+      { heading: "Lọc bằng ngữ pháp trước", body: "Nửa đầu 'Researchers found that children who...' cần nửa sau bắt đầu bằng động từ chia theo children. Phương án bắt đầu bằng 'to...' hoặc danh từ có thể loại ngay." },
+      { heading: "Tìm vị trí trong bài", body: "Nửa đầu chứa từ khóa (tên, thuật ngữ) giúp tìm đoạn. Câu hỏi theo thứ tự bài. Đọc kỹ câu đó và câu sau." },
+      { heading: "Nhiễu", body: "Nhiều phương án đúng với bài nhưng nói về đối tượng khác. Phải đúng cho CHÍNH chủ ngữ ở nửa đầu." },
+    ],
+    examples: [
+      { en: "The study found that children who read daily developed larger vocabularies.", vi: "Nghiên cứu cho thấy trẻ đọc sách hằng ngày có vốn từ lớn hơn." },
+      { en: "Unlike earlier studies, this one followed participants for a decade.", vi: "Khác các nghiên cứu trước, nghiên cứu này theo dõi người tham gia trong 10 năm." },
+      { en: "The authors conclude that early exposure matters more than the total amount.", vi: "Các tác giả kết luận việc tiếp xúc sớm quan trọng hơn tổng lượng tiếp xúc." },
+    ],
+    vocab: [
+      { en: "participant", vi: "người tham gia" },
+      { en: "exposure", vi: "sự tiếp xúc" },
+      { en: "conclude", vi: "kết luận" },
+      { en: "decade", vi: "thập kỷ" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Bài: \"Children who read daily developed larger vocabularies, while those who watched educational TV showed no clear benefit.\" Nối: 'Children who watched educational TV...'", options: ["developed larger vocabularies.", "showed no clear benefit.", "read more books later."], answer: 1, explain: "Đúng với chính chủ ngữ: those who watched TV." },
+      { kind: "mcq", prompt: "Nửa đầu: 'The researchers decided...' Nửa sau phù hợp ngữ pháp:", options: ["to extend the study.", "extending the study.", "the extension study."], answer: 0, explain: "decide + to V." },
+      { kind: "mcq", prompt: "Bài: \"Early exposure, rather than the total number of hours, predicted later success.\" Nối: 'Later success was linked mainly to...'", options: ["the total number of hours.", "how early children started.", "the type of school."], answer: 1, explain: "Early exposure = how early they started." },
+      { kind: "fill", prompt: "The study followed ___ for ten years. (người tham gia, số nhiều)", answers: ["participants"], explain: "participants." },
+      { kind: "listen", audio: "Unlike earlier research, which relied on parents' reports, this study recorded what children actually read.", prompt: "Điểm khác của nghiên cứu này:", options: ["Dựa vào lời kể của cha mẹ", "Ghi lại thực tế trẻ đọc gì", "Chỉ nghiên cứu trong một tuần"], answer: 1, explain: "recorded what children actually read." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["matters", "Early", "most", "exposure"], answer: "Early exposure matters most", explain: "Ý chính của nghiên cứu." },
+    ],
+  },
+];

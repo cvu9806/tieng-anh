@@ -1,6 +1,6 @@
 # Chặng · Web học tiếng Anh từ 0 đến IELTS 8.5+ (MVP)
 
-Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1, 2 có thẻ đề và 1 phút chuẩn bị, Part 3) và Viết (15 đề từ email công sở tới Task 2 band 8), kế hoạch học mỗi ngày theo số phút người học chọn, ngày đóng băng chuỗi, mục tiêu tuần, 12 huy hiệu, trang quản trị, 4 đề thi thử rút gọn đủ 4 kỹ năng có quy ra band (/mock), nghe chép chính tả (/practice/listening), chọn giọng đọc Mỹ/Anh và tốc độ, lưu ghi âm khi luyện Nói để nghe lại (/practice/recordings).
+Bản MVP chạy được thật: nhiều người dùng, quên mật khẩu, bài xếp chặng, lộ trình 8 chặng, bài học và bài tập có chấm, ôn tập thẻ, sổ lỗi, tiến bộ và ước tính thời gian về đích, kiểm tra cuối chặng, nhắc học (lịch điện thoại, email), luyện Nói (đọc theo mẫu, trả lời IELTS Part 1, 2 có thẻ đề và 1 phút chuẩn bị, Part 3) và Viết (15 đề từ email công sở tới Task 2 band 8), kế hoạch học mỗi ngày theo số phút người học chọn, ngày đóng băng chuỗi, mục tiêu tuần, 12 huy hiệu, trang quản trị, 6 đề thi thử rút gọn đủ 4 kỹ năng có quy ra band (/mock), nghe chép chính tả (/practice/listening), chọn giọng đọc Mỹ/Anh và tốc độ, lưu ghi âm khi luyện Nói để nghe lại (/practice/recordings).
 
 Đưa lên mạng: xem [DEPLOY.md](DEPLOY.md) (Railway). Giao diện ưu tiên điện thoại (font Be Vietnam Pro, nền #F6F5F1, xanh #2449D8, cam #E07A2E).
 
@@ -43,7 +43,7 @@ Khi đưa web lên dịch vụ có https thì không cần bước này.
 ```
 app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
 components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
-content/        nội dung học: 8 chặng, 102 bài (chặng 0–5 mỗi chặng 15 bài), 4 đề thi thử (content/mock.ts, mock-more.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
+content/        nội dung học: 8 chặng, 120 bài (mỗi chặng 0–7 có 15 bài), 6 đề thi thử (content/mock.ts, mock-more.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
 lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
 tests/          test logic (node --test)
 ```
@@ -73,7 +73,7 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 
 ## Chưa làm trong MVP
 
-- Chặng 6–7 mới có 6 bài, đang bổ sung lên 15 bài mỗi chặng; đề thi thử mới là bản rút gọn (~60 phút); bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
+- Mỗi chặng 15 bài (khoảng 3–4 giờ học); đề thi thử mới là bản rút gọn (~60 phút); bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
 - Chấm phát âm chi tiết (cần dịch vụ chấm phát âm riêng). Nhận xét Nói hiện dựa trên bản ghi chữ.
 - Thanh toán, hạn mức gói miễn phí (trang Gói và giá chỉ để giới thiệu).
 - Nhắc qua Zalo hoặc thông báo đẩy, đăng nhập Google.

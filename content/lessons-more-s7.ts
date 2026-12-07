@@ -1,0 +1,257 @@
+import type { Lesson } from "./types.ts";
+
+// Giai đoạn 2: thêm bài cho Chặng 7 (band 8.0–8.5+, lên 15 bài).
+export const MORE_S7: Lesson[] = [
+  {
+    id: "s7-u3-l3", stage: 7, unit: "Chiến thuật thi", title: "Listening 37+/40: bẫy đính chính, số và chính tả", minutes: 16, skill: "listening",
+    goal: "Không mất điểm ở những câu 'dễ' vì đính chính, số đọc nhanh và lỗi chính tả, điều kiện để đạt band 8.5.",
+    explain: [
+      { heading: "Đính chính", body: "Người nói đổi ý: 'It's on the 14th... no, sorry, the 15th.' / 'We'll meet at 6, or rather 6:30.' Luôn chờ hết câu mới ghi. Từ báo hiệu: actually, sorry, I mean, or rather, wait." },
+      { heading: "Số và ngày", body: "13 vs 30 (nhấn âm cuối vs âm đầu), 'double three' = 33, '0' đọc 'oh'. Ngày: 'the third of May' có thể viết 3 May hoặc May 3." },
+      { heading: "Chính tả", body: "Sai một chữ = sai câu. Hay sai: accommodation, environment, government, necessary, recommend, Wednesday, February. Số nhiều: nghe -s ở cuối." },
+    ],
+    examples: [
+      { en: "The meeting is on the fourteenth. Sorry, I mean the fifteenth.", vi: "Cuộc họp vào ngày 14. Xin lỗi, ý tôi là ngày 15." },
+      { en: "My number is oh seven double three, four five nine.", vi: "Số của tôi là 0733 459." },
+      { en: "We'll need accommodation for three nights in February.", vi: "Chúng tôi cần chỗ ở 3 đêm trong tháng Hai." },
+    ],
+    vocab: [
+      { en: "accommodation", vi: "chỗ ở" },
+      { en: "or rather", vi: "hay đúng hơn là" },
+      { en: "double", vi: "(đọc số) hai lần liên tiếp" },
+      { en: "recommend", vi: "giới thiệu, khuyên" },
+    ],
+    exercises: [
+      { kind: "listen", audio: "The course starts on Tuesday the thirteenth. Actually, no, it's been moved to Thursday the thirtieth.", prompt: "Khóa học bắt đầu ngày nào?", options: ["Thứ Ba ngày 13", "Thứ Năm ngày 30", "Thứ Năm ngày 13"], answer: 1, explain: "Actually... moved to Thursday the thirtieth." },
+      { kind: "listen", audio: "You can reach me on oh one six double four, seven two eight.", prompt: "Số điện thoại:", options: ["016 447 28", "0164 4728", "016 4728"], answer: 1, explain: "oh one six double four seven two eight = 0164 4728." },
+      { kind: "mcq", prompt: "Viết đúng chính tả:", options: ["accomodation", "accommodation", "acommodation"], answer: 1, explain: "Hai c, hai m." },
+      { kind: "mcq", prompt: "Từ nào báo hiệu đính chính?", options: ["or rather", "for example", "in addition"], answer: 0, explain: "or rather = hay đúng hơn." },
+      { kind: "fill", prompt: "Viết đúng chính tả: 'gov...ment' (chính phủ)", answers: ["government"], explain: "government: có n trước m." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["mean", "Sorry", "I", "fifteenth", "the"], answer: "Sorry I mean the fifteenth", explain: "Câu đính chính." },
+    ],
+  },
+  {
+    id: "s7-u4-l1", stage: 7, unit: "Writing band 8.5", title: "Task 1 band 8: overview sắc và so sánh có chọn lọc", minutes: 18, skill: "writing",
+    goal: "Viết Task 1 mà mỗi câu đều có lý do tồn tại: overview rõ, số liệu chọn lọc, so sánh chính xác.",
+    explain: [
+      { heading: "Overview band 8", body: "Hai ý chính, viết tự nhiên, không số: 'Overall, car use dominated throughout, although cycling saw the most dramatic growth.' Có thể đặt overview ngay sau mở bài." },
+      { heading: "So sánh chính xác", body: "Dùng phân số, bội số và cấu trúc so sánh: roughly a third, nearly twice as many as, three times higher than, slightly more than, a marginal difference." },
+      { heading: "Không có thông tin thừa", body: "Không giải thích nguyên nhân (đề không hỏi), không ý kiến cá nhân, không kết bài lặp lại overview. 170–190 từ là đủ; viết dài không thêm điểm." },
+    ],
+    examples: [
+      { en: "Overall, car use dominated throughout, although cycling saw the most dramatic growth.", vi: "Nhìn chung, ô tô luôn chiếm ưu thế, dù xe đạp có mức tăng ấn tượng nhất." },
+      { en: "Nearly twice as many people cycled to work in 2020 as in 2010.", vi: "Số người đạp xe đi làm năm 2020 gần gấp đôi năm 2010." },
+      { en: "The gap between the two cities narrowed to a marginal difference by 2020.", vi: "Khoảng cách giữa hai thành phố thu hẹp tới mức không đáng kể vào năm 2020." },
+    ],
+    vocab: [
+      { en: "dominate", vi: "chiếm ưu thế" },
+      { en: "twice as many as", vi: "gấp đôi (số lượng)" },
+      { en: "marginal", vi: "rất nhỏ, không đáng kể" },
+      { en: "narrow", vi: "thu hẹp" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu nào KHÔNG nên có trong Task 1?", options: ["Overall, sales rose in all three regions.", "This is probably because people became richer.", "Sales in the north were nearly double those in the south."], answer: 1, explain: "Giải thích nguyên nhân không được đề yêu cầu." },
+      { kind: "mcq", prompt: "60 so với 20 là:", options: ["twice as high", "three times as high", "a third higher"], answer: 1, explain: "60 = 3 × 20." },
+      { kind: "mcq", prompt: "34% có thể diễn đạt là:", options: ["roughly a third", "nearly half", "a quarter"], answer: 0, explain: "≈ 1/3." },
+      { kind: "fill", prompt: "The gap between men and women ___ over the period. (thu hẹp)", answers: ["narrowed"], explain: "narrow = thu hẹp." },
+      { kind: "listen", audio: "A band eight overview is not longer than a band six one. It is simply sharper: it names the two most important features and leaves the numbers for later.", prompt: "Overview band 8 khác band 6 ở chỗ:", options: ["Dài hơn", "Sắc hơn: nêu đúng hai đặc điểm quan trọng nhất", "Có nhiều số hơn"], answer: 1, explain: "It is simply sharper." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["dominated", "Car", "use", "throughout"], answer: "Car use dominated throughout", explain: "dominate throughout." },
+    ],
+  },
+  {
+    id: "s7-u4-l2", stage: 7, unit: "Writing band 8.5", title: "Hedging và lập trường: chắc vừa đủ, không tuyệt đối", minutes: 17, skill: "writing",
+    goal: "Điều chỉnh độ chắc chắn của nhận định để lập luận thuyết phục và học thuật hơn.",
+    explain: [
+      { heading: "Vì sao", body: "Câu tuyệt đối dễ bị bác: 'Technology always isolates people.' Câu có giới hạn thuyết phục hơn: 'Excessive screen time can, in some cases, contribute to social isolation.'" },
+      { heading: "Công cụ", body: "Động từ khuyết thiếu: may, might, can, could. Trạng từ: arguably, largely, to some extent, in many cases. Động từ: tend to, appear to, seem to. Định lượng: many, most, a significant proportion of." },
+      { heading: "Đừng quá tay", body: "Lập trường chính vẫn phải rõ: 'I firmly believe...' ở mở bài và kết bài. Hedging dùng cho các nhận định cụ thể bên trong, không làm mờ quan điểm." },
+    ],
+    examples: [
+      { en: "Excessive screen time can, in some cases, contribute to social isolation.", vi: "Dùng màn hình quá mức, trong một số trường hợp, có thể góp phần gây cô lập xã hội." },
+      { en: "This is arguably the most effective way to reduce traffic.", vi: "Đây có thể coi là cách hiệu quả nhất để giảm giao thông." },
+      { en: "Young people tend to adopt new technology more quickly than older generations.", vi: "Người trẻ có xu hướng tiếp nhận công nghệ mới nhanh hơn thế hệ trước." },
+    ],
+    vocab: [
+      { en: "arguably", vi: "có thể cho rằng" },
+      { en: "tend to", vi: "có xu hướng" },
+      { en: "to some extent", vi: "ở mức độ nào đó" },
+      { en: "contribute to", vi: "góp phần gây ra" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu học thuật hơn:", options: ["Social media destroys all relationships.", "Heavy social media use may weaken some face-to-face relationships.", "Social media is bad."], answer: 1, explain: "Có giới hạn, chính xác." },
+      { kind: "mcq", prompt: "Hedging KHÔNG nên dùng ở:", options: ["Nhận định cụ thể trong thân bài", "Câu nêu lập trường chính ở mở bài", "Khi nói về nguyên nhân có thể"], answer: 1, explain: "Lập trường chính phải rõ ràng." },
+      { kind: "mcq", prompt: "Older people ___ to be more cautious with online banking.", options: ["tend", "are tend", "tending"], answer: 0, explain: "tend to + V." },
+      { kind: "fill", prompt: "This is ___ the biggest challenge of our time. (có thể cho rằng)", answers: ["arguably"], explain: "arguably." },
+      { kind: "listen", audio: "To some extent, online courses have made education more accessible, but they appear to work best for learners who are already highly motivated.", prompt: "Theo người nói, khóa học online hiệu quả nhất với ai?", options: ["Mọi người học", "Người đã có động lực cao", "Trẻ em"], answer: 1, explain: "learners who are already highly motivated." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["to", "This", "appears", "work"], answer: "This appears to work", explain: "appear to + V." },
+    ],
+  },
+  {
+    id: "s7-u4-l3", stage: 7, unit: "Writing band 8.5", title: "Tự sửa bài: 6 lỗi khiến mất band 8", minutes: 17, skill: "writing",
+    goal: "Dành 3 phút cuối soát 6 lỗi hay gặp nhất ở người viết band 7 để chạm band 8.",
+    explain: [
+      { heading: "Lỗi câu", body: "1) Comma splice: 'Prices rose, people bought less.' → dùng ; hoặc and/so. 2) Câu thiếu động từ chính: 'Because prices rose.' đứng một mình. 3) Hòa hợp chủ vị: 'The number of cars have...' → has." },
+      { heading: "Lỗi từ", body: "4) Mạo từ (xem chặng 6). 5) Danh từ không đếm được thêm -s: informations, advices, researches, equipments. 6) Collocation sai: 'make a crime' → commit a crime; 'do a mistake' → make a mistake." },
+      { heading: "Cách soát", body: "Đọc từng câu từ cuối bài lên đầu để không bị cuốn theo nội dung, chỉ tìm lỗi. Soát động từ (thì, số) và danh từ (mạo từ, số nhiều)." },
+    ],
+    examples: [
+      { en: "Prices rose sharply; as a result, people bought less.", vi: "Giá tăng mạnh; vì thế mọi người mua ít hơn." },
+      { en: "The number of private cars has doubled since 2010.", vi: "Số ô tô cá nhân đã tăng gấp đôi kể từ 2010." },
+      { en: "Recent research shows that young offenders often commit crimes in groups.", vi: "Nghiên cứu gần đây cho thấy người phạm tội trẻ tuổi thường phạm tội theo nhóm." },
+    ],
+    vocab: [
+      { en: "comma splice", vi: "lỗi nối hai câu bằng dấu phẩy" },
+      { en: "commit a crime", vi: "phạm tội" },
+      { en: "make a mistake", vi: "mắc lỗi" },
+      { en: "proofread", vi: "soát lỗi" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu bị comma splice:", options: ["Costs rose, so profits fell.", "Costs rose, profits fell.", "Costs rose; profits fell."], answer: 1, explain: "Hai mệnh đề độc lập nối bằng dấu phẩy trơn." },
+      { kind: "mcq", prompt: "Câu đúng:", options: ["There are many researches on this topic.", "There is a great deal of research on this topic.", "There are much research on this topic."], answer: 1, explain: "research không đếm được." },
+      { kind: "mcq", prompt: "The number of students who ___ abroad ___ increased.", options: ["study / has", "studies / have", "study / have"], answer: 0, explain: "students study; The number has." },
+      { kind: "fill", prompt: "Young people who ___ crimes need support, not only punishment. (phạm)", answers: ["commit"], explain: "commit a crime." },
+      { kind: "listen", audio: "Leave three minutes at the end. Read your essay from the last sentence to the first, and check only verbs and nouns.", prompt: "Cách soát lỗi được khuyên:", options: ["Đọc lại từ đầu đến cuối thật nhanh", "Đọc từ câu cuối lên câu đầu, chỉ soát động từ và danh từ", "Viết lại cả bài"], answer: 1, explain: "from the last sentence to the first... verbs and nouns." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["a", "made", "I", "mistake"], answer: "I made a mistake", explain: "make a mistake, không dùng do." },
+    ],
+  },
+  {
+    id: "s7-u5-l1", stage: 7, unit: "Speaking band 8.5", title: "Part 2 band 8: kể chuyện sống động và có chiều sâu", minutes: 17, skill: "speaking",
+    goal: "Nói 2 phút liền mạch, có chi tiết cảm giác, đổi thì linh hoạt và một câu suy ngẫm ở cuối.",
+    explain: [
+      { heading: "Đặt khung cảnh", body: "Mở bằng bối cảnh cụ thể thay vì lặp đề: 'It was a rainy Friday evening in Da Lat, and I'd just finished...' (quá khứ tiếp diễn, quá khứ hoàn thành)." },
+      { heading: "Chi tiết giác quan", body: "Thêm một chi tiết nhìn/nghe/cảm thấy: 'the smell of fresh coffee', 'I could hear...'. Nhưng chỉ 1–2 chi tiết, đừng biến thành văn miêu tả." },
+      { heading: "Suy ngẫm ở cuối", body: "Kết bằng ý nghĩa: 'Looking back, it taught me that...' / 'What struck me most was...' / 'If I could do it again, I'd...' (đa dạng thì, điều kiện)." },
+    ],
+    examples: [
+      { en: "It was a rainy Friday evening in Da Lat, and I'd just finished a very long week.", vi: "Đó là một tối thứ Sáu mưa ở Đà Lạt, và tôi vừa xong một tuần rất dài." },
+      { en: "What struck me most was how patient the old man was with every customer.", vi: "Điều làm tôi ấn tượng nhất là ông cụ kiên nhẫn với từng khách thế nào." },
+      { en: "Looking back, it taught me that small kindnesses can change someone's whole day.", vi: "Nhìn lại, nó dạy tôi rằng những tử tế nhỏ có thể thay đổi cả ngày của một người." },
+    ],
+    vocab: [
+      { en: "what struck me most", vi: "điều làm tôi ấn tượng nhất" },
+      { en: "looking back", vi: "nhìn lại" },
+      { en: "vividly", vi: "một cách sống động, rõ nét" },
+      { en: "in hindsight", vi: "nhìn lại thì" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Mở đầu Part 2 tốt nhất:", options: ["I will describe a person who helped me.", "It was my first week at a new company, and I'd been struggling with a report all day.", "Person who helped me is my friend."], answer: 1, explain: "Vào thẳng bối cảnh, dùng nhiều thì." },
+      { kind: "mcq", prompt: "Câu kết có chiều sâu:", options: ["That's all.", "Looking back, it showed me how much a mentor can shape your career.", "I finish now."], answer: 1, explain: "Câu suy ngẫm." },
+      { kind: "mcq", prompt: "I ___ (just finish) the project when my manager called.", options: ["had just finished", "have just finished", "just finish"], answer: 0, explain: "Quá khứ hoàn thành: xong trước một việc quá khứ." },
+      { kind: "fill", prompt: "What ___ me most was the silence. (làm tôi ấn tượng; quá khứ của strike)", answers: ["struck"], explain: "strike – struck." },
+      { kind: "listen", audio: "I can still vividly remember the smell of the old bookshop. What struck me most was that the owner knew where every single book was without a computer.", prompt: "Điều làm người nói ấn tượng nhất:", options: ["Mùi sách cũ", "Chủ tiệm nhớ vị trí mọi cuốn sách mà không cần máy tính", "Giá sách rẻ"], answer: 1, explain: "What struck me most was..." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["back", "Looking", "taught", "it", "me", "patience"], answer: "Looking back it taught me patience", explain: "Câu suy ngẫm cuối bài." },
+    ],
+  },
+  {
+    id: "s7-u5-l2", stage: 7, unit: "Speaking band 8.5", title: "Part 3 band 8: lập luận trừu tượng, giả định và đối chiếu", minutes: 17, skill: "speaking",
+    goal: "Trả lời câu hỏi rộng như một người có hiểu biết: phân tầng, đưa giả định, đối chiếu xã hội.",
+    explain: [
+      { heading: "Phân tầng câu trả lời", body: "'It depends on who we're talking about. For younger people... whereas for older generations...' / 'On an individual level... but on a societal level...'" },
+      { heading: "Giả định và hệ quả", body: "'If schools were to drop exams entirely, I suspect we'd see...' / 'Suppose every city banned cars, the immediate effect might be..., but in the long run...'" },
+      { heading: "Đối chiếu", body: "So sánh quốc gia, thời kỳ: 'Compared to countries like Japan, Vietnam is still...' / 'A generation ago... whereas now...' Đây là chỗ thể hiện từ vựng và ngữ pháp band 8." },
+    ],
+    examples: [
+      { en: "On an individual level, it's a matter of choice, but on a societal level, it has real costs.", vi: "Ở cấp cá nhân, đó là lựa chọn, nhưng ở cấp xã hội, nó có cái giá thật sự." },
+      { en: "If schools were to drop exams entirely, I suspect students would focus more on projects.", vi: "Nếu trường bỏ hẳn thi cử, tôi đoán học sinh sẽ tập trung vào dự án nhiều hơn." },
+      { en: "Compared to a generation ago, people now change careers far more often.", vi: "So với một thế hệ trước, giờ người ta đổi nghề thường xuyên hơn nhiều." },
+    ],
+    vocab: [
+      { en: "on a societal level", vi: "ở cấp độ xã hội" },
+      { en: "I suspect", vi: "tôi đoán là" },
+      { en: "in the long run", vi: "về lâu dài" },
+      { en: "a generation ago", vi: "một thế hệ trước" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Mở đầu phân tầng:", options: ["Yes, definitely.", "It depends on who we're talking about.", "I have no idea."], answer: 1, explain: "Phân tầng theo đối tượng." },
+      { kind: "mcq", prompt: "If governments ___ to tax meat, consumption would probably fall.", options: ["were", "are", "will"], answer: 0, explain: "were to + V: giả định." },
+      { kind: "mcq", prompt: "'In the long run' nghĩa là:", options: ["Ngay lập tức", "Về lâu dài", "Khi chạy bộ"], answer: 1, explain: "in the long run = về lâu dài." },
+      { kind: "fill", prompt: "On a ___ level, it creates inequality. (xã hội, tính từ)", answers: ["societal", "social"], explain: "on a societal level." },
+      { kind: "listen", audio: "Compared to a generation ago, young Vietnamese people are far more likely to live alone, partly because of economic independence and partly because attitudes towards marriage have shifted.", prompt: "Người nói đưa ra mấy lý do?", options: ["Một", "Hai", "Ba"], answer: 1, explain: "economic independence + attitudes have shifted." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["long", "In", "the", "run", "it", "pays", "off"], answer: "In the long run it pays off", explain: "Cụm về lâu dài." },
+    ],
+  },
+  {
+    id: "s7-u5-l3", stage: 7, unit: "Speaking band 8.5", title: "Phát âm band 8: trọng âm câu, nhóm ý và ngữ điệu", minutes: 15, skill: "speaking",
+    goal: "Nói dễ nghe như người bản xứ có học: nhấn đúng từ mang nghĩa, ngắt theo cụm ý, lên xuống giọng tự nhiên.",
+    explain: [
+      { heading: "Trọng âm câu", body: "Nhấn từ mang nghĩa (danh từ, động từ chính, tính từ, từ phủ định), đọc lướt từ chức năng (a, the, to, of, can). Nhấn để đối lập: 'I didn't say HE stole it, I said SHE did.'" },
+      { heading: "Chia cụm (chunking)", body: "Ngắt sau mỗi cụm ý, không ngắt giữa cụm: 'In my opinion | the government should | invest more | in public transport.' Không ngắt giữa 'public | transport'." },
+      { heading: "Ngữ điệu", body: "Xuống giọng ở câu khẳng định và Wh-questions. Lên giọng ở câu hỏi Yes/No và khi liệt kê chưa xong: 'We need time ↗, money ↗, and patience ↘.'" },
+    ],
+    examples: [
+      { en: "In my opinion, the government should invest more in public transport.", vi: "Theo tôi, chính phủ nên đầu tư thêm vào giao thông công cộng." },
+      { en: "I didn't say it was cheap. I said it was worth it.", vi: "Tôi không nói nó rẻ. Tôi nói nó đáng tiền." },
+      { en: "We need more time, more money, and a lot more patience.", vi: "Chúng ta cần thêm thời gian, thêm tiền và nhiều kiên nhẫn hơn nữa." },
+    ],
+    vocab: [
+      { en: "sentence stress", vi: "trọng âm câu" },
+      { en: "chunking", vi: "chia cụm ý khi nói" },
+      { en: "intonation", vi: "ngữ điệu" },
+      { en: "contrastive stress", vi: "nhấn mạnh để đối lập" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Trong 'I need to buy a new laptop', từ thường được nhấn:", options: ["to, a", "need, buy, new, laptop", "I, to"], answer: 1, explain: "Từ mang nghĩa." },
+      { kind: "mcq", prompt: "Ngắt câu tự nhiên:", options: ["The cost | of living has | risen", "The cost of living | has risen | sharply", "The | cost of | living"], answer: 1, explain: "Ngắt theo cụm ý." },
+      { kind: "mcq", prompt: "Câu hỏi Yes/No 'Do you like it?' thường:", options: ["Lên giọng ở cuối", "Xuống giọng ở cuối", "Giữ giọng ngang"], answer: 0, explain: "Yes/No question → lên giọng." },
+      { kind: "fill", prompt: "Ngữ điệu trong tiếng Anh gọi là ___ (bắt đầu bằng int)", answers: ["intonation"], explain: "intonation." },
+      { kind: "listen", audio: "I didn't say the plan was wrong. I said the timing was wrong.", prompt: "Người nói nhấn mạnh điều gì sai?", options: ["Kế hoạch", "Thời điểm", "Cả hai"], answer: 1, explain: "the timing was wrong (nhấn đối lập)." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["was", "I", "worth", "said", "it", "it"], answer: "I said it was worth it", explain: "Nhấn 'worth' để đối lập." },
+    ],
+  },
+  {
+    id: "s7-u6-l1", stage: 7, unit: "Đọc hiểu học thuật", title: "Theo dõi lập luận và giọng điệu trong bài đọc dài", minutes: 17, skill: "reading",
+    goal: "Đọc bài Passage 3 như người làm nghiên cứu: biết tác giả đang trình bày, phản bác hay kết luận.",
+    explain: [
+      { heading: "Vai trò của từng đoạn", body: "Mỗi đoạn làm một việc: giới thiệu vấn đề, trình bày quan điểm A, phản bác, đưa bằng chứng, kết luận. Ghi vai trò cạnh đoạn: 'B – view of critics', 'D – writer's conclusion'." },
+      { heading: "Tín hiệu lập luận", body: "Trình bày ý người khác: It has been claimed / Proponents argue. Phản bác: Yet / This overlooks / However compelling... Kết luận của tác giả: Ultimately / What this suggests is." },
+      { heading: "Giọng điệu", body: "Tác giả có thể: sceptical (hoài nghi), cautiously optimistic (lạc quan thận trọng), critical (phê phán), neutral. Nhìn tính từ và trạng từ: 'a seemingly attractive idea' → hoài nghi." },
+    ],
+    examples: [
+      { en: "Proponents argue that the policy will reduce emissions.", vi: "Những người ủng hộ cho rằng chính sách sẽ giảm khí thải." },
+      { en: "Yet this argument overlooks the cost to low-income households.", vi: "Tuy nhiên lập luận này bỏ qua chi phí đối với hộ thu nhập thấp." },
+      { en: "Ultimately, what this suggests is that no single measure will be enough.", vi: "Rốt cuộc, điều này cho thấy không một biện pháp đơn lẻ nào là đủ." },
+    ],
+    vocab: [
+      { en: "proponent", vi: "người ủng hộ" },
+      { en: "overlook", vi: "bỏ qua, xem nhẹ" },
+      { en: "sceptical", vi: "hoài nghi" },
+      { en: "seemingly", vi: "có vẻ như (nhưng chưa chắc)" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "\"This seemingly attractive solution has several hidden costs.\" Giọng điệu tác giả:", options: ["Hào hứng ủng hộ", "Hoài nghi", "Trung lập tuyệt đối"], answer: 1, explain: "seemingly + hidden costs → hoài nghi." },
+      { kind: "mcq", prompt: "\"Proponents argue that...\" là:", options: ["Quan điểm của tác giả", "Quan điểm của người ủng hộ, tác giả đang thuật lại", "Kết luận của bài"], answer: 1, explain: "Thuật lại quan điểm người khác." },
+      { kind: "mcq", prompt: "Từ báo hiệu tác giả sắp phản bác:", options: ["Furthermore", "Yet this overlooks", "For instance"], answer: 1, explain: "Yet + overlooks." },
+      { kind: "fill", prompt: "The writer is cautiously ___ about the new treatment. (lạc quan)", answers: ["optimistic"], explain: "cautiously optimistic." },
+      { kind: "listen", audio: "It has often been claimed that robots will replace most jobs within twenty years. Yet history suggests that technology tends to change jobs rather than simply destroy them.", prompt: "Quan điểm của người nói:", options: ["Đồng ý robot sẽ thay hết việc làm", "Công nghệ thường làm thay đổi việc làm hơn là xóa bỏ", "Không có ý kiến"], answer: 1, explain: "Yet history suggests... change jobs rather than destroy." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["overlooks", "This", "costs", "argument", "the"], answer: "This argument overlooks the costs", explain: "Câu phản bác." },
+    ],
+  },
+  {
+    id: "s7-u6-l2", stage: 7, unit: "Đọc hiểu học thuật", title: "Từ dễ nhầm: affect/effect, imply/infer, economic/economical", minutes: 15, skill: "vocab",
+    goal: "Phân biệt chính xác các cặp từ hay nhầm, điều làm nên Lexical Resource band 8.",
+    explain: [
+      { heading: "affect / effect", body: "affect (động từ): ảnh hưởng tới. effect (danh từ): tác động. Pollution affects health. / Pollution has an effect on health." },
+      { heading: "imply / infer", body: "imply: người nói/viết ngụ ý. infer: người nghe/đọc suy ra. The writer implies that...; Readers can infer that..." },
+      { heading: "Các cặp khác", body: "economic (thuộc kinh tế) / economical (tiết kiệm); historic (mang tính lịch sử, quan trọng) / historical (thuộc lịch sử); sensible (hợp lý) / sensitive (nhạy cảm); fewer (đếm được) / less (không đếm được)." },
+    ],
+    examples: [
+      { en: "Air pollution affects millions of people and has a serious effect on children.", vi: "Ô nhiễm không khí ảnh hưởng đến hàng triệu người và tác động nghiêm trọng tới trẻ em." },
+      { en: "The writer implies that the policy failed; readers can infer that it was too expensive.", vi: "Tác giả ngụ ý chính sách thất bại; người đọc có thể suy ra nó quá tốn kém." },
+      { en: "Small cars are more economical, but economic growth depends on many factors.", vi: "Xe nhỏ tiết kiệm hơn, nhưng tăng trưởng kinh tế phụ thuộc nhiều yếu tố." },
+    ],
+    vocab: [
+      { en: "affect (v)", vi: "ảnh hưởng tới" },
+      { en: "effect (n)", vi: "tác động" },
+      { en: "infer", vi: "suy ra" },
+      { en: "economical", vi: "tiết kiệm" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Stress can ___ your sleep.", options: ["affect", "effect", "affection"], answer: 0, explain: "Động từ → affect." },
+      { kind: "mcq", prompt: "From the data, we can ___ that sales will fall.", options: ["imply", "infer", "affect"], answer: 1, explain: "Người đọc suy ra → infer." },
+      { kind: "mcq", prompt: "There were ___ applicants this year.", options: ["less", "fewer", "least"], answer: 1, explain: "applicants đếm được → fewer." },
+      { kind: "fill", prompt: "The new law had a positive ___ on road safety. (tác động, danh từ)", answers: ["effect"], explain: "have an effect on." },
+      { kind: "listen", audio: "Buying a smaller car is a sensible and economical choice, especially when fuel prices are high.", prompt: "economical ở đây nghĩa là:", options: ["Thuộc kinh tế", "Tiết kiệm", "Đắt tiền"], answer: 1, explain: "economical = tiết kiệm." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["affects", "Noise", "concentration"], answer: "Noise affects concentration", explain: "affect là động từ." },
+    ],
+  },
+];
