@@ -10,6 +10,7 @@ import { answerText, type Answer } from "./grade";
 import { dayToFreeze, freezeReward, MAX_FREEZES } from "./freeze";
 import { nextMistake } from "./mistakeSrs";
 import { earned, type Stats } from "./achievements";
+import { topicCardId, type VocabTopic } from "@/content/topics";
 
 // ---------- Hoạt động và chuỗi ngày ----------
 export function logDaily(userId: number, kind: string, n = 1) {
@@ -166,6 +167,26 @@ export function addLessonCards(userId: number, lesson: Lesson) {
   const stmt = db().prepare(
     `INSERT OR IGNORE INTO cards (user_id, card_id, front, back, example, due) VALUES (?, ?, ?, ?, ?, ?)`);
   lesson.vocab.forEach((v, i) => stmt.run(userId, `${lesson.id}#${i}`, v.en, v.vi, v.ex ?? null, today));
+}
+
+export function addTopicCards(userId: number, topic: VocabTopic) {
+  const today = dayOf();
+  const stmt = db().prepare(
+    `INSERT OR IGNORE INTO cards (user_id, card_id, front, back, example, due) VALUES (?, ?, ?, ?, ?, ?)`);
+  topic.words.forEach((v, i) => stmt.run(userId, topicCardId(topic.id, i), v.en, v.vi, v.ex ?? null, today));
+}
+
+/** Mỗi chủ đề: số thẻ đã thêm và số thẻ đã nhớ lâu (khoảng ôn từ 7 ngày). */
+export function topicProgress(userId: number): Record<string, { added: number; mature: number }> {
+  const rows = all<{ card_id: string; interval: number }>("SELECT card_id, interval FROM cards WHERE user_id = ? AND card_id LIKE 'topic:%'", userId);
+  const out: Record<string, { added: number; mature: number }> = {};
+  for (const r of rows) {
+    const id = r.card_id.slice(6, r.card_id.indexOf("#"));
+    const o = (out[id] ??= { added: 0, mature: 0 });
+    o.added++;
+    if (r.interval >= 7) o.mature++;
+  }
+  return out;
 }
 
 export type Card = { card_id: string; front: string; back: string; example: string | null; ease: number; interval: number; reps: number; lapses: number; due: string };

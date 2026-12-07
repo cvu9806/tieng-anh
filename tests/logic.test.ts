@@ -357,3 +357,27 @@ test("đề Viết có bài mẫu, câu hỏi Nói có câu trả lời mẫu", 
   for (const q of SPEAKING_QUESTIONS.filter((x) => x.part === 2)) assert.equal(q.cue?.length, 4, q.id);
   for (let s = 0; s <= 7; s++) assert.ok(SPEAKING[s].length >= 10);
 });
+
+test("chủ đề từ vựng: đủ chặng, không trùng, kiểm tra nhanh hợp lệ", async () => {
+  const { TOPICS } = await import("../content/topics.ts");
+  const { buildTopicQuiz, hintOf, QUIZ_MEANING, QUIZ_RECALL } = await import("../lib/topicQuiz.ts");
+  const { recallMatch } = await import("../lib/recall.ts");
+  assert.equal(new Set(TOPICS.map((t) => t.id)).size, TOPICS.length);
+  for (let s = 0; s <= 7; s++) assert.ok(TOPICS.filter((t) => t.stage === s).length >= 2, `chặng ${s} thiếu chủ đề`);
+  for (const t of TOPICS) {
+    assert.ok(t.words.length >= 10, t.id);
+    assert.equal(new Set(t.words.map((w) => w.en.toLowerCase())).size, t.words.length, `${t.id}: trùng từ`);
+    assert.equal(new Set(t.words.map((w) => w.vi)).size, t.words.length, `${t.id}: trùng nghĩa (làm câu chọn nghĩa có 2 đáp án)`);
+    for (const w of t.words) assert.ok(w.ex && w.ex.length > w.en.length, `${t.id}/${w.en}: thiếu ví dụ`);
+    let seed = 7;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    const q = buildTopicQuiz(t, rand);
+    assert.equal(q.length, QUIZ_MEANING + QUIZ_RECALL);
+    assert.equal(new Set(q.map((x) => x.word)).size, q.length, "mỗi câu một từ khác nhau");
+    for (const x of q) {
+      if (x.kind === "meaning") { assert.equal(x.options.length, 4); assert.equal(x.options[x.answer], t.words[x.word].vi); assert.equal(new Set(x.options).size, 4); }
+      else assert.equal(recallMatch(x.answer, t.words[x.word].en), "right");
+    }
+  }
+  assert.equal(hintOf("work-life balance"), "w _ _ _ _ _ _ _ _   b _ _ _ _ _ _");
+});

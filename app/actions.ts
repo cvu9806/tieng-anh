@@ -25,6 +25,8 @@ import { gradeWritingHeuristic, type WritingFeedback } from "@/lib/writingHeuris
 import { gradeSpeakingAI, gradeWritingAI } from "@/lib/writingAI";
 import { speakingHeuristic, type SpeakingFeedback } from "@/lib/speakingFeedback";
 import { speakingQuestion } from "@/content/practice";
+import { topicById } from "@/content/topics";
+import { addTopicCards } from "@/lib/learning";
 
 export type FormState = { error?: string; email?: string; name?: string } | undefined;
 
@@ -281,4 +283,22 @@ export async function gradeSpeakingAnswer(qId: string, transcript: string, secon
 export async function seenAchievements() {
   const u = await requireUser();
   markAchievementsSeen(u.id);
+}
+
+/** Thêm cả chủ đề vào thẻ ôn. Không gọi revalidatePath để màn kiểm tra không bị dựng lại. */
+export async function addTopicToReview(topicId: string) {
+  const u = await requireUser();
+  const t = topicById(topicId);
+  if (!t) return { added: 0 };
+  addTopicCards(u.id, t);
+  return { added: t.words.length };
+}
+
+/** Xong một lượt kiểm tra nhanh chủ đề: tính vào chuỗi ngày. */
+export async function finishTopicQuiz(topicId: string, score: number) {
+  const u = await requireUser();
+  if (!topicById(topicId)) return;
+  const s = Math.max(0, Math.min(1, Number(score) || 0));
+  logDaily(u.id, "vocab");
+  recordActivity(u.id, s >= 0.8 ? 5 : 3, 3);
 }
