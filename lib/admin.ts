@@ -9,6 +9,15 @@ export function isAdmin(u: User | null) {
   return !!u && list.includes(u.email.toLowerCase());
 }
 
+/**
+ * Mở khóa toàn bộ bài, chặng và kiểm tra cuối chặng (để xem thử, soạn nội dung).
+ * Bật cho mọi người bằng UNLOCK_ALL=1; tài khoản trong ADMIN_EMAILS luôn được mở khóa.
+ * Người học thường vẫn mở bài dần theo lộ trình.
+ */
+export function unlockAll(u: User | null) {
+  return process.env.UNLOCK_ALL === "1" || isAdmin(u);
+}
+
 const VN_DAY = "date(created_at, '+7 hours')";
 const n = (sql: string, ...p: (string | number)[]) => one<{ n: number }>(sql, ...p)?.n ?? 0;
 

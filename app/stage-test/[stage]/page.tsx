@@ -8,6 +8,7 @@ import { drawStageTest } from "@/lib/stageDraw";
 import { stageById } from "@/content/stages";
 import { submitStageTest } from "@/app/actions";
 import { stageComplete } from "@/lib/learning";
+import { unlockAll } from "@/lib/admin";
 
 export const dynamic = "force-dynamic";
 
@@ -16,7 +17,7 @@ export default async function StageTest({ params }: { params: Promise<{ stage: s
   const u = await requireUser();
   const bank = STAGE_TESTS[n];
   if (!bank) notFound();
-  if (n > (u.stage ?? 0)) redirect("/path");
+  if (n > (u.stage ?? 0) && !unlockAll(u)) redirect("/path");
   const s = stageById(n);
   const indices = drawStageTest(bank, TEST_SIZE, Date.now());
   const exs = indices.map((i) => bank[i]);

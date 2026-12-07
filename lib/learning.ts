@@ -11,6 +11,7 @@ import { dayToFreeze, freezeReward, MAX_FREEZES } from "./freeze";
 import { nextMistake } from "./mistakeSrs";
 import { earned, type Stats } from "./achievements";
 import { topicCardId, type VocabTopic } from "@/content/topics";
+import { unlockAll } from "./admin";
 
 // ---------- Hoạt động và chuỗi ngày ----------
 export function logDaily(userId: number, kind: string, n = 1) {
@@ -121,11 +122,12 @@ export function lessonStatuses(user: User): Map<string, LessonStatus> {
   const done = doneLessons(user.id);
   const res = new Map<string, LessonStatus>();
   const cur = user.stage ?? 0;
+  const all = unlockAll(user);
   for (const stage of new Set(LESSONS.map((l) => l.stage))) {
     const ls = lessonsOfStage(stage);
     ls.forEach((l, i) => {
       if (done.has(l.id)) res.set(l.id, "done");
-      else if (stage < cur) res.set(l.id, "available");
+      else if (all || stage < cur) res.set(l.id, "available");
       else if (stage > cur) res.set(l.id, "locked");
       else res.set(l.id, i === 0 || done.has(ls[i - 1].id) ? "available" : "locked");
     });

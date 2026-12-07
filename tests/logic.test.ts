@@ -409,3 +409,21 @@ test("bài đọc: đủ chặng, đáp án hợp lệ, từ điền có trong b
     }
   }
 });
+
+test("bài nghe: đủ chặng, chia lượt nói đúng, đáp án điền có trong lời thoại", async () => {
+  const { LISTENING, listeningQuestions } = await import("../content/listening.ts");
+  const { splitTurns } = await import("../lib/client/voice.ts");
+  const { normalize } = await import("../lib/grade.ts");
+  assert.equal(new Set(LISTENING.map((t) => t.id)).size, LISTENING.length);
+  for (let s = 0; s <= 7; s++) assert.ok(LISTENING.some((t) => t.stage === s), `chặng ${s} chưa có bài nghe`);
+  for (const t of LISTENING) {
+    const text = normalize(t.text);
+    assert.ok(listeningQuestions(t).length >= 5, t.id);
+    const turns = splitTurns(t.text);
+    if (/^[A-Z][a-z]+: /.test(t.text)) assert.ok(turns.length >= 3 && turns.every((x) => x.speaker), `${t.id}: lời thoại chưa tách được lượt`);
+    for (const sec of t.sections) for (const q of sec.questions) {
+      if (q.kind === "mcq") assert.ok(q.answer >= 0 && q.answer < q.options.length, `${t.id}: ${q.prompt}`);
+      else assert.ok(q.answers.some((a) => text.includes(normalize(a))) || q.answers.some((a) => /^\d+$/.test(a)), `${t.id}: "${q.answers[0]}" không có trong lời thoại`);
+    }
+  }
+});

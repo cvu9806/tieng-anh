@@ -5,6 +5,7 @@ import ReadingClient from "@/components/ReadingClient";
 import { requireUser } from "@/lib/auth";
 import { readingById } from "@/content/reading";
 import { stageById } from "@/content/stages";
+import { submitReading } from "@/app/actions";
 
 export default async function ReadingPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -15,7 +16,7 @@ export default async function ReadingPage({ params }: { params: Promise<{ id: st
     <Shell nav={false}>
       <div className="topbar"><Link href="/practice/reading" className="back">✕ Thoát</Link><span className="small muted">{stageById(r.stage).name}</span></div>
       <h1>📖 {r.titleVi}</h1>
-      <ReadingClient r={r} />
+      <ReadingClient r={r} submit={submitReading.bind(null, r.id)} />
     </Shell>
   );
 }

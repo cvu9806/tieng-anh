@@ -25,8 +25,10 @@ import { gradeWritingHeuristic, type WritingFeedback } from "@/lib/writingHeuris
 import { gradeSpeakingAI, gradeWritingAI } from "@/lib/writingAI";
 import { speakingHeuristic, type SpeakingFeedback } from "@/lib/speakingFeedback";
 import { speakingQuestion } from "@/content/practice";
+import { unlockAll } from "@/lib/admin";
 import { topicById } from "@/content/topics";
 import { questionsOf, readingById } from "@/content/reading";
+import { listeningById, listeningQuestions } from "@/content/listening";
 import { addTopicCards } from "@/lib/learning";
 
 export type FormState = { error?: string; email?: string; name?: string } | undefined;
@@ -176,7 +178,7 @@ export async function submitStageTest(stage: number, indices: number[], answers:
   const u = await requireUser();
   const bank = STAGE_TESTS[stage];
   if (!bank) throw new Error("Chặng này chưa có bài kiểm tra");
-  if (stage > (u.stage ?? 0)) throw new Error("Chưa tới chặng này");
+  if (stage > (u.stage ?? 0) && !unlockAll(u)) throw new Error("Chưa tới chặng này");
   if (!validDraw(bank, indices, TEST_SIZE)) throw new Error("Đề không hợp lệ, hãy tải lại trang");
   const exs = indices.map((i) => bank[i]);
   const g = gradeAll(exs, answers);
@@ -306,14 +308,23 @@ export async function finishTopicQuiz(topicId: string, score: number) {
 
 /** Chấm bài đọc trên server (đáp án không tin client). */
 export async function submitReading(passageId: string, answers: Answer[], seconds: number | null) {
+  return gradePractice("read", passageId, answers, seconds);
+}
+
+export async function submitListening(trackId: string, answers: Answer[], seconds: number | null) {
+  return gradePractice("listen", trackId, answers, seconds);
+}
+
+// Bài Đọc và bài Nghe cùng lưu ở bảng reading_attempts (mã bài r... và l... không trùng).
+async function gradePractice(kind: "read" | "listen", id: string, answers: Answer[], seconds: number | null) {
   const u = await requireUser();
-  const r = readingById(passageId);
-  if (!r) throw new Error("Không có bài đọc");
-  const qs = questionsOf(r);
+  const r = kind === "read" ? readingById(id) : listeningById(id);
+  if (!r) throw new Error("Không có bài");
+  const qs = kind === "read" ? questionsOf(r as NonNullable<ReturnType<typeof readingById>>) : listeningQuestions(r as NonNullable<ReturnType<typeof listeningById>>);
   const g = gradeAll(qs, answers.slice(0, qs.length));
   run("INSERT INTO reading_attempts (user_id, passage_id, correct, total, seconds) VALUES (?, ?, ?, ?, ?)",
     u.id, r.id, g.correct, g.total, seconds == null ? null : Math.max(0, Math.min(7200, Math.round(Number(seconds) || 0))));
-  logDaily(u.id, "read");
+  logDaily(u.id, kind);
   recordActivity(u.id, Math.round(5 + g.score * 15), r.minutes);
   return { results: g.results, correct: g.correct, total: g.total };
 }

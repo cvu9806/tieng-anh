@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 29 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 30 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -70,6 +70,8 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 - **Bài mẫu**: 22 đề Viết (ít nhất 2 đề/chặng), đề nào cũng có bài mẫu đủ số từ tối thiểu kèm band và "Điểm hay" (`content/writing-models.ts`); bài mẫu chỉ hiện sau khi nộp, để người học tự viết trước rồi so sánh. 36 câu hỏi Nói (Part 1/2/3) có câu trả lời mẫu có audio, hiện sau khi nhận xét (`content/speaking-more.ts`).
 - **Từ vựng theo chủ đề** (`content/topics.ts`, `/practice/vocab`): 16 chủ đề × 12 từ, 2 chủ đề mỗi chặng (chặng 0–3 đời sống, công sở; chặng 4–7 chủ đề IELTS: Environment, Technology, Education, Work, Cities, Society, Science, Government). Mỗi từ có nghĩa, câu ví dụ và audio. Kiểm tra nhanh 8 câu: 5 câu chọn nghĩa rồi 3 câu tự gõ từ tiếng Anh có gợi ý chữ đầu (`lib/topicQuiz.ts`). Thêm cả chủ đề vào thẻ ôn (mã thẻ `topic:<id>#<i>`), đi chung lịch ôn với từ của bài học.
 - **Luyện Đọc** (`content/reading.ts`, `content/reading-ielts.ts`, `/practice/reading`): 14 bài theo chặng (chặng 0–1 mỗi chặng 1 bài, chặng 2–7 mỗi chặng 2 bài), từ thông báo ngắn đến bài IELTS Academic 300–450 từ. Dạng câu: True/False/Not Given, Yes/No/Not Given, Matching headings, tìm thông tin theo đoạn, chọn đáp án, điền từ; mỗi dạng có mẹo (`content/readingTips.ts`). Chấm trên server, giải thích trích câu chứa đáp án, làm lại câu sai; lượt làm lưu ở bảng `reading_attempts`. Test kiểm tra từ cần điền phải có nguyên văn trong bài.
+- **Mở khóa toàn bộ**: tài khoản trong `ADMIN_EMAILS` luôn vào được mọi bài, mọi chặng và kiểm tra cuối chặng; đặt `UNLOCK_ALL=1` để mở cho mọi tài khoản (xem thử). Người học thường vẫn mở bài dần theo lộ trình.
+- **Luyện Nghe** (`content/listening.ts`, `/practice/listening/tests`): 14 bài theo chặng, từ hội thoại ngắn đến kiểu IELTS Section 1–4 (điền phiếu, chọn đáp án, nối thông tin, bẫy đổi ý). Audio thật nhiều giọng (lời thoại dạng `Tên: ...`), nghe tối đa 2 lần, nộp xong xem lời thoại và giải thích. Dùng chung giao diện với luyện Đọc (`components/ReadingClient.tsx`) và bảng `reading_attempts` (mã bài `l...`).
 - **Quản trị**: `/admin` cho email trong `ADMIN_EMAILS` (phân cách bằng dấu phẩy): người dùng, tỉ lệ quay lại ngày 1/7/30, phễu, bài khó nhất, câu sai nhiều nhất.
 - **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
 - **Chuỗi ngày**: tính theo giờ Việt Nam, ngày nào có điểm là có học.
