@@ -9,6 +9,11 @@ import { all, one } from "@/lib/db";
 import FinishLine from "@/components/FinishLine";
 import { memoryStats } from "@/lib/review";
 import { addDays, dayOf } from "@/lib/dates";
+import { skillDetails } from "@/lib/learning";
+import { typeStats, weakestType, WEAK_RATE, type TypeStat } from "@/lib/skillPick";
+import { TYPE_TIPS, type ReadingType } from "@/content/readingTips";
+import { READING } from "@/content/reading";
+import { LISTENING } from "@/content/listening";
 
 export const dynamic = "force-dynamic";
 
@@ -25,6 +30,34 @@ export default async function Progress() {
   const cards = countCards(u.id);
   const mem = memoryStats(u.id);
   const acc = skillAccuracy(u.id);
+  const rs = typeStats(skillDetails(u.id, "read")), ls = typeStats(skillDetails(u.id, "listen"));
+  const st = u.stage ?? 0;
+  const practiceFor = (kind: "read" | "listen", type: string) => {
+    const pool = kind === "read" ? READING : LISTENING;
+    const it = pool.filter((x) => x.stage <= Math.max(st, 1) && x.sections.some((s) => s.type === type)).sort((a, b) => b.stage - a.stage)[0];
+    return it ? (kind === "read" ? `/practice/reading/${it.id}` : `/practice/listening/tests/${it.id}`) : null;
+  };
+  const typeRows = (label: string, kind: "read" | "listen", stats: TypeStat[]) => {
+    if (!stats.length) return null;
+    const weak = weakestType(stats);
+    const href = weak ? practiceFor(kind, weak.type) : null;
+    return (
+      <div style={{ marginTop: 10 }}>
+        <p className="small" style={{ margin: "0 0 6px" }}><b>{label}</b></p>
+        {stats.map((x) => {
+          const r = x.right / x.total;
+          return (
+            <div key={x.type} className="row" style={{ gap: 8, marginBottom: 6 }}>
+              <span className="small grow">{TYPE_TIPS[x.type as ReadingType]?.name ?? x.type}</span>
+              <div className="progress" style={{ width: 90 }}><span style={{ width: `${r * 100}%`, background: r < WEAK_RATE ? "var(--orange, #E07A2E)" : undefined }} /></div>
+              <span className="tiny muted" style={{ width: 70, textAlign: "right" }}>{Math.round(r * 100)}% · {x.total} câu</span>
+            </div>
+          );
+        })}
+        {weak && href && <Link href={href} className="btn ghost block" style={{ marginTop: 6 }}>Luyện dạng yếu: {TYPE_TIPS[weak.type as ReadingType]?.name ?? weak.type}</Link>}
+      </div>
+    );
+  };
   const s = stageById(u.stage ?? 0);
   const writings = all<{ band_low: number; band_high: number; created_at: string }>(
     "SELECT band_low, band_high, created_at FROM writings WHERE user_id = ? ORDER BY id DESC LIMIT 3", u.id);
@@ -85,6 +118,19 @@ export default async function Progress() {
             </p>
             <div className="progress"><span style={{ width: `${(mem.strong / mem.lessons) * 100}%` }} /></div>
             {mem.due > 0 && <Link href="/practice/mixed" className="btn ghost block" style={{ marginTop: 10 }}>Ôn {mem.due} bài đến hạn</Link>}
+          </>
+        )}
+      </div>
+
+      <div className="card">
+        <h3 style={{ margin: 0 }}>Đọc và Nghe theo dạng câu</h3>
+        {rs.length === 0 && ls.length === 0 ? (
+          <p className="small muted" style={{ marginBottom: 0 }}>Làm vài bài <Link href="/practice/reading">Luyện Đọc</Link> hoặc <Link href="/practice/listening/tests">Luyện Nghe</Link> để biết dạng câu nào bạn hay sai.</p>
+        ) : (
+          <>
+            {typeRows("Đọc", "read", rs)}
+            {typeRows("Nghe", "listen", ls)}
+            <p className="tiny muted" style={{ margin: "8px 0 0" }}>Dạng đúng dưới {Math.round(WEAK_RATE * 100)}% (từ 4 câu trở lên) được ưu tiên trong kế hoạch Hôm nay.</p>
           </>
         )}
       </div>

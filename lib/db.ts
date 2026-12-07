@@ -179,6 +179,7 @@ CREATE TABLE IF NOT EXISTS reading_attempts (
   correct INTEGER NOT NULL,
   total INTEGER NOT NULL,
   seconds INTEGER,
+  detail TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 CREATE INDEX IF NOT EXISTS reading_attempts_user ON reading_attempts(user_id, passage_id);
@@ -218,6 +219,8 @@ export const run = (sql: string, ...p: P[]) => db().prepare(sql).run(...p);
 /** Thêm cột mới cho cơ sở dữ liệu đã tạo từ bản trước. */
 function migrate(d: DatabaseSync) {
   const cols = new Set((d.prepare("PRAGMA table_info(users)").all() as { name: string }[]).map((c) => c.name));
+  const ra = new Set((d.prepare("PRAGMA table_info(reading_attempts)").all() as { name: string }[]).map((c) => c.name));
+  if (ra.size && !ra.has("detail")) d.exec("ALTER TABLE reading_attempts ADD COLUMN detail TEXT");
   if (!cols.has("email_reminders")) d.exec("ALTER TABLE users ADD COLUMN email_reminders INTEGER NOT NULL DEFAULT 1");
   if (!cols.has("last_reminded")) d.exec("ALTER TABLE users ADD COLUMN last_reminded TEXT");
   if (!cols.has("freezes")) d.exec("ALTER TABLE users ADD COLUMN freezes INTEGER NOT NULL DEFAULT 1");

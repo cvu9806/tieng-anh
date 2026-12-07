@@ -427,3 +427,35 @@ test("bài nghe: đủ chặng, chia lượt nói đúng, đáp án điền có 
     }
   }
 });
+
+test("chọn bài Đọc/Nghe cho hôm nay: xen kẽ, ưu tiên dạng yếu, kế hoạch có mục mới", async () => {
+  const { typeStats, weakestType, pickSkill, pickItem } = await import("../lib/skillPick.ts");
+  const st = typeStats([[["tfng", false], ["tfng", false], ["mcq", true]], [["tfng", true], ["tfng", false], ["headings", true]]]);
+  assert.equal(st[0].type, "tfng"); assert.equal(st[0].total, 4); assert.equal(st[0].right, 1);
+  assert.equal(weakestType(st)?.type, "tfng");
+  assert.equal(weakestType(typeStats([[["tfng", false], ["tfng", false]]])), null, "cần ít nhất 4 câu mới kết luận");
+  const reading = [
+    { id: "r2-a", stage: 2, titleVi: "A", minutes: 8, types: ["mcq"] },
+    { id: "r3-b", stage: 3, titleVi: "B", minutes: 10, types: ["headings"] },
+    { id: "r3-c", stage: 3, titleVi: "C", minutes: 10, types: ["tfng"] },
+    { id: "r5-d", stage: 5, titleVi: "D", minutes: 18, types: ["tfng"] },
+  ];
+  assert.equal(pickItem(reading, 3, {}, null)?.stage, 3, "chọn bài đúng chặng, không vượt chặng");
+  assert.equal(pickItem(reading, 3, {}, "tfng")?.id, "r3-c", "ưu tiên bài có dạng yếu");
+  assert.equal(pickItem(reading, 3, { "r3-b": { best: 10, total: 10 }, "r3-c": { best: 9, total: 10 } }, null)?.id, "r2-a", "bài chưa làm trước bài đã làm tốt");
+  const listening = [{ id: "l3-x", stage: 3, titleVi: "X", minutes: 7, types: ["form"] }];
+  const base = { stage: 3, reading, listening, best: {}, readStats: [], listenStats: [] };
+  assert.equal(pickSkill({ ...base, dayNum: 10 })?.kind, "read");
+  assert.equal(pickSkill({ ...base, dayNum: 11 })?.kind, "listen");
+  assert.equal(pickSkill({ ...base, dayNum: 10, readStats: st })?.weakType, "tfng");
+
+  const { buildPlan } = await import("../lib/dailyPlan.ts");
+  const plan = {
+    goalMinutes: 45, dueCards: 0, reviewedToday: 0, dueMistakes: 0, mistakesToday: 0,
+    nextLesson: { id: "x", title: "Bài", minutes: 10 }, lessonsToday: 0, stage: 3, speakToday: 0, writeThisWeek: 1, stageTestReady: null,
+    skill: { label: "Luyện Đọc", detail: "C", minutes: 10, href: "/practice/reading/r3-c" }, topic: { title: "Họp", href: "/practice/vocab/t3" },
+  };
+  assert.deepEqual(buildPlan(plan).map((x) => x.key), ["lesson", "skill", "topic", "speak"]);
+  assert.ok(buildPlan({ ...plan, skillToday: 1, vocabToday: 1 }).filter((x) => x.key === "skill" || x.key === "topic").every((x) => x.done));
+  assert.deepEqual(buildPlan({ ...plan, goalMinutes: 15 }).map((x) => x.key), ["lesson", "topic"], "ít thời gian thì không chen bài Đọc dài");
+});

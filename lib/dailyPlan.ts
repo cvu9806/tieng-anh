@@ -10,6 +10,8 @@ export type PlanInput = {
   stageTestReady: number | null;
   dueLessons?: number; mixedToday?: number; // ôn trộn bài cũ đến hạn
   weeklyDue?: boolean; weeklyToday?: number; // ôn tổng hợp tuần
+  skill?: { label: string; detail: string; minutes: number; href: string } | null; skillToday?: number; // một bài Đọc hoặc Nghe
+  topic?: { title: string; href: string } | null; vocabToday?: number; // chủ đề từ vựng chưa học của chặng
 };
 
 export type PlanItem = { key: string; label: string; detail: string; minutes: number; done: boolean; href: string };
@@ -56,6 +58,20 @@ export function buildPlan(p: PlanInput): PlanItem[] {
   } else if (p.weeklyDue && budget >= 8) {
     items.push({ key: "weekly", label: "Ôn tổng hợp tuần", detail: "15 câu từ mọi bài đã học", minutes: 10, done: false, href: "/practice/mixed?mode=weekly" });
     budget -= 10;
+  }
+  // 3c. Một bài Đọc hoặc Nghe (xen kẽ theo ngày, ưu tiên dạng câu yếu). Từ chặng 1, khi còn đủ thời gian.
+  if ((p.skillToday ?? 0) > 0) {
+    items.push({ key: "skill", label: "Đọc / Nghe", detail: "Đã làm một bài hôm nay", minutes: 0, done: true, href: "/practice" });
+  } else if (p.skill && p.stage >= 1 && budget >= Math.min(8, p.skill.minutes)) {
+    items.push({ key: "skill", label: p.skill.label, detail: p.skill.detail, minutes: p.skill.minutes, done: false, href: p.skill.href });
+    budget -= p.skill.minutes;
+  }
+  // 3d. Chủ đề từ vựng mới khi không còn nhiều thẻ phải ôn.
+  if ((p.vocabToday ?? 0) > 0) {
+    items.push({ key: "topic", label: "Từ vựng theo chủ đề", detail: "Đã kiểm tra một chủ đề", minutes: 0, done: true, href: "/practice/vocab" });
+  } else if (p.topic && p.dueCards < 10 && budget >= 5) {
+    items.push({ key: "topic", label: "Từ vựng theo chủ đề", detail: p.topic.title, minutes: 5, done: false, href: p.topic.href });
+    budget -= 5;
   }
   // 4. Còn thời gian thì luyện kỹ năng: Viết mỗi tuần một bài, còn lại luyện Nói.
   if (budget >= 10 && p.writeThisWeek === 0) {

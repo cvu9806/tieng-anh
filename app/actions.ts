@@ -322,9 +322,12 @@ async function gradePractice(kind: "read" | "listen", id: string, answers: Answe
   if (!r) throw new Error("Không có bài");
   const qs = kind === "read" ? questionsOf(r as NonNullable<ReturnType<typeof readingById>>) : listeningQuestions(r as NonNullable<ReturnType<typeof listeningById>>);
   const g = gradeAll(qs, answers.slice(0, qs.length));
-  run("INSERT INTO reading_attempts (user_id, passage_id, correct, total, seconds) VALUES (?, ?, ?, ?, ?)",
-    u.id, r.id, g.correct, g.total, seconds == null ? null : Math.max(0, Math.min(7200, Math.round(Number(seconds) || 0))));
-  logDaily(u.id, kind);
+  // Lưu kết quả theo dạng câu để tìm dạng yếu (lib/skillPick.ts).
+  const types = r.sections.flatMap((s) => s.questions.map(() => s.type));
+  const detail = JSON.stringify(types.map((t, i) => [t, g.results[i]]));
+  run("INSERT INTO reading_attempts (user_id, passage_id, correct, total, seconds, detail) VALUES (?, ?, ?, ?, ?, ?)",
+    u.id, r.id, g.correct, g.total, seconds == null ? null : Math.max(0, Math.min(7200, Math.round(Number(seconds) || 0))), detail);
+  logDaily(u.id, kind === "read" ? "read" : "listen_test");
   recordActivity(u.id, Math.round(5 + g.score * 15), r.minutes);
   return { results: g.results, correct: g.correct, total: g.total };
 }

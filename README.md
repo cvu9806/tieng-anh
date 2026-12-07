@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 30 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 31 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -72,6 +72,7 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 - **Luyện Đọc** (`content/reading.ts`, `content/reading-ielts.ts`, `/practice/reading`): 14 bài theo chặng (chặng 0–1 mỗi chặng 1 bài, chặng 2–7 mỗi chặng 2 bài), từ thông báo ngắn đến bài IELTS Academic 300–450 từ. Dạng câu: True/False/Not Given, Yes/No/Not Given, Matching headings, tìm thông tin theo đoạn, chọn đáp án, điền từ; mỗi dạng có mẹo (`content/readingTips.ts`). Chấm trên server, giải thích trích câu chứa đáp án, làm lại câu sai; lượt làm lưu ở bảng `reading_attempts`. Test kiểm tra từ cần điền phải có nguyên văn trong bài.
 - **Mở khóa toàn bộ**: tài khoản trong `ADMIN_EMAILS` luôn vào được mọi bài, mọi chặng và kiểm tra cuối chặng; đặt `UNLOCK_ALL=1` để mở cho mọi tài khoản (xem thử). Người học thường vẫn mở bài dần theo lộ trình.
 - **Luyện Nghe** (`content/listening.ts`, `/practice/listening/tests`): 14 bài theo chặng, từ hội thoại ngắn đến kiểu IELTS Section 1–4 (điền phiếu, chọn đáp án, nối thông tin, bẫy đổi ý). Audio thật nhiều giọng (lời thoại dạng `Tên: ...`), nghe tối đa 2 lần, nộp xong xem lời thoại và giải thích. Dùng chung giao diện với luyện Đọc (`components/ReadingClient.tsx`) và bảng `reading_attempts` (mã bài `l...`).
+- **Điểm yếu theo dạng câu** (`lib/skillPick.ts`): mỗi lượt Đọc/Nghe lưu kết quả từng câu theo dạng (cột `detail` của `reading_attempts`). Dạng đúng dưới 70% (từ 4 câu) là dạng yếu; trang Tiến bộ hiện độ chính xác từng dạng và nút luyện dạng yếu nhất. Kế hoạch Hôm nay thêm một bài Đọc hoặc Nghe (xen kẽ theo ngày, đúng chặng, ưu tiên bài chưa làm và bài có dạng yếu) và một chủ đề từ vựng chưa học khi ít thẻ đến hạn.
 - **Quản trị**: `/admin` cho email trong `ADMIN_EMAILS` (phân cách bằng dấu phẩy): người dùng, tỉ lệ quay lại ngày 1/7/30, phễu, bài khó nhất, câu sai nhiều nhất.
 - **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
 - **Chuỗi ngày**: tính theo giờ Việt Nam, ngày nào có điểm là có học.

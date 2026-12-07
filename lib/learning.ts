@@ -198,6 +198,14 @@ export function readingBest(userId: number): Record<string, { best: number; tota
   return Object.fromEntries(rows.map((r) => [r.passage_id, { best: r.best, total: r.total, tries: r.tries }]));
 }
 
+/** Chi tiết theo dạng câu của các lượt Đọc (mã r...) hoặc Nghe (mã l...), 60 lượt gần nhất. */
+export function skillDetails(userId: number, kind: "read" | "listen"): [string, boolean][][] {
+  const rows = all<{ detail: string | null }>(
+    "SELECT detail FROM reading_attempts WHERE user_id = ? AND passage_id LIKE ? AND detail IS NOT NULL ORDER BY id DESC LIMIT 60",
+    userId, kind === "read" ? "r%" : "l%");
+  return rows.map((r) => { try { return JSON.parse(r.detail!) as [string, boolean][]; } catch { return []; } });
+}
+
 export type Card = { card_id: string; front: string; back: string; example: string | null; ease: number; interval: number; reps: number; lapses: number; due: string };
 
 export function dueCards(userId: number, limit = 20) {
