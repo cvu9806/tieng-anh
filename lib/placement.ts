@@ -6,7 +6,8 @@ export const MAX_LEVEL = 7;
 export type PlacementStep = { index: number; correct: boolean };
 
 /** Chọn câu tiếp theo: đúng thì lên một mức, sai thì xuống một mức. */
-export function nextItem(bank: TestItem[], startLevel: number, history: PlacementStep[]): number | null {
+/** rand: chọn ngẫu nhiên giữa các câu cùng mức (mặc định lấy câu đầu tiên, để kiểm thử ổn định). */
+export function nextItem(bank: TestItem[], startLevel: number, history: PlacementStep[], rand?: () => number): number | null {
   if (history.length >= MAX_QUESTIONS) return null;
   let level = startLevel;
   for (const h of history) level = Math.max(0, Math.min(MAX_LEVEL, level + (h.correct ? 1 : -1)));
@@ -15,8 +16,8 @@ export function nextItem(bank: TestItem[], startLevel: number, history: Placemen
   for (let d = 0; d <= MAX_LEVEL; d++) {
     for (const L of [level + d, level - d]) {
       if (L < 0 || L > MAX_LEVEL) continue;
-      const idx = bank.findIndex((it, i) => it.level === L && !used.has(i));
-      if (idx >= 0) return idx;
+      const cands = bank.map((it, i) => (it.level === L && !used.has(i) ? i : -1)).filter((i) => i >= 0);
+      if (cands.length) return rand ? cands[Math.floor(rand() * cands.length)] : cands[0];
     }
   }
   return null;

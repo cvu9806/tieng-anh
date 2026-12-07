@@ -1,7 +1,8 @@
 import type { TestItem } from "./types.ts";
+import { PLACEMENT_EXTRA } from "./placement-more.ts";
 
 // Ngân hàng câu xếp chặng: level = số chặng (L0–L7). Mỗi mức có câu đọc hiểu / ngữ pháp / từ vựng và câu nghe.
-export const PLACEMENT: TestItem[] = [
+const PLACEMENT_BASE: TestItem[] = [
   // L0
   { level: 0, skill: "grammar", kind: "mcq", prompt: "I ___ a teacher.", options: ["am", "is", "are"], answer: 0, explain: "I am." },
   { level: 0, skill: "vocab", kind: "mcq", prompt: "\"Hello, nice to ___ you.\"", options: ["meet", "see at", "know with"], answer: 0, explain: "Nice to meet you." },
@@ -35,6 +36,9 @@ export const PLACEMENT: TestItem[] = [
   { level: 7, skill: "vocab", kind: "mcq", prompt: "The policy had the ___ effect of increasing the very problem it aimed to solve.", options: ["perverse", "adverse to", "averse"], answer: 0, explain: "perverse effect = tác dụng ngược." },
   { level: 7, skill: "reading", kind: "mcq", prompt: "\"The author's equivocation on the matter does little to dispel the reader's scepticism.\" Ý chính:", options: ["Tác giả trả lời rõ ràng", "Tác giả nói nước đôi nên người đọc vẫn nghi ngờ", "Người đọc bị thuyết phục"], answer: 1, explain: "equivocation = nói nước đôi; does little to dispel = không xua tan được." },
 ];
+
+/** Câu gốc + câu thêm (thêm ở cuối để giữ chỉ số câu cũ). */
+export const PLACEMENT: TestItem[] = [...PLACEMENT_BASE, ...PLACEMENT_EXTRA];
 
 export const SELF_REPORT = [
   { id: "zero", label: "Mất gốc, gần như không nhớ gì", start: 0 },

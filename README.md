@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 24 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 26 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -43,7 +43,7 @@ Khi đưa web lên dịch vụ có https thì không cần bước này.
 ```
 app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
 components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
-content/        nội dung học: 8 chặng, 120 bài (mỗi chặng 0–7 có 15 bài), 6 đề thi thử (content/mock.ts, mock-more.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
+content/        nội dung học: 8 chặng, 120 bài (mỗi chặng 0–7 có 15 bài), 6 đề thi thử (content/mock.ts, mock-more.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7 (mỗi chặng 20 câu, mỗi lần thi bốc ngẫu nhiên 15 câu)
 lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
 tests/          test logic (node --test)
 ```

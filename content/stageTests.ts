@@ -1,9 +1,10 @@
 import type { Exercise } from "./types.ts";
+import { STAGE_TEST_EXTRA } from "./stageTests-more.ts";
 
 // Bài kiểm tra cuối chặng (bản mẫu, rút gọn). Đạt từ 70% để lên chặng.
 export const PASS_RATE = 0.7;
 
-export const STAGE_TESTS: Record<number, Exercise[]> = {
+const BASE: Record<number, Exercise[]> = {
   0: [
     { kind: "mcq", prompt: "They ___ my colleagues.", options: ["is", "am", "are"], answer: 2, explain: "They are." },
     { kind: "mcq", prompt: "He ___ in the sales team.", options: ["work", "works", "working"], answer: 1, explain: "He works." },
@@ -101,3 +102,9 @@ export const STAGE_TESTS: Record<number, Exercise[]> = {
     { kind: "listen", audio: "Surprisingly, the cheaper model outperformed the premium one in every test we ran.", prompt: "Kết quả thử nghiệm ra sao?", options: ["Mẫu đắt tốt hơn", "Mẫu rẻ tốt hơn trong mọi bài thử", "Hai mẫu như nhau"], answer: 1, explain: "the cheaper model outperformed the premium one." },
   ],
 };
+
+/** Ngân hàng câu mỗi chặng: câu gốc + câu thêm (thêm ở cuối để chỉ số câu cũ không đổi). Mỗi lần thi bốc ngẫu nhiên TEST_SIZE câu. */
+export const STAGE_TESTS: Record<number, Exercise[]> = Object.fromEntries(
+  Object.entries(BASE).map(([k, v]) => [k, [...v, ...(STAGE_TEST_EXTRA[Number(k)] ?? [])]]),
+);
+export const TEST_SIZE = 15;

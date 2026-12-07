@@ -12,7 +12,8 @@ import { gradeAll, isCorrect, type Answer } from "@/lib/grade";
 import { PLACEMENT } from "@/content/placement";
 import { placeStage, type PlacementStep } from "@/lib/placement";
 import { lessonById } from "@/content/lessons";
-import { PASS_RATE, STAGE_TESTS } from "@/content/stageTests";
+import { PASS_RATE, STAGE_TESTS, TEST_SIZE } from "@/content/stageTests";
+import { validDraw } from "@/lib/stageDraw";
 import { WRITING } from "@/content/practice";
 import {
   completeLesson, exercisesOf, lessonStatuses, logDaily, markAchievementsSeen, recordActivity, recordMistakes, resolveMistake, reviewCard,
@@ -168,15 +169,20 @@ export async function submitLesson(lessonId: string, answers: Answer[]) {
 }
 
 // ---------- Kiểm tra cuối chặng ----------
-export async function submitStageTest(stage: number, answers: Answer[]) {
+export async function submitStageTest(stage: number, indices: number[], answers: Answer[]) {
   const u = await requireUser();
-  const exs = STAGE_TESTS[stage];
-  if (!exs) throw new Error("Chặng này chưa có bài kiểm tra");
+  const bank = STAGE_TESTS[stage];
+  if (!bank) throw new Error("Chặng này chưa có bài kiểm tra");
   if (stage > (u.stage ?? 0)) throw new Error("Chưa tới chặng này");
+  if (!validDraw(bank, indices, TEST_SIZE)) throw new Error("Đề không hợp lệ, hãy tải lại trang");
+  const exs = indices.map((i) => bank[i]);
   const g = gradeAll(exs, answers);
   const passed = g.score >= PASS_RATE;
   run("INSERT INTO stage_tests (user_id, stage, score, passed) VALUES (?, ?, ?, ?)", u.id, stage, g.score, passed ? 1 : 0);
-  recordMistakes(u.id, `test:${stage}`, exs, answers, g.results);
+  // Sổ lỗi lưu theo chỉ số câu trong ngân hàng (mảng thưa: chỉ có các câu của đề này).
+  const res: boolean[] = [], ans: Answer[] = [];
+  indices.forEach((bi, k) => { res[bi] = g.results[k]; ans[bi] = answers[k] ?? null; });
+  recordMistakes(u.id, `test:${stage}`, bank, ans, res);
   recordActivity(u.id, passed ? 60 : 20, 20);
   let promoted = false;
   if (passed && stage === u.stage && stage < 7) {

@@ -25,7 +25,7 @@ export default function PlacementTest({ bank, selfReport }: { bank: TestItem[]; 
           {selfReport.map((s) => (
             <button key={s.id} className="opt" onClick={() => {
               setSr(s);
-              setCurrent(nextItem(bank, s.start, []));
+              setCurrent(nextItem(bank, s.start, [], Math.random));
             }}>{s.label}</button>
           ))}
         </div>
@@ -43,7 +43,7 @@ export default function PlacementTest({ bank, selfReport }: { bank: TestItem[]; 
     setHistory(h);
     setAnswers(ans);
     setValue(null);
-    const nx = nextItem(bank, sr.start, h);
+    const nx = nextItem(bank, sr.start, h, Math.random);
     if (nx === null) finish(ans);
     else setCurrent(nx);
   };

@@ -312,3 +312,32 @@ test("kế hoạch hôm nay có ôn trộn trước bài mới và ôn tổng h�
   const d = buildPlan({ ...base, dueLessons: 0, mixedToday: 1, weeklyToday: 1 });
   assert.ok(d.find((x) => x.key === "mixed")!.done && d.find((x) => x.key === "weekly")!.done);
 });
+
+import { drawStageTest, validDraw } from "../lib/stageDraw.ts";
+import { TEST_SIZE } from "../content/stageTests.ts";
+
+test("kiểm tra cuối chặng: bốc đề cân bằng, mỗi lần một đề khác", () => {
+  for (let s = 0; s <= 7; s++) {
+    const bank = STAGE_TESTS[s];
+    assert.ok(bank.length >= 20, `chặng ${s} có ${bank.length} câu`);
+    const a = drawStageTest(bank, TEST_SIZE, 1), b = drawStageTest(bank, TEST_SIZE, 2);
+    assert.equal(a.length, TEST_SIZE);
+    assert.ok(validDraw(bank, a, TEST_SIZE));
+    assert.ok(a.filter((i) => bank[i].kind === "listen").length >= 3);
+    assert.notDeepEqual([...a].sort(), [...b].sort());
+    // câu nghe dồn về cuối
+    const firstListen = a.findIndex((i) => bank[i].kind === "listen");
+    assert.ok(a.slice(firstListen).every((i) => bank[i].kind === "listen"));
+  }
+  assert.equal(validDraw(STAGE_TESTS[0], [0, 0, 1], TEST_SIZE), false);
+  assert.equal(validDraw(STAGE_TESTS[0], "x", TEST_SIZE), false);
+  assert.equal(validDraw(STAGE_TESTS[0], [...Array(TEST_SIZE).keys()].map((i) => i + 100), TEST_SIZE), false);
+});
+
+test("xếp chặng: mỗi mức có ít nhất 6 câu, chọn ngẫu nhiên giữa các câu cùng mức", () => {
+  for (let L = 0; L <= 7; L++) assert.ok(PLACEMENT.filter((x) => x.level === L).length >= 6, `mức ${L}`);
+  const seen = new Set<number>();
+  for (let k = 0; k < 30; k++) seen.add(nextItem(PLACEMENT, 3, [], () => (k % 6) / 6)!);
+  assert.ok(seen.size >= 3);
+  assert.ok([...seen].every((i) => PLACEMENT[i].level === 3));
+});
