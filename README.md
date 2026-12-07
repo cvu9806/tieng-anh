@@ -43,7 +43,7 @@ Khi đưa web lên dịch vụ có https thì không cần bước này.
 ```
 app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
 components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
-content/        nội dung học: 8 chặng, 65 bài (chặng 0 và 1 mỗi chặng 15 bài), 2 đề thi thử (content/mock.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
+content/        nội dung học: 8 chặng, 84 bài (chặng 0–3 mỗi chặng 15 bài), 2 đề thi thử (content/mock.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7
 lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
 tests/          test logic (node --test)
 ```
@@ -72,7 +72,7 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 
 ## Chưa làm trong MVP
 
-- Chặng 2–7 mới có 5–6 bài, đang bổ sung lên 15 bài mỗi chặng; đề thi thử mới là bản rút gọn (~60 phút); bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
+- Chặng 4–7 mới có 6 bài, đang bổ sung lên 15 bài mỗi chặng; đề thi thử mới là bản rút gọn (~60 phút); bài kiểm tra cuối chặng bản đầy đủ 25 phút có Nói, Viết.
 - Chấm phát âm chi tiết (cần dịch vụ chấm phát âm riêng). Nhận xét Nói hiện dựa trên bản ghi chữ.
 - Thanh toán, hạn mức gói miễn phí (trang Gói và giá chỉ để giới thiệu).
 - Nhắc qua Zalo hoặc thông báo đẩy, đăng nhập Google.

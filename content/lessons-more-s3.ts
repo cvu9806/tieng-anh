@@ -1,0 +1,257 @@
+import type { Lesson } from "./types.ts";
+
+// Giai đoạn 2: thêm bài cho Chặng 3 (lên 15 bài).
+export const MORE_S3: Lesson[] = [
+  {
+    id: "s3-u3-l3", stage: 3, unit: "Báo cáo lại", title: "Email báo sự cố và đề xuất cách xử lý", minutes: 15, skill: "writing",
+    goal: "Viết email 120–150 từ nêu vấn đề, nguyên nhân, tác động và đề xuất.",
+    explain: [
+      { heading: "Bố cục", body: "1) Vấn đề: I'm writing to let you know about a delay in... 2) Nguyên nhân: This is due to / because of... 3) Tác động: As a result, ... 4) Đề xuất: I suggest that we... / Would it be possible to...? 5) Kết: I'll keep you updated." },
+      { heading: "Nguyên nhân và kết quả", body: "due to / because of + danh từ: due to a technical problem. because + mệnh đề: because the supplier was late. As a result, / Therefore, + kết quả." },
+      { heading: "Đề xuất", body: "I suggest (that) we + V nguyên mẫu: I suggest we move the launch to next Monday. / I recommend + V-ing: I recommend hiring a temporary worker." },
+    ],
+    examples: [
+      { en: "I'm writing to let you know about a delay in the delivery.", vi: "Tôi viết email để báo về việc giao hàng bị chậm." },
+      { en: "This is due to a technical problem at the factory.", vi: "Việc này là do sự cố kỹ thuật ở nhà máy." },
+      { en: "As a result, I suggest we move the launch to next Monday.", vi: "Vì vậy, tôi đề xuất dời ngày ra mắt sang thứ Hai tuần sau." },
+    ],
+    vocab: [
+      { en: "due to", vi: "do, vì (+ danh từ)" },
+      { en: "as a result", vi: "kết quả là, vì vậy" },
+      { en: "suggest", vi: "đề xuất" },
+      { en: "keep someone updated", vi: "cập nhật cho ai" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "The flight was cancelled ___ bad weather.", options: ["because", "due to", "so"], answer: 1, explain: "due to + danh từ." },
+      { kind: "mcq", prompt: "I suggest we ___ the meeting.", options: ["postpone", "to postpone", "postponing"], answer: 0, explain: "suggest (that) we + V nguyên mẫu." },
+      { kind: "mcq", prompt: "Câu kết phù hợp:", options: ["Bye.", "I'll keep you updated.", "That's all problem."], answer: 1, explain: "Hứa cập nhật tiếp." },
+      { kind: "fill", prompt: "The system was down. As a ___, we lost two hours. (kết quả là)", answers: ["result"], explain: "As a result." },
+      { kind: "listen", audio: "We're behind schedule because two developers are off sick. I recommend hiring a freelancer for two weeks so that we can still launch in May.", prompt: "Người nói đề xuất gì?", options: ["Dời ra mắt sang tháng Sáu", "Thuê người làm tự do hai tuần", "Cho hai lập trình viên nghỉ"], answer: 1, explain: "I recommend hiring a freelancer for two weeks." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["keep", "I'll", "updated", "you"], answer: "I'll keep you updated", explain: "keep + người + updated." },
+    ],
+  },
+  {
+    id: "s3-u4-l1", stage: 3, unit: "Thuyết trình", title: "Mở đầu, chuyển ý và kết thúc bài thuyết trình", minutes: 14, skill: "speaking",
+    goal: "Dùng câu dẫn dắt để bài thuyết trình 3 phút có đầu, thân, kết rõ ràng.",
+    explain: [
+      { heading: "Mở đầu", body: "Good morning, everyone. Today I'm going to talk about... / My presentation is divided into three parts. First, ... Then, ... Finally, ..." },
+      { heading: "Chuyển ý", body: "Let's move on to... / This brings me to my next point. / As you can see on this slide, ... / Let me give you an example." },
+      { heading: "Kết thúc", body: "To sum up, ... / The key takeaway is... / Thank you for listening. Are there any questions?" },
+    ],
+    examples: [
+      { en: "Today I'm going to talk about our sales results for the first quarter.", vi: "Hôm nay tôi sẽ nói về kết quả bán hàng quý một." },
+      { en: "That's all for the numbers. Let's move on to our plans for next year.", vi: "Phần số liệu là vậy. Giờ chuyển sang kế hoạch năm sau." },
+      { en: "To sum up, we need a bigger online budget. Thank you for listening.", vi: "Tóm lại, chúng ta cần ngân sách trực tuyến lớn hơn. Cảm ơn mọi người đã lắng nghe." },
+    ],
+    vocab: [
+      { en: "move on to", vi: "chuyển sang" },
+      { en: "to sum up", vi: "tóm lại" },
+      { en: "key takeaway", vi: "điều quan trọng nhất cần nhớ" },
+      { en: "quarter", vi: "quý (3 tháng)" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Câu dùng để chuyển sang ý mới:", options: ["To sum up,", "Let's move on to the budget.", "Good morning, everyone."], answer: 1, explain: "move on to = chuyển sang." },
+      { kind: "mcq", prompt: "Câu dùng để kết thúc:", options: ["My talk has three parts.", "First of all,", "To sum up, ..."], answer: 2, explain: "To sum up = tóm lại." },
+      { kind: "mcq", prompt: "\"My presentation is ___ into three parts.\"", options: ["divided", "divide", "dividing"], answer: 0, explain: "be divided into." },
+      { kind: "fill", prompt: "As you can ___ on this slide, sales went up. (thấy)", answers: ["see"], explain: "As you can see." },
+      { kind: "listen", audio: "Good afternoon. Today I'll cover three things: our customer survey, the main complaints, and finally, what we plan to change next quarter.", prompt: "Phần cuối của bài nói về gì?", options: ["Khảo sát khách hàng", "Các phàn nàn chính", "Kế hoạch thay đổi quý tới"], answer: 2, explain: "finally, what we plan to change next quarter." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["any", "Are", "questions", "there"], answer: "Are there any questions", explain: "Câu mời đặt câu hỏi." },
+    ],
+  },
+  {
+    id: "s3-u4-l2", stage: 3, unit: "Thuyết trình", title: "Mô tả biểu đồ và xu hướng: rise, fall, peak", minutes: 15, skill: "vocab",
+    goal: "Mô tả số liệu tăng, giảm, ổn định với mức độ chính xác (nền cho IELTS Task 1).",
+    explain: [
+      { heading: "Động từ xu hướng", body: "Tăng: rise (rose), increase, go up, grow. Giảm: fall (fell), decrease, drop, decline. Giữ nguyên: remain stable, stay the same. Đạt đỉnh: peak at. Dao động: fluctuate." },
+      { heading: "Mức độ", body: "Mạnh: sharply, significantly, dramatically. Vừa: steadily, gradually. Nhẹ: slightly." },
+      { heading: "Giới từ với số", body: "rise FROM 20% TO 35% (từ... đến), rise BY 15% (tăng thêm 15%), peak AT 500, a rise OF 15% (danh từ)." },
+    ],
+    examples: [
+      { en: "Sales rose sharply from two hundred to five hundred units.", vi: "Doanh số tăng mạnh từ 200 lên 500 sản phẩm." },
+      { en: "The number of complaints fell slightly in March.", vi: "Số lời phàn nàn giảm nhẹ trong tháng Ba." },
+      { en: "Online orders peaked at nine hundred in December and then remained stable.", vi: "Đơn hàng trực tuyến đạt đỉnh 900 vào tháng 12 rồi giữ ổn định." },
+    ],
+    vocab: [
+      { en: "sharply", vi: "mạnh, đột ngột" },
+      { en: "gradually", vi: "dần dần" },
+      { en: "remain stable", vi: "giữ ổn định" },
+      { en: "peak at", vi: "đạt đỉnh ở mức" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "Profits ___ by 10% last year.", options: ["rose", "raised", "rised"], answer: 0, explain: "rise – rose – risen; raise cần tân ngữ." },
+      { kind: "mcq", prompt: "Từ 40% lên 42% là tăng:", options: ["sharply", "slightly", "dramatically"], answer: 1, explain: "Thay đổi nhỏ → slightly." },
+      { kind: "mcq", prompt: "Prices went up ___ 5 dollars ___ 8 dollars.", options: ["from / to", "by / at", "at / by"], answer: 0, explain: "from... to... = từ... đến." },
+      { kind: "fill", prompt: "Visitors ___ at 2,000 in July. (đạt đỉnh)", answers: ["peaked"], explain: "peak at." },
+      { kind: "listen", audio: "As you can see, the number of users grew steadily in the first half of the year, then dropped sharply in August.", prompt: "Tháng Tám số người dùng thế nào?", options: ["Tăng đều", "Giảm mạnh", "Giữ nguyên"], answer: 1, explain: "dropped sharply in August." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["fell", "Sales", "slightly", "March", "in"], answer: "Sales fell slightly in March", explain: "Động từ + trạng từ mức độ." },
+    ],
+  },
+  {
+    id: "s3-u4-l3", stage: 3, unit: "Thuyết trình", title: "Từ nối đối lập: although, however, despite, whereas", minutes: 15, skill: "grammar",
+    goal: "Nối hai ý trái ngược đúng ngữ pháp để câu nói và câu viết mạch lạc hơn.",
+    explain: [
+      { heading: "although + mệnh đề", body: "Although sales rose, profits fell. (Mặc dù... nhưng...) Không dùng thêm but sau although." },
+      { heading: "despite / in spite of + danh từ / V-ing", body: "Despite the bad weather, the event was a success. / Despite having less staff, we finished on time." },
+      { heading: "however, whereas", body: "However đứng đầu câu mới, có dấu phẩy: Sales rose. However, profits fell. whereas so sánh hai đối tượng: Team A works from home, whereas team B works in the office." },
+    ],
+    examples: [
+      { en: "Although the project was difficult, we finished it on time.", vi: "Mặc dù dự án khó, chúng tôi vẫn hoàn thành đúng hạn." },
+      { en: "Despite the high price, the product sold very well.", vi: "Mặc dù giá cao, sản phẩm vẫn bán rất chạy." },
+      { en: "Our costs went up. However, our profits stayed the same.", vi: "Chi phí tăng. Tuy nhiên, lợi nhuận vẫn giữ nguyên." },
+    ],
+    vocab: [
+      { en: "although", vi: "mặc dù (+ mệnh đề)" },
+      { en: "despite", vi: "mặc dù (+ danh từ)" },
+      { en: "however", vi: "tuy nhiên" },
+      { en: "whereas", vi: "trong khi đó" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "___ the traffic, she arrived on time.", options: ["Although", "Despite", "However"], answer: 1, explain: "Sau là danh từ → Despite." },
+      { kind: "mcq", prompt: "Câu đúng:", options: ["Although it was late, but we kept working.", "Although it was late, we kept working.", "Despite it was late, we kept working."], answer: 1, explain: "Không dùng but sau although; despite không + mệnh đề." },
+      { kind: "mcq", prompt: "The plan is good. ___, it is too expensive.", options: ["However", "Although", "Despite"], answer: 0, explain: "Đầu câu mới + dấu phẩy → However." },
+      { kind: "fill", prompt: "Hanoi is cold in winter, ___ Ho Chi Minh City is warm all year. (trong khi đó)", answers: ["whereas", "while"], explain: "whereas so sánh hai đối tượng." },
+      { kind: "listen", audio: "Although our online sales doubled, the shops in the city centre lost money, so we are closing two of them.", prompt: "Công ty sẽ làm gì?", options: ["Mở thêm hai cửa hàng", "Đóng hai cửa hàng", "Đóng bán hàng online"], answer: 1, explain: "we are closing two of them." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["rain", "Despite", "the", "came", "everyone"], answer: "Despite the rain everyone came", explain: "Despite + danh từ, mệnh đề." },
+    ],
+  },
+  {
+    id: "s3-u4-l4", stage: 3, unit: "Thuyết trình", title: "Nghe bài thuyết trình: ý chính và chi tiết số", minutes: 15, skill: "listening",
+    goal: "Nghe bài nói 1–2 phút, nhờ câu dẫn dắt để bắt ý chính và ghi số liệu.",
+    explain: [
+      { heading: "Nghe câu dẫn dắt", body: "First / The second point / Moving on / Finally / To sum up báo hiệu ý mới. Ghi lại các ý theo đúng thứ tự." },
+      { heading: "Nghe số", body: "Phân biệt 15 (fif-TEEN, nhấn sau) và 50 (FIF-ty, nhấn trước). Phần trăm: per cent. Số lớn: one point five million = 1,5 triệu." },
+      { heading: "Ghi chú nhanh", body: "Dùng ký hiệu: ↑ tăng, ↓ giảm, = giữ nguyên, → dẫn đến. Chỉ ghi từ khóa, không ghi cả câu." },
+    ],
+    examples: [
+      { en: "The second point I'd like to make is about customer service.", vi: "Ý thứ hai tôi muốn nói là về dịch vụ khách hàng." },
+      { en: "Our app now has one point five million users.", vi: "Ứng dụng của chúng tôi hiện có 1,5 triệu người dùng." },
+      { en: "Fifteen per cent of customers said delivery was too slow.", vi: "15% khách hàng nói giao hàng quá chậm." },
+    ],
+    vocab: [
+      { en: "per cent", vi: "phần trăm" },
+      { en: "survey", vi: "khảo sát" },
+      { en: "main point", vi: "ý chính" },
+      { en: "figure", vi: "con số" },
+    ],
+    exercises: [
+      { kind: "listen", audio: "Good morning. I'd like to share the results of our staff survey. First, seventy per cent of staff are happy with flexible hours. However, only forty per cent are happy with the training programme. Finally, most people want more chances to work on international projects.", prompt: "Bao nhiêu phần trăm hài lòng với chương trình đào tạo?", options: ["14%", "40%", "70%"], answer: 1, explain: "only forty per cent... training programme." },
+      { kind: "listen", audio: "Good morning. I'd like to share the results of our staff survey. First, seventy per cent of staff are happy with flexible hours. However, only forty per cent are happy with the training programme. Finally, most people want more chances to work on international projects.", prompt: "Phần lớn nhân viên muốn gì thêm?", options: ["Giờ làm linh hoạt hơn", "Lương cao hơn", "Cơ hội làm dự án quốc tế"], answer: 2, explain: "more chances to work on international projects." },
+      { kind: "listen", audio: "We sold fifteen thousand units in the first quarter, and fifty thousand in the second.", prompt: "Quý hai bán được bao nhiêu?", options: ["15.000", "50.000", "15.500"], answer: 1, explain: "fifty (nhấn âm đầu) = 50." },
+      { kind: "mcq", prompt: "Câu báo hiệu ý cuối cùng:", options: ["First of all,", "Finally,", "For example,"], answer: 1, explain: "Finally = cuối cùng." },
+      { kind: "fill", prompt: "Twenty ___ cent of users are under 25. (phần trăm)", answers: ["per"], explain: "per cent." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["point", "The", "second", "is", "price"], answer: "The second point is price", explain: "Câu dẫn ý thứ hai." },
+    ],
+  },
+  {
+    id: "s3-u5-l1", stage: 3, unit: "Công việc và sự nghiệp", title: "Phỏng vấn xin việc: kể kinh nghiệm và thế mạnh", minutes: 15, skill: "speaking",
+    goal: "Trả lời 3 câu phỏng vấn phổ biến bằng câu trả lời có ví dụ cụ thể.",
+    explain: [
+      { heading: "Tell me about yourself", body: "Hiện tại: I'm currently working as... → Kinh nghiệm: I've been working in marketing for four years. → Lý do: I'm looking for a role where I can... (khoảng 1 phút)." },
+      { heading: "Thế mạnh có ví dụ", body: "Nêu thế mạnh + ví dụ + kết quả: I'm good at solving problems. For example, last year I... As a result, ..." },
+      { heading: "Hiện tại hoàn thành tiếp diễn", body: "have/has been + V-ing cho việc bắt đầu trong quá khứ và vẫn đang tiếp tục: I've been working here since 2021 / for three years." },
+    ],
+    examples: [
+      { en: "I've been working as an accountant for four years.", vi: "Tôi làm kế toán được 4 năm rồi." },
+      { en: "I'm good at solving problems under pressure.", vi: "Tôi giỏi giải quyết vấn đề khi bị áp lực." },
+      { en: "As a result, we reduced costs by ten per cent.", vi: "Kết quả là chúng tôi giảm được 10% chi phí." },
+    ],
+    vocab: [
+      { en: "strength", vi: "điểm mạnh" },
+      { en: "weakness", vi: "điểm yếu" },
+      { en: "under pressure", vi: "khi bị áp lực" },
+      { en: "role", vi: "vị trí, vai trò" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "I ___ in sales since 2020.", options: ["work", "have been working", "am working"], answer: 1, explain: "Bắt đầu 2020, vẫn đang làm → have been working." },
+      { kind: "mcq", prompt: "Câu trả lời thế mạnh tốt nhất:", options: ["I'm hard-working.", "I'm organised. For example, I planned our company trip for 80 people, and it stayed under budget.", "I have no weaknesses."], answer: 1, explain: "Có ví dụ và kết quả cụ thể." },
+      { kind: "mcq", prompt: "I've been working here ___ three years.", options: ["since", "for", "from"], answer: 1, explain: "for + khoảng thời gian." },
+      { kind: "fill", prompt: "My biggest ___ is communication. (điểm mạnh)", answers: ["strength"], explain: "strength = điểm mạnh." },
+      { kind: "listen", audio: "I've been working in customer service for five years. Last year I trained six new team members, and our customer satisfaction score went up by twelve per cent.", prompt: "Điểm hài lòng của khách tăng bao nhiêu?", options: ["5%", "6%", "12%"], answer: 2, explain: "went up by twelve per cent." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["been", "I've", "here", "working", "since", "2021"], answer: "I've been working here since 2021", explain: "have been + V-ing + since." },
+    ],
+  },
+  {
+    id: "s3-u5-l2", stage: 3, unit: "Công việc và sự nghiệp", title: "Câu điều kiện loại 3 và I wish: nói về tiếc nuối", minutes: 15, skill: "grammar",
+    goal: "Nói điều đã có thể xảy ra khác đi và điều mình ước, để rút kinh nghiệm sau dự án.",
+    explain: [
+      { heading: "Điều kiện loại 3", body: "If + had + V3, would have + V3. Giả định về quá khứ, không có thật: If we had tested the app, we would have found the bug. (Nhưng đã không test)." },
+      { heading: "I wish", body: "Ước về hiện tại: I wish + quá khứ đơn: I wish I spoke English better. Ước về quá khứ: I wish + had + V3: I wish I had applied for that job." },
+      { heading: "Dùng khi rút kinh nghiệm", body: "In hindsight, ... (nhìn lại thì) / We should have + V3: We should have started earlier." },
+    ],
+    examples: [
+      { en: "If we had tested the app more, we would have found the bug.", vi: "Nếu chúng ta kiểm thử ứng dụng kỹ hơn thì đã tìm ra lỗi." },
+      { en: "I wish I had applied for that job last year.", vi: "Giá mà năm ngoái tôi đã nộp đơn vào vị trí đó." },
+      { en: "In hindsight, we should have started the project earlier.", vi: "Nhìn lại thì chúng ta nên bắt đầu dự án sớm hơn." },
+    ],
+    vocab: [
+      { en: "in hindsight", vi: "nhìn lại thì" },
+      { en: "should have", vi: "lẽ ra nên" },
+      { en: "apply for", vi: "nộp đơn xin" },
+      { en: "lesson learned", vi: "bài học rút ra" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "If I ___ earlier, I would have caught the train.", options: ["left", "had left", "have left"], answer: 1, explain: "Loại 3: If + had + V3." },
+      { kind: "mcq", prompt: "If she had asked, I ___ her.", options: ["would help", "would have helped", "will help"], answer: 1, explain: "would have + V3." },
+      { kind: "mcq", prompt: "Ước hiện tại: I wish I ___ more free time.", options: ["have", "had", "had had"], answer: 1, explain: "Ước hiện tại → quá khứ đơn." },
+      { kind: "fill", prompt: "We should ___ booked the room earlier. (lẽ ra nên)", answers: ["have"], explain: "should have + V3." },
+      { kind: "listen", audio: "If we had sent the proposal on Monday, we would have won the contract. Next time, let's set our own deadline two days earlier.", prompt: "Bài học rút ra là gì?", options: ["Gửi đề xuất ngắn hơn", "Tự đặt hạn sớm hơn hai ngày", "Không tham gia gói thầu"], answer: 1, explain: "set our own deadline two days earlier." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["I", "wish", "had", "I", "studied"], answer: "I wish I had studied", explain: "wish + had + V3." },
+    ],
+  },
+  {
+    id: "s3-u5-l3", stage: 3, unit: "Công việc và sự nghiệp", title: "Đọc bài báo: ý chính và đoán nghĩa từ mới", minutes: 15, skill: "reading",
+    goal: "Đọc bài báo 250 từ về nơi làm việc, tìm ý chính từng đoạn và đoán nghĩa từ.",
+    explain: [
+      { heading: "Ý chính từng đoạn", body: "Đọc câu đầu và câu cuối của đoạn. Tự hỏi: đoạn này nói về điều gì? Trả lời trong 5–7 từ." },
+      { heading: "Đoán nghĩa từ", body: "Nhìn từ xung quanh: ví dụ (such as, for example), giải thích (that is, or), đối lập (but, however). Nhìn loại từ: -tion là danh từ, -ly là trạng từ." },
+      { heading: "Đúng / Sai / Không có", body: "Sai (False) là bài nói ngược lại. Không có (Not Given) là bài không nhắc tới. Đừng dùng kiến thức riêng." },
+    ],
+    examples: [
+      { en: "Many companies now offer hybrid work, that is, a mix of office and home working.", vi: "Nhiều công ty hiện cho làm kết hợp, tức là vừa ở văn phòng vừa ở nhà." },
+      { en: "Burnout, or extreme tiredness caused by work, is becoming more common.", vi: "Kiệt sức, tức mệt mỏi cực độ do công việc, ngày càng phổ biến." },
+      { en: "However, some managers worry that teamwork is suffering.", vi: "Tuy nhiên, một số quản lý lo rằng tinh thần làm việc nhóm đang bị ảnh hưởng." },
+    ],
+    vocab: [
+      { en: "hybrid work", vi: "làm việc kết hợp" },
+      { en: "burnout", vi: "kiệt sức vì công việc" },
+      { en: "productivity", vi: "năng suất" },
+      { en: "suffer", vi: "bị ảnh hưởng xấu" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "\"Commuting, or travelling to work every day, costs time and money.\" commuting là:", options: ["làm thêm giờ", "đi lại đến chỗ làm hằng ngày", "làm việc ở nhà"], answer: 1, explain: "or... giải thích ngay sau." },
+      { kind: "mcq", prompt: "Bài viết: \"Productivity rose by 13% among home workers.\" Câu: \"Home workers were less productive.\" là:", options: ["True", "False", "Not Given"], answer: 1, explain: "Bài nói tăng 13% → ngược lại → False." },
+      { kind: "mcq", prompt: "Bài viết không nhắc gì đến lương. Câu: \"Home workers earn more.\" là:", options: ["True", "False", "Not Given"], answer: 2, explain: "Không có thông tin → Not Given." },
+      { kind: "fill", prompt: "\"She felt exhausted, so tired that she couldn't think.\" Từ tiếng Anh nào trong câu giải thích nghĩa của exhausted?", answers: ["tired", "so tired"], explain: "so tired that... → exhausted = rất mệt." },
+      { kind: "listen", audio: "A recent study found that employees who take short breaks every ninety minutes are more productive than those who work without stopping.", prompt: "Theo nghiên cứu, ai làm việc năng suất hơn?", options: ["Người làm liên tục không nghỉ", "Người nghỉ ngắn mỗi 90 phút", "Người làm ở nhà"], answer: 1, explain: "take short breaks every ninety minutes are more productive." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["becoming", "Burnout", "more", "is", "common"], answer: "Burnout is becoming more common", explain: "is becoming + tính từ." },
+    ],
+  },
+  {
+    id: "s3-u5-l4", stage: 3, unit: "Công việc và sự nghiệp", title: "Động từ + to V hay V-ing: decide to, enjoy doing", minutes: 14, skill: "grammar",
+    goal: "Dùng đúng dạng động từ sau các động từ hay gặp khi nói về công việc và kế hoạch.",
+    explain: [
+      { heading: "+ to V", body: "decide, plan, hope, want, agree, refuse, manage, offer, promise, need: We decided to hire two more people." },
+      { heading: "+ V-ing", body: "enjoy, avoid, finish, suggest, consider, mind, keep, practise: I enjoy working with customers. Would you mind waiting? Sau giới từ cũng là V-ing: interested in learning, good at managing." },
+      { heading: "Đổi nghĩa", body: "stop to do (dừng lại để làm) khác stop doing (thôi làm). remember to send (nhớ để gửi, chưa gửi) khác remember sending (nhớ là đã gửi)." },
+    ],
+    examples: [
+      { en: "We decided to hire two more developers.", vi: "Chúng tôi quyết định tuyển thêm hai lập trình viên." },
+      { en: "I really enjoy working with international customers.", vi: "Tôi rất thích làm việc với khách hàng quốc tế." },
+      { en: "Please remember to send the report before Friday.", vi: "Nhớ gửi báo cáo trước thứ Sáu nhé." },
+    ],
+    vocab: [
+      { en: "manage to", vi: "xoay xở được, làm được" },
+      { en: "avoid", vi: "tránh" },
+      { en: "consider", vi: "cân nhắc" },
+      { en: "refuse", vi: "từ chối" },
+    ],
+    exercises: [
+      { kind: "mcq", prompt: "They agreed ___ the price.", options: ["lowering", "to lower", "lower"], answer: 1, explain: "agree + to V." },
+      { kind: "mcq", prompt: "Have you finished ___ the slides?", options: ["to prepare", "preparing", "prepare"], answer: 1, explain: "finish + V-ing." },
+      { kind: "mcq", prompt: "I'm interested in ___ more about data analysis.", options: ["learn", "to learn", "learning"], answer: 2, explain: "Sau giới từ → V-ing." },
+      { kind: "fill", prompt: "We managed ___ finish on time. (to / -ing)", answers: ["to"], explain: "manage + to V." },
+      { kind: "listen", audio: "We're considering moving to a bigger office, but we want to avoid signing a long contract.", prompt: "Họ muốn tránh điều gì?", options: ["Chuyển văn phòng", "Ký hợp đồng dài hạn", "Tuyển thêm người"], answer: 1, explain: "avoid signing a long contract." },
+      { kind: "order", prompt: "Sắp xếp thành câu đúng", words: ["enjoy", "I", "with", "working", "people"], answer: "I enjoy working with people", explain: "enjoy + V-ing." },
+    ],
+  },
+];
