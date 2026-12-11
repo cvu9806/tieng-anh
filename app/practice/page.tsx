@@ -8,6 +8,8 @@ export const dynamic = "force-dynamic";
 export default async function Practice() {
   const u = await requireUser();
   const items = [
+    { href: "/week", icon: "📮", title: "Bài nộp tuần", desc: "Mỗi tuần một bài Nói hoặc Viết hoàn chỉnh, có chấm band và hồ sơ tiến bộ qua các tuần." },
+    { href: "/mistakes/week", icon: "🎯", title: "Luyện lỗi của tuần", desc: "App gom lỗi bạn hay mắc (quên s, chia sai thì...) thành 12 câu luyện riêng." },
     { href: "/practice/roleplay", icon: "🎭", title: "Hội thoại nhập vai", desc: "8 tình huống công sở: chọn câu đáp, nhận góp ý ngay, nghe giọng đối phương." },
     { href: "/practice/match", icon: "⚡", title: "Ghép cặp nhanh", desc: "Trò chơi 1 phút: ghép từ với nghĩa, phá kỷ lục của chính bạn." },
     { href: "/practice/mixed", icon: "🔀", title: "Ôn trộn bài cũ", desc: "Câu từ nhiều bài đã học xen kẽ nhau, lịch ôn giãn dần, độ khó tự chỉnh." },

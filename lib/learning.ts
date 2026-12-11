@@ -76,6 +76,7 @@ export function userStats(userId: number): Stats {
     writings: n("SELECT COUNT(*) AS n FROM writings WHERE user_id = ?"),
     speakings: n("SELECT COUNT(*) AS n FROM speakings WHERE user_id = ?"),
     activeDays: n("SELECT COUNT(*) AS n FROM activity WHERE user_id = ? AND xp > 0"),
+    outputs: n("SELECT COUNT(*) AS n FROM weekly_outputs WHERE user_id = ?"),
   };
 }
 

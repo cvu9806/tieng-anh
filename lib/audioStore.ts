@@ -58,10 +58,10 @@ export async function saveRecording(userId: number, data: Uint8Array, meta: { ki
   return Number(r.lastInsertRowid);
 }
 
-/** Giữ tối đa KEEP_PER_USER bản ghi mới nhất cho mỗi người, xóa bản cũ hơn. */
+/** Giữ tối đa KEEP_PER_USER bản ghi mới nhất cho mỗi người, xóa bản cũ hơn. Bản ghi của Bài nộp tuần được giữ lại (hồ sơ tiến bộ). */
 async function prune(userId: number) {
   const old = all<{ id: number; storage_key: string }>(
-    "SELECT id, storage_key FROM recordings WHERE user_id = ? ORDER BY id DESC LIMIT -1 OFFSET ?", userId, KEEP_PER_USER);
+    "SELECT id, storage_key FROM recordings WHERE user_id = ? AND kind != 'weekly' ORDER BY id DESC LIMIT -1 OFFSET ?", userId, KEEP_PER_USER);
   for (const r of old) await deleteRecording(userId, r.id);
 }
 

@@ -21,7 +21,7 @@ export default function MistakeRetry({ id, ex, meta }: { id: number; ex: Exercis
       ) : (
         <div className={res ? "ok" : "error"} style={{ marginTop: 14, marginBottom: 0 }}>
           {res
-            ? (info?.resolved ? "Đúng rồi! Đúng lần thứ hai cách quãng, lỗi này đã được gạch khỏi sổ." : `Đúng rồi! Câu này sẽ quay lại sau ${info?.nextDays ?? 3} ngày để chắc là bạn nhớ.`)
+            ? (info?.resolved ? "Đúng rồi! Bạn đã làm đúng 3 lần cách quãng (sau 1, 3 rồi 7 ngày), lỗi này được gạch khỏi sổ." : `Đúng rồi! Câu này sẽ quay lại sau ${info?.nextDays ?? 3} ngày để chắc là bạn nhớ.`)
             : <>Vẫn chưa đúng. Đáp án: <b>{correctText(ex)}</b>. Câu này sẽ quay lại ngày mai.</>}
           <div className="small" style={{ marginTop: 4, color: "var(--ink)" }}>{ex.explain}</div>
         </div>

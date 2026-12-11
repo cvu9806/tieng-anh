@@ -5,7 +5,7 @@ import { hit, isLimited } from "@/lib/rateLimit";
 
 export const dynamic = "force-dynamic";
 
-const KINDS = new Set(["read", "answer", "mock"]);
+const KINDS = new Set(["read", "answer", "mock", "weekly"]);
 const num = (v: FormDataEntryValue | null) => (v == null || v === "" ? null : Number.isFinite(Number(v)) ? Number(v) : null);
 
 export async function POST(req: Request) {

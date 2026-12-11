@@ -54,7 +54,7 @@ export async function startRecording(): Promise<Recorder | null> {
 }
 
 /** Gửi bản ghi lên server. Trả về id hoặc null nếu lỗi (không chặn việc chấm bài). */
-export async function uploadRecording(r: Recording, meta: { kind: "read" | "answer" | "mock"; ref: string; transcript?: string; band?: number | null; score?: number | null }): Promise<number | null> {
+export async function uploadRecording(r: Recording, meta: { kind: "read" | "answer" | "mock" | "weekly"; ref: string; transcript?: string; band?: number | null; score?: number | null }): Promise<number | null> {
   const fd = new FormData();
   fd.append("audio", r.blob, "rec");
   fd.append("kind", meta.kind);

@@ -31,6 +31,10 @@ import { questionsOf, readingById } from "@/content/reading";
 import { listeningById, listeningQuestions } from "@/content/listening";
 import { LEVEL_POINTS, roleplayById } from "@/content/roleplays";
 import { addTopicCards } from "@/lib/learning";
+import { finishDrill } from "@/lib/errorLog";
+import type { DrillPick } from "@/lib/errorTypes";
+import { attachRecording, briefFor, saveWeeklyOutput, weekPhrases } from "@/lib/weeklyOutput";
+import { phrasesUsed, type OutputKind } from "@/lib/weekly";
 
 export type FormState = { error?: string; email?: string; name?: string } | undefined;
 
@@ -353,4 +357,65 @@ export async function finishMatchGame(pairs: number, seconds: number, mistakes: 
   if (n === 0) return;
   logDaily(u.id, "game");
   recordActivity(u.id, (Number(mistakes) || 0) === 0 ? 4 : 3, 2);
+}
+
+// ---------- Bài luyện lỗi tuần ----------
+/** Không gọi revalidatePath để giữ màn kết quả (giống ôn trộn). */
+export async function submitErrorDrill(picks: DrillPick[], answers: Answer[]) {
+  const u = await requireUser();
+  const clean = (Array.isArray(picks) ? picks : []).slice(0, 20)
+    .map((p) => ({ key: String(p?.key ?? ""), type: String(p?.type ?? "grammar") as DrillPick["type"], own: !!p?.own }));
+  return finishDrill(u.id, clean, Array.isArray(answers) ? answers : []);
+}
+
+// ---------- Bài nộp tuần ----------
+export type WeeklyResult = {
+  kind: OutputKind; bandLow: number; bandHigh: number; source: "ai" | "heuristic"; words: number;
+  criteria: { name: string; note: string; ok: boolean }[]; suggestions: string[]; better?: string;
+  phrases: string[]; used: string[];
+};
+
+export async function submitWeeklyOutput(kind: OutputKind, promptId: string, text: string, seconds: number | null): Promise<WeeklyResult> {
+  const u = await requireUser();
+  if (kind !== "write" && kind !== "speak") throw new Error("Sai loại bài");
+  const brief = briefFor(u.id, u.stage ?? 0);
+  const clean = String(text ?? "").slice(0, kind === "write" ? 8000 : 4000);
+  const words = clean.trim() ? clean.trim().split(/\s+/).length : 0;
+  if (words < 10) throw new Error("Bài quá ngắn");
+  const phrases = weekPhrases(u.id);
+  const used = phrasesUsed(clean, phrases);
+  let r: WeeklyResult;
+  let prompt: string;
+  let secs: number | null = null;
+  if (kind === "write") {
+    const p = brief.write;
+    if (p.id !== promptId) throw new Error("Đề tuần đã đổi, hãy tải lại trang");
+    prompt = p.task;
+    const fb = (await gradeWritingAI(p.task, clean, u.stage ?? 0)) ?? gradeWritingHeuristic(clean, p.minWords);
+    run("INSERT INTO writings (user_id, prompt_id, text, band_low, band_high, feedback) VALUES (?, ?, ?, ?, ?, ?)",
+      u.id, p.id, clean, fb.bandLow, fb.bandHigh, JSON.stringify(fb));
+    logDaily(u.id, "write");
+    r = { kind, bandLow: fb.bandLow, bandHigh: fb.bandHigh, source: fb.source, words: fb.words, criteria: fb.criteria, suggestions: fb.suggestions, phrases, used };
+  } else {
+    const q = brief.speak;
+    if (q.id !== promptId) throw new Error("Đề tuần đã đổi, hãy tải lại trang");
+    prompt = q.cue ? `${q.q} You should say: ${q.cue.join("; ")}.` : q.q;
+    secs = seconds && seconds > 0 && seconds < 600 ? Math.round(seconds) : null;
+    const fb = (await gradeSpeakingAI(prompt, clean, secs, q.part)) ?? speakingHeuristic(clean, secs, q.part);
+    run("INSERT INTO speakings (user_id, sentence, transcript, score) VALUES (?, ?, ?, ?)", u.id, q.q, clean, fb.bandLow / 9);
+    logDaily(u.id, "speak");
+    r = { kind, bandLow: fb.bandLow, bandHigh: fb.bandHigh, source: fb.source, words: fb.words, criteria: fb.points, suggestions: fb.suggestions, better: fb.better, phrases, used };
+  }
+  saveWeeklyOutput(u.id, {
+    kind, promptId, prompt, text: clean, words, secs, bandLow: r.bandLow, bandHigh: r.bandHigh,
+    feedback: { source: r.source, criteria: r.criteria, suggestions: r.suggestions, better: r.better }, phrases: { all: phrases, used },
+  });
+  logDaily(u.id, "output");
+  recordActivity(u.id, 40 + used.length * 4, 15);
+  return r;
+}
+
+export async function attachWeeklyRecording(recordingId: number) {
+  const u = await requireUser();
+  return attachRecording(u.id, Number(recordingId));
 }

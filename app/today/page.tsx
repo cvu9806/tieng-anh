@@ -21,7 +21,10 @@ import { TOPICS } from "@/content/topics";
 import { ROLEPLAYS } from "@/content/roleplays";
 import { TYPE_TIPS, type ReadingType } from "@/content/readingTips";
 import { readingBest, skillDetails, topicProgress } from "@/lib/learning";
-import { dayOf } from "@/lib/dates";
+import { dayOf, mondayOf } from "@/lib/dates";
+import { drillReady, drillStatus } from "@/lib/errorLog";
+import { outputStreak, thisWeekOutput } from "@/lib/weeklyOutput";
+import { daysLeftInWeek } from "@/lib/weekly";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +52,10 @@ export default async function Today() {
   const topic = TOPICS.filter((t) => t.stage <= stage.id && !tp[t.id]).sort((a, b) => b.stage - a.stage)[0];
   const rpNext = ROLEPLAYS.filter((r) => r.stage <= stage.id + 1 && !best[r.id]).sort((a, b) => a.stage - b.stage)[0]
     ?? ROLEPLAYS.filter((r) => r.stage <= stage.id + 1 && best[r.id] && best[r.id].best < best[r.id].total)[0];
+  const out = thisWeekOutput(u.id);
+  const outLeft = daysLeftInWeek(dayOf(), mondayOf());
+  const outStreak = outputStreak(u.id);
+  const ds = drillStatus(u.id);
   const plan = buildPlan({
     goalMinutes: goal,
     dueCards: countDue(u.id), reviewedToday: counts.review ?? 0,
@@ -67,6 +74,8 @@ export default async function Today() {
     skillToday: (counts.read ?? 0) + (counts.listen_test ?? 0),
     roleplay: rpNext ? { title: rpNext.titleVi, href: `/practice/roleplay/${rpNext.id}` } : null, roleplayToday: counts.roleplay ?? 0,
     topic: topic ? { title: topic.titleVi, href: `/practice/vocab/${topic.id}` } : null, vocabToday: counts.vocab ?? 0,
+    output: { submitted: !!out, today: (counts.output ?? 0) > 0, daysLeft: outLeft },
+    drill: { ready: !ds.doneThisWeek && drillReady(u.id), doneThisWeek: ds.doneThisWeek, today: (counts.errors ?? 0) > 0 },
   });
   const planDone = plan.filter((p) => p.done).length;
   const firstOpen = plan.find((p) => !p.done);
@@ -150,6 +159,17 @@ export default async function Today() {
         </div>
       )}
 
+      <Link href="/week" className="card row" style={{ color: "inherit", display: "flex" }}>
+        <span style={{ fontSize: 30 }}>{out ? "🏁" : "📮"}</span>
+        <span className="grow">
+          <b>Bài nộp tuần</b>{outStreak > 0 && <span className="tiny muted"> · {outStreak} tuần liên tiếp</span>}<br />
+          <span className="small muted">{out
+            ? `Đã nộp ${out.kind === "write" ? "bài Viết" : "bài Nói"}, band ${out.band_low?.toFixed(1) ?? "–"}. Xem hồ sơ tiến bộ.`
+            : `Một bài Nói hoặc Viết hoàn chỉnh mỗi tuần. ${outLeft <= 1 ? "Hạn hôm nay!" : `Còn ${outLeft} ngày.`}`}</span>
+        </span>
+        <span className="muted">›</span>
+      </Link>
+
       {mistakes.length > 0 && (
         <div className="card">
           <h3>Lỗi bạn hay gặp</h3>
@@ -162,7 +182,7 @@ export default async function Today() {
               </div>
             ) : null;
           })}
-          <Link href="/mistakes" className="small">Mở Sổ lỗi →</Link>
+          <div className="row between"><Link href="/mistakes" className="small">Mở Sổ lỗi →</Link><Link href="/mistakes/week" className="small">Luyện lỗi của tuần →</Link></div>
         </div>
       )}
 

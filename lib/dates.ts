@@ -20,3 +20,9 @@ export function computeStreak(activeDays: string[], today: string = dayOf()): { 
   while (set.has(cur)) { streak++; cur = addDays(cur, -1); }
   return { streak, doneToday };
 }
+
+/** Thứ Hai đầu tuần (giờ Việt Nam) của một ngày, dạng YYYY-MM-DD. Dùng làm mã tuần. */
+export function mondayOf(day: string = dayOf()): string {
+  const dow = (new Date(day + "T00:00:00Z").getUTCDay() + 6) % 7; // 0 = thứ Hai
+  return addDays(day, -dow);
+}
