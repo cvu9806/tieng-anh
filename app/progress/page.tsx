@@ -14,6 +14,9 @@ import { typeStats, weakestType, WEAK_RATE, type TypeStat } from "@/lib/skillPic
 import { TYPE_TIPS, type ReadingType } from "@/content/readingTips";
 import { READING } from "@/content/reading";
 import { LISTENING } from "@/content/listening";
+import { errorSummary } from "@/lib/errorLog";
+import { ERROR_TYPES } from "@/lib/errorTypes";
+import { outputStreak, weeklyRows } from "@/lib/weeklyOutput";
 
 export const dynamic = "force-dynamic";
 
@@ -30,6 +33,9 @@ export default async function Progress() {
   const cards = countCards(u.id);
   const mem = memoryStats(u.id);
   const acc = skillAccuracy(u.id);
+  const errs = errorSummary(u.id).slice(0, 4);
+  const outs = weeklyRows(u.id, 8);
+  const oStreak = outputStreak(u.id);
   const rs = typeStats(skillDetails(u.id, "read")), ls = typeStats(skillDetails(u.id, "listen"));
   const st = u.stage ?? 0;
   const practiceFor = (kind: "read" | "listen", type: string) => {
@@ -134,6 +140,30 @@ export default async function Progress() {
           </>
         )}
       </div>
+
+      <div className="card">
+        <div className="row between"><h3 style={{ margin: 0 }}>Bài nộp tuần</h3><Link href="/week" className="small">Hồ sơ</Link></div>
+        {outs.length === 0 ? (
+          <p className="small muted" style={{ marginBottom: 0 }}>Chưa có bài nào. <Link href="/week">Nộp bài đầu tiên</Link> để có mốc so sánh.</p>
+        ) : (
+          <p className="small" style={{ margin: "6px 0 0" }}>
+            {outs.length} bài gần đây · {oStreak} tuần liên tiếp · bài mới nhất band {outs[0].band_low?.toFixed(1) ?? "–"}
+            {outs.length > 1 && outs[outs.length - 1].band_low != null ? ` (bài cũ nhất trong danh sách: ${outs[outs.length - 1].band_low!.toFixed(1)})` : ""}
+          </p>
+        )}
+      </div>
+
+      {errs.length > 0 && (
+        <div className="card">
+          <div className="row between"><h3 style={{ margin: 0 }}>Lỗi hay gặp (4 tuần)</h3><Link href="/mistakes/week" className="small">Luyện</Link></div>
+          {errs.map((e) => (
+            <div key={e.type} className="row" style={{ gap: 8, marginTop: 8 }}>
+              <span className="small grow">{ERROR_TYPES[e.type].icon} {ERROR_TYPES[e.type].name}</span>
+              <span className="tiny muted">{e.total} lỗi{e.open ? ` · ${e.open} chưa sửa` : " · đã sửa hết"}</span>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="card">
         <h3>Phút học 7 ngày qua</h3>

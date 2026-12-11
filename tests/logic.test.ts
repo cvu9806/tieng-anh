@@ -148,7 +148,9 @@ test("lịch ôn lỗi", () => {
   assert.deepEqual([w.correctStreak, w.dueInDays, w.resolved], [0, 1, false]);
   const c1 = nextMistake({ correctStreak: 0 }, true);
   assert.deepEqual([c1.correctStreak, c1.dueInDays, c1.resolved], [1, 3, false]);
-  assert.equal(nextMistake({ correctStreak: 1 }, true).resolved, true);
+  const c2 = nextMistake({ correctStreak: 1 }, true);
+  assert.deepEqual([c2.correctStreak, c2.dueInDays, c2.resolved], [2, 7, false]); // bậc 1 → 3 → 7 ngày
+  assert.equal(nextMistake({ correctStreak: 2 }, true).resolved, true);
 });
 
 test("thẻ đóng băng chuỗi", () => {
@@ -502,4 +504,117 @@ test("hội thoại nhập vai: mỗi lượt đúng một câu hay nhất, có 
     lessonsToday: 0, stage: 2, speakToday: 0, writeThisWeek: 1, stageTestReady: null, roleplay: { title: "Gọi báo đến muộn", href: "/practice/roleplay/rp-late" } };
   assert.deepEqual(buildPlan(base).map((x) => x.key), ["lesson", "roleplay", "speak"]);
   assert.deepEqual(buildPlan({ ...base, goalMinutes: 15 }).map((x) => x.key), ["lesson", "speak"]);
+});
+
+test("từ hay quên học lại theo bậc 1 → 3 → 7 ngày", () => {
+  let c = { ease: 2.5, interval: 10, reps: 3, lapses: 0 };
+  const forgot = schedule(c, "again");
+  assert.equal(forgot.lapses, 1);
+  const steps: number[] = [];
+  let s: { ease: number; interval: number; reps: number; lapses: number } = forgot;
+  for (let i = 0; i < 4; i++) { const n = schedule(s, "good"); steps.push(n.dueInDays); s = n; }
+  assert.deepEqual(steps.slice(0, 3), [1, 3, 7]);
+  assert.ok(steps[3] > 7); // sau bậc 7 ngày thì giãn theo độ dễ
+  c = { ease: 2.5, interval: 0, reps: 0, lapses: 0 };
+  assert.equal(schedule(c, "good").dueInDays, 1); // từ chưa quên lần nào: lịch cũ
+});
+
+import { buildDrill, classifyPair, exerciseTypes, mistakeType, rankTypes, scoreByType, DRILL_PER_TYPE } from "../lib/errorTypes.ts";
+
+test("phân loại lỗi", () => {
+  assert.equal(classifyPair("checks", "check"), "s_es");
+  assert.equal(classifyPair("studies", "study"), "s_es");
+  assert.equal(classifyPair("are", "is"), "agreement");
+  assert.equal(classifyPair("is talking", "talks"), "tense");
+  assert.equal(classifyPair("sent", "send"), "tense");
+  assert.equal(classifyPair("have worked", "worked"), "tense");
+  assert.equal(classifyPair("an", "a"), "article");
+  assert.equal(classifyPair("since", "for"), "preposition");
+  assert.equal(classifyPair("better", "more good"), "word_form");
+  assert.equal(classifyPair("planning", "planing"), "spelling");
+  assert.equal(classifyPair("I usually leave at 6", "I leave usually at 6"), "word_order");
+  assert.equal(classifyPair("Hạn chót", "Cuộc họp"), "vocab");
+  // câu chọn đáp án: chọn nhầm từ có thật không tính là chính tả
+  const mcq = { kind: "mcq" as const, prompt: "___ is the toilet?", options: ["Where", "When"], answer: 0, explain: "" };
+  assert.notEqual(mistakeType(mcq, "When", "grammar"), "spelling");
+  const fill = { kind: "fill" as const, prompt: "She ___ (send) the invoice.", answers: ["sent"], explain: "" };
+  assert.deepEqual(exerciseTypes(fill, "grammar"), ["tense"]);
+  assert.equal(mistakeType(fill, "sended", "grammar"), "tense");
+  assert.equal(mistakeType(fill, "(bỏ trống)", "grammar"), "tense");
+  assert.deepEqual(exerciseTypes({ kind: "mcq", prompt: "She ___ email.", options: ["check", "checks"], answer: 1, explain: "" }), ["s_es"]);
+});
+
+test("bài luyện lỗi tuần", () => {
+  const ms = [
+    { key: "lesson:a#0", type: "s_es" as const, times: 3, open: true },
+    { key: "lesson:a#1", type: "s_es" as const, times: 1, open: false },
+    { key: "lesson:b#0", type: "tense" as const, times: 2, open: true },
+    { key: "lesson:c#0", type: "article" as const, times: 1, open: false },
+    { key: "lesson:d#0", type: "vocab" as const, times: 1, open: false },
+  ];
+  const rank = rankTypes(ms);
+  assert.equal(rank[0].type, "s_es");
+  assert.equal(rank.length, 4);
+  const ex = { kind: "mcq" as const, prompt: "", options: ["a", "b"], answer: 0, explain: "" };
+  const cands = [
+    ...["x", "y", "z"].map((l, i) => ({ key: `lesson:${l}#${i}`, lessonId: l, ex, types: ["s_es" as const] })),
+    { key: "lesson:a#0", lessonId: "a", ex, types: ["s_es" as const] }, // câu đã sai: không tính là câu mới
+    { key: "lesson:t#0", lessonId: "t", ex, types: ["tense" as const] },
+  ];
+  const d = buildDrill(ms, cands, 42);
+  const keys = d.map((p) => p.key);
+  assert.equal(new Set(keys).size, keys.length); // không trùng câu
+  assert.deepEqual([...new Set(d.map((p) => p.type))].sort(), ["article", "s_es", "tense"]); // 3 loại nặng nhất
+  const ses = d.filter((p) => p.type === "s_es");
+  assert.equal(ses.length, DRILL_PER_TYPE);
+  assert.equal(ses.filter((p) => p.own).length, 2);
+  assert.equal(d[0].type === d[1].type, false); // xen kẽ các loại
+  assert.deepEqual(buildDrill(ms, cands, 42), d); // cùng hạt giống → cùng bài trong tuần
+  const by = scoreByType(d, d.map((p) => p.type === "s_es"));
+  assert.deepEqual(by.find((b) => b.type === "s_es"), { type: "s_es", ok: 4, n: 4 });
+});
+
+import { daysLeftInWeek, phrasesUsed, pickBrief, pickPhrases, progressNote, speakingPart, weekStreak } from "../lib/weekly.ts";
+import { mondayOf } from "../lib/dates.ts";
+
+test("bài nộp tuần", () => {
+  assert.equal(mondayOf("2026-12-11"), "2026-12-07"); // thứ Sáu
+  assert.equal(mondayOf("2026-12-13"), "2026-12-07"); // Chủ nhật
+  assert.equal(mondayOf("2026-12-14"), "2026-12-14");
+  assert.equal(daysLeftInWeek("2026-12-07", "2026-12-07"), 7);
+  assert.equal(daysLeftInWeek("2026-12-13", "2026-12-07"), 1);
+  assert.equal(weekStreak(["2026-11-30", "2026-11-23", "2026-11-09"], "2026-12-07"), 2); // tuần này chưa nộp, vẫn giữ chuỗi
+  assert.equal(weekStreak(["2026-12-07", "2026-11-30"], "2026-12-07"), 2);
+  assert.equal(weekStreak(["2026-11-23"], "2026-12-07"), 0);
+  const b = pickBrief(3, "2026-12-07");
+  assert.equal(b.write.stage, 3);
+  assert.equal(b.speak.part, 2);
+  assert.equal(speakingPart(0, 5), 1);
+  assert.deepEqual(pickBrief(3, "2026-12-07"), b); // cố định trong tuần
+  const next = pickBrief(3, "2026-12-14", [b.write.id, b.speak.id]);
+  assert.notEqual(next.speak.id, b.speak.id); // không lặp đề đã nộp
+  assert.notEqual(next.suggested, b.suggested); // xen kẽ Viết và Nói
+  const hi = pickBrief(7, "2026-12-07");
+  assert.ok(hi.write.stage === 7);
+  assert.deepEqual(phrasesUsed("Due to the delay, we made a decision. Please keep me updated.", ["due to", "make a decision", "keep someone updated", "as a result"]),
+    ["due to", "make a decision", "keep someone updated"]);
+  assert.deepEqual(pickPhrases(["deadline", "meet a deadline", "hạn chót", "This is a very long example sentence here", "meet a deadline"], 3), ["meet a deadline", "deadline"]);
+  const notes = progressNote([{ kind: "write", band: 5.5, words: 180 }, { kind: "speak", band: 5, words: 90 }, { kind: "write", band: 4.5, words: 120 }]);
+  assert.deepEqual(notes, [{ kind: "write", firstBand: 4.5, lastBand: 5.5, firstWords: 120, lastWords: 180, count: 2 }]);
+});
+
+test("kế hoạch hôm nay: bài nộp tuần và luyện lỗi", () => {
+  const base = { goalMinutes: 30, dueCards: 0, reviewedToday: 0, dueMistakes: 0, mistakesToday: 0, nextLesson: { id: "x", title: "B", minutes: 10 },
+    lessonsToday: 0, stage: 2, speakToday: 0, writeThisWeek: 0, stageTestReady: null };
+  const early = buildPlan({ ...base, goalMinutes: 15, output: { submitted: false, today: false, daysLeft: 6 } });
+  assert.ok(!early.some((x) => x.key === "output")); // đầu tuần, ít thời gian: chưa chen vào
+  assert.ok(!early.some((x) => x.key === "write"));
+  const late = buildPlan({ ...base, goalMinutes: 15, output: { submitted: false, today: false, daysLeft: 2 } });
+  assert.ok(late.some((x) => x.key === "output")); // cuối tuần: luôn có
+  const sub = buildPlan({ ...base, output: { submitted: true, today: false, daysLeft: 2 } });
+  assert.ok(!sub.some((x) => x.key === "output"));
+  const drill = buildPlan({ ...base, drill: { ready: true, doneThisWeek: false, today: false } });
+  assert.ok(drill.some((x) => x.key === "drill" && !x.done));
+  const done = buildPlan({ ...base, drill: { ready: false, doneThisWeek: true, today: true } });
+  assert.ok(done.some((x) => x.key === "drill" && x.done));
 });

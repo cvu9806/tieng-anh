@@ -13,6 +13,9 @@ export type PlanInput = {
   skill?: { label: string; detail: string; minutes: number; href: string } | null; skillToday?: number; // một bài Đọc hoặc Nghe
   topic?: { title: string; href: string } | null; vocabToday?: number; // chủ đề từ vựng chưa học của chặng
   roleplay?: { title: string; href: string } | null; roleplayToday?: number; // hội thoại nhập vai
+  // Bài nộp tuần (một bài Nói hoặc Viết hoàn chỉnh, hạn Chủ nhật). Có trường này thì thay cho mục "Viết một bài ngắn".
+  output?: { submitted: boolean; today: boolean; daysLeft: number } | null;
+  drill?: { ready: boolean; doneThisWeek: boolean; today: boolean } | null; // bài luyện lỗi của tuần
 };
 
 export type PlanItem = { key: string; label: string; detail: string; minutes: number; done: boolean; href: string };
@@ -60,6 +63,13 @@ export function buildPlan(p: PlanInput): PlanItem[] {
     items.push({ key: "weekly", label: "Ôn tổng hợp tuần", detail: "15 câu từ mọi bài đã học", minutes: 10, done: false, href: "/practice/mixed?mode=weekly" });
     budget -= 10;
   }
+  // 3c0. Luyện lỗi của tuần: gom lỗi hay mắc thành 12 câu, mỗi tuần một lần.
+  if (p.drill?.today) {
+    items.push({ key: "drill", label: "Luyện lỗi của tuần", detail: "Đã làm", minutes: 0, done: true, href: "/mistakes/week" });
+  } else if (p.drill?.ready && !p.drill.doneThisWeek && budget >= 6) {
+    items.push({ key: "drill", label: "Luyện lỗi của tuần", detail: "12 câu cho 3 loại lỗi bạn hay mắc", minutes: 8, done: false, href: "/mistakes/week" });
+    budget -= 8;
+  }
   // 3c. Một bài Đọc hoặc Nghe (xen kẽ theo ngày, ưu tiên dạng câu yếu). Từ chặng 1, khi còn đủ thời gian.
   if ((p.skillToday ?? 0) > 0) {
     items.push({ key: "skill", label: "Đọc / Nghe", detail: "Đã làm một bài hôm nay", minutes: 0, done: true, href: "/practice" });
@@ -74,8 +84,16 @@ export function buildPlan(p: PlanInput): PlanItem[] {
     items.push({ key: "topic", label: "Từ vựng theo chủ đề", detail: p.topic.title, minutes: 5, done: false, href: p.topic.href });
     budget -= 5;
   }
-  // 4. Còn thời gian thì luyện kỹ năng: Viết mỗi tuần một bài, còn lại luyện Nói.
-  if (budget >= 10 && p.writeThisWeek === 0) {
+  // 4. Bài nộp tuần: cuối tuần (còn 3 ngày trở xuống) thì luôn có trong kế hoạch, đầu tuần chỉ khi dư thời gian.
+  if (p.output) {
+    if (p.output.today) {
+      items.push({ key: "output", label: "Bài nộp tuần", detail: "Đã nộp, xem nhận xét", minutes: 0, done: true, href: "/week" });
+    } else if (!p.output.submitted && (p.output.daysLeft <= 3 || budget >= 10)) {
+      const detail = p.output.daysLeft <= 1 ? "Hạn hôm nay: một bài Nói hoặc Viết hoàn chỉnh" : `Một bài Nói hoặc Viết hoàn chỉnh, còn ${p.output.daysLeft} ngày`;
+      items.push({ key: "output", label: "Bài nộp tuần", detail, minutes: 15, done: false, href: "/week" });
+      budget -= 15;
+    }
+  } else if (budget >= 10 && p.writeThisWeek === 0) {
     items.push({ key: "write", label: "Viết một bài ngắn", detail: "Mỗi tuần một bài, có chấm", minutes: 15, done: false, href: "/practice/writing" });
     budget -= 15;
   }

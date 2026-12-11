@@ -193,6 +193,26 @@ CREATE TABLE IF NOT EXISTS review_sessions (
   detail TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS weekly_outputs (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  week TEXT NOT NULL,
+  kind TEXT NOT NULL,
+  prompt_id TEXT NOT NULL,
+  prompt TEXT NOT NULL,
+  text TEXT NOT NULL,
+  words INTEGER NOT NULL,
+  secs REAL,
+  band_low REAL,
+  band_high REAL,
+  feedback TEXT NOT NULL,
+  phrases TEXT,
+  recording_id INTEGER,
+  attempts INTEGER NOT NULL DEFAULT 1,
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  UNIQUE (user_id, week)
+);
 CREATE INDEX IF NOT EXISTS idx_cards_due ON cards(user_id, due);
 CREATE INDEX IF NOT EXISTS idx_mistakes_user ON mistakes(user_id, resolved);
 `;

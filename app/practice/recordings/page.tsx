@@ -12,6 +12,7 @@ const TABS = [
   { k: "read", l: "Đọc theo mẫu" },
   { k: "answer", l: "Trả lời IELTS" },
   { k: "mock", l: "Thi thử" },
+  { k: "weekly", l: "Bài nộp tuần" },
 ];
 
 export default async function Recordings({ searchParams }: { searchParams: Promise<{ kind?: string }> }) {

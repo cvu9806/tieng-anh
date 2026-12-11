@@ -6,7 +6,7 @@ import { fixDuration } from "@/lib/client/recorder";
 
 export type RecItem = { id: number; kind: string; ref: string; transcript: string | null; band: number | null; score: number | null; secs: number | null; created_at: string };
 
-const KIND = { read: "Đọc theo mẫu", answer: "Trả lời IELTS", mock: "Thi thử" } as Record<string, string>;
+const KIND = { read: "Đọc theo mẫu", answer: "Trả lời IELTS", mock: "Thi thử", weekly: "Bài nộp tuần" } as Record<string, string>;
 
 export default function RecordingItem({ r }: { r: RecItem }) {
   const router = useRouter();
