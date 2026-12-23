@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 43 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 33 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -54,15 +54,15 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 
 ## Quy tắc chính
 
-- **Chấm bài** (`lib/grading.ts`): còn lượt thì gọi Claude (`lib/writingAI.ts`), hết lượt hoặc AI lỗi thì chấm sơ bộ và nói rõ lý do. Mỗi lần gọi ghi một dòng ở bảng `ai_usage` (người, model, token, kết quả); lượt lỗi không trừ của người học. Trang `/admin` hiện số lượt và chi phí ước tính 30 ngày.
-- **Chấm sơ bộ**: `lib/textCheck.ts` xem bài có đọc được như tiếng Anh không (tỉ lệ từ chức năng, từ đứng sai chỗ, lặp lại). Bài vô nghĩa chỉ được band 1.0–2.0, bài viết cụt hoặc lặp nhiều tối đa 4.0, và bài vô nghĩa không gửi cho AI.
-- **Chấm bằng Claude của người học** (`components/CopyForClaude.tsx`, `lib/claudePrompt.ts`): sau khi nộp, nút sao chép sẵn đề, bài làm và tiêu chí để dán vào claude.ai. App không gọi API và không nhận lại điểm.
 - **Xếp chặng**: tự khai mức → câu hỏi thích ứng (đúng lên một mức, sai xuống một mức), tối đa 14 câu. Chặng = mức cao nhất có ít nhất 2 câu đúng ở mức đó trở lên, không cao hơn (mức nghe đúng cao nhất + 1).
 - **Mở khóa**: chặng hiện tại mở bài lần lượt; chặng trước mở hết để ôn; chặng sau khóa. Qua bài khi đúng từ 60%.
 - **Lên chặng**: kiểm tra cuối chặng đạt từ 70%. Có thể thi vượt trước khi học hết bài.
 - **Sổ lỗi**: mọi câu sai (bài học và kiểm tra) vào sổ, quay lại ngày mai rồi 3 ngày sau; đúng 2 lần cách quãng mới gạch. Làm sai thì về lại từ đầu.
 - **Kế hoạch hôm nay**: ôn thẻ đến hạn (tối đa 20) → lỗi đến hạn (tối đa 3) → bài mới hoặc kiểm tra cuối chặng → Viết (mỗi tuần một bài) → Nói, cắt theo số phút/ngày.
 - **Giữ chân**: lỡ đúng 1 ngày thì tự dùng thẻ đóng băng để giữ chuỗi; mỗi 7 ngày chuỗi được thêm 1 thẻ (giữ tối đa 2). Mục tiêu 6 ngày/tuần. 12 huy hiệu.
+- **Chấm bài** (`lib/grading.ts`): còn lượt thì gọi Claude (`lib/writingAI.ts`), hết lượt hoặc AI lỗi thì chấm sơ bộ và nói rõ lý do. Mỗi lần gọi ghi một dòng ở bảng `ai_usage` (người, model, token, kết quả); lượt lỗi không trừ của người học. Trang `/admin` hiện số lượt và chi phí ước tính 30 ngày.
+- **Chấm sơ bộ**: `lib/textCheck.ts` xem bài có đọc được như tiếng Anh không (tỉ lệ từ chức năng, từ đứng sai chỗ, lặp lại). Bài vô nghĩa chỉ được band 1.0–2.0, bài viết cụt hoặc lặp nhiều tối đa 4.0, và bài vô nghĩa không gửi cho AI.
+- **Chấm bằng Claude của người học** (`components/CopyForClaude.tsx`, `lib/claudePrompt.ts`): sau khi nộp, nút sao chép sẵn đề, bài làm và tiêu chí để dán vào claude.ai. App không gọi API và không nhận lại điểm.
 - **Ghi âm**: ghi bằng MediaRecorder cùng lúc với nhận dạng giọng nói (~32 kbps, tối đa 3 phút/bản, giữ 100 bản mới nhất mỗi người). Thông tin bản ghi ở bảng `recordings`; âm thanh nằm ở kho chọn bằng `AUDIO_STORE`: `db` (mặc định, bảng `audio_blobs` trong cùng file SQLite, chuyển cơ sở dữ liệu là âm thanh đi theo) hoặc `fs` (thư mục `AUDIO_DIR`). Thêm kho dịch vụ lưu file (S3, R2) chỉ cần viết thêm một `AudioStore` trong `lib/audioStore.ts`.
 - **Thi thử**: Nghe/Đọc chấm trên server, quy ra band theo thang 40 câu; Viết và Nói dùng bộ chấm có sẵn; band tổng = trung bình 4 kỹ năng làm tròn kiểu IELTS (.25 lên .5, .75 lên số nguyên). Mỗi đoạn nghe tối đa 2 lần.
 - **Audio thật**: câu ví dụ, từ mới, bài nghe, đề thi thử và câu hỏi Nói có file mp3 sẵn trong `public/audio/` (tạo bằng Kokoro TTS, mô hình giấy phép Apache 2.0, chạy offline). Tên file là mã băm của câu (`lib/audioKey.ts`); thiếu file thì app tự dùng giọng đọc của trình duyệt. Sau khi thêm hay sửa nội dung, tạo lại audio:
