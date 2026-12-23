@@ -4,9 +4,9 @@ import { requireUser } from "@/lib/auth";
 import { gradeAll, type Answer } from "@/lib/grade";
 import { mockById } from "@/content/mock";
 import { bandFromRatio, bandOfRange, overallBand, roundIelts, type MockScores } from "@/lib/mock";
-import { gradeWritingHeuristic, type WritingFeedback } from "@/lib/writingHeuristic";
-import { speakingHeuristic, type SpeakingFeedback } from "@/lib/speakingFeedback";
-import { gradeSpeakingAI, gradeWritingAI } from "@/lib/writingAI";
+import type { WritingFeedback } from "@/lib/writingHeuristic";
+import type { SpeakingFeedback } from "@/lib/speakingFeedback";
+import { gradeSpeaking, gradeWriting } from "@/lib/grading";
 import { logDaily, recordActivity } from "@/lib/learning";
 
 type Row = { id: number; user_id: number; mock_id: string; listening: number | null; reading: number | null; writing: number | null; speaking: number | null; detail: string; finished_at: string | null };
@@ -46,7 +46,7 @@ export async function submitMockSection(attemptId: number, section: "listening" 
 export async function gradeMockWriting(attemptId: number, text: string): Promise<WritingFeedback & { band: number }> {
   const { u, a, mock, detail } = await attempt(attemptId);
   const clean = text.slice(0, 8000);
-  const fb = (await gradeWritingAI(mock.writing.task, clean, u.stage ?? 0)) ?? gradeWritingHeuristic(clean, mock.writing.minWords);
+  const fb = await gradeWriting(u, mock.writing.task, clean, mock.writing.minWords);
   const band = bandOfRange(fb.bandLow, fb.bandHigh);
   run("INSERT INTO writings (user_id, prompt_id, text, band_low, band_high, feedback) VALUES (?, ?, ?, ?, ?, ?)",
     u.id, `${mock.id}:writing`, clean, fb.bandLow, fb.bandHigh, JSON.stringify(fb));
@@ -64,7 +64,7 @@ export async function gradeMockSpeaking(attemptId: number, i: number, transcript
   const q = sq.cue ? `${sq.q} You should say: ${sq.cue.join("; ")}.` : sq.q;
   const clean = transcript.slice(0, 3000);
   const secs = seconds && seconds > 0 && seconds < 600 ? Math.round(seconds) : null;
-  const fb = (await gradeSpeakingAI(q, clean, secs, sq.part)) ?? speakingHeuristic(clean, secs, sq.part);
+  const fb = await gradeSpeaking(u, q, clean, secs, sq.part);
   run("INSERT INTO speakings (user_id, sentence, transcript, score) VALUES (?, ?, ?, ?)", u.id, sq.q, clean, fb.bandLow / 9);
   const list = (detail.speaking ?? []).filter((x) => x.i !== i);
   list.push({ i, band: bandOfRange(fb.bandLow, fb.bandHigh) });

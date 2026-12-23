@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import WeeklyOutput from "@/components/WeeklyOutput";
+import CopyForClaude from "@/components/CopyForClaude";
+import { aiStatus } from "@/lib/aiUsage";
 import { requireUser } from "@/lib/auth";
 import { dayOf, mondayOf, addDays } from "@/lib/dates";
 import { briefFor, outputStreak, thisWeekOutput, watchOut, weekPhrases, weeklyRows, type WeeklyRow } from "@/lib/weeklyOutput";
@@ -49,7 +51,7 @@ export default async function Week({ searchParams }: { searchParams: Promise<{ r
         </div>
       ) : (
         <WeeklyOutput write={brief.write} speakQ={brief.speak} speakMinWords={brief.speakMinWords} suggested={cur?.kind ?? brief.suggested}
-          phrases={weekPhrases(u.id)} watch={watchOut(u.id)} aiOn={!!process.env.ANTHROPIC_API_KEY} resubmit={!!cur} />
+          phrases={weekPhrases(u.id)} watch={watchOut(u.id)} ai={{ write: aiStatus(u, "write"), speak: aiStatus(u, "speak") }} resubmit={!!cur} />
       )}
 
       <h2 style={{ marginTop: 24 }}>Hồ sơ tiến bộ</h2>
@@ -106,6 +108,7 @@ function OutputBody({ r }: { r: WeeklyRow }) {
       {fb.suggestions && fb.suggestions.length > 0 && (
         <ul className="small" style={{ margin: "6px 0 0", paddingLeft: 18 }}>{fb.suggestions.slice(0, 3).map((s) => <li key={s}>{s}</li>)}</ul>
       )}
+      <CopyForClaude compact kind={r.kind} task={r.prompt} text={r.text} seconds={r.secs} />
     </>
   );
 }

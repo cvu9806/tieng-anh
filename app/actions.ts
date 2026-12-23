@@ -21,9 +21,9 @@ import {
 import type { Grade } from "@/lib/srs";
 import { finishSession, scheduleFirstReview, type ReviewMode } from "@/lib/review";
 import type { Level, Picked } from "@/lib/retrieval";
-import { gradeWritingHeuristic, type WritingFeedback } from "@/lib/writingHeuristic";
-import { gradeSpeakingAI, gradeWritingAI } from "@/lib/writingAI";
-import { speakingHeuristic, type SpeakingFeedback } from "@/lib/speakingFeedback";
+import type { WritingFeedback } from "@/lib/writingHeuristic";
+import type { SpeakingFeedback } from "@/lib/speakingFeedback";
+import { gradeSpeaking, gradeWriting } from "@/lib/grading";
 import { speakingQuestion } from "@/content/practice";
 import { unlockAll } from "@/lib/admin";
 import { topicById } from "@/content/topics";
@@ -237,7 +237,7 @@ export async function submitWriting(promptId: string, text: string): Promise<Wri
   const p = WRITING.find((w) => w.id === promptId);
   if (!p) throw new Error("Không có đề này");
   const clean = text.slice(0, 8000);
-  const fb = (await gradeWritingAI(p.task, clean, u.stage ?? 0)) ?? gradeWritingHeuristic(clean, p.minWords);
+  const fb = await gradeWriting(u, p.task, clean, p.minWords);
   run("INSERT INTO writings (user_id, prompt_id, text, band_low, band_high, feedback) VALUES (?, ?, ?, ?, ?, ?)",
     u.id, promptId, clean, fb.bandLow, fb.bandHigh, JSON.stringify(fb));
   logDaily(u.id, "write");
@@ -281,7 +281,7 @@ export async function gradeSpeakingAnswer(qId: string, transcript: string, secon
   const q = sq.cue ? `${sq.q} You should say: ${sq.cue.join("; ")}.` : sq.q;
   const clean = transcript.slice(0, 3000);
   const secs = seconds && seconds > 0 && seconds < 600 ? Math.round(seconds) : null;
-  const fb = (await gradeSpeakingAI(q, clean, secs, sq.part)) ?? speakingHeuristic(clean, secs, sq.part);
+  const fb = await gradeSpeaking(u, q, clean, secs, sq.part);
   run("INSERT INTO speakings (user_id, sentence, transcript, score) VALUES (?, ?, ?, ?)", u.id, sq.q, clean, fb.bandLow / 9);
   logDaily(u.id, "speak");
   recordActivity(u.id, 8, 2);
@@ -372,7 +372,7 @@ export async function submitErrorDrill(picks: DrillPick[], answers: Answer[]) {
 export type WeeklyResult = {
   kind: OutputKind; bandLow: number; bandHigh: number; source: "ai" | "heuristic"; words: number;
   criteria: { name: string; note: string; ok: boolean }[]; suggestions: string[]; better?: string;
-  phrases: string[]; used: string[];
+  phrases: string[]; used: string[]; notice?: string;
 };
 
 export async function submitWeeklyOutput(kind: OutputKind, promptId: string, text: string, seconds: number | null): Promise<WeeklyResult> {
@@ -391,20 +391,20 @@ export async function submitWeeklyOutput(kind: OutputKind, promptId: string, tex
     const p = brief.write;
     if (p.id !== promptId) throw new Error("Đề tuần đã đổi, hãy tải lại trang");
     prompt = p.task;
-    const fb = (await gradeWritingAI(p.task, clean, u.stage ?? 0)) ?? gradeWritingHeuristic(clean, p.minWords);
+    const fb = await gradeWriting(u, p.task, clean, p.minWords);
     run("INSERT INTO writings (user_id, prompt_id, text, band_low, band_high, feedback) VALUES (?, ?, ?, ?, ?, ?)",
       u.id, p.id, clean, fb.bandLow, fb.bandHigh, JSON.stringify(fb));
     logDaily(u.id, "write");
-    r = { kind, bandLow: fb.bandLow, bandHigh: fb.bandHigh, source: fb.source, words: fb.words, criteria: fb.criteria, suggestions: fb.suggestions, phrases, used };
+    r = { kind, bandLow: fb.bandLow, bandHigh: fb.bandHigh, source: fb.source, words: fb.words, criteria: fb.criteria, suggestions: fb.suggestions, phrases, used, notice: fb.notice };
   } else {
     const q = brief.speak;
     if (q.id !== promptId) throw new Error("Đề tuần đã đổi, hãy tải lại trang");
     prompt = q.cue ? `${q.q} You should say: ${q.cue.join("; ")}.` : q.q;
     secs = seconds && seconds > 0 && seconds < 600 ? Math.round(seconds) : null;
-    const fb = (await gradeSpeakingAI(prompt, clean, secs, q.part)) ?? speakingHeuristic(clean, secs, q.part);
+    const fb = await gradeSpeaking(u, prompt, clean, secs, q.part);
     run("INSERT INTO speakings (user_id, sentence, transcript, score) VALUES (?, ?, ?, ?)", u.id, q.q, clean, fb.bandLow / 9);
     logDaily(u.id, "speak");
-    r = { kind, bandLow: fb.bandLow, bandHigh: fb.bandHigh, source: fb.source, words: fb.words, criteria: fb.points, suggestions: fb.suggestions, better: fb.better, phrases, used };
+    r = { kind, bandLow: fb.bandLow, bandHigh: fb.bandHigh, source: fb.source, words: fb.words, criteria: fb.points, suggestions: fb.suggestions, better: fb.better, phrases, used, notice: fb.notice };
   }
   saveWeeklyOutput(u.id, {
     kind, promptId, prompt, text: clean, words, secs, bandLow: r.bandLow, bandHigh: r.bandHigh,

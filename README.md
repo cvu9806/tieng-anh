@@ -21,8 +21,10 @@ Biến môi trường (xem `.env.example`):
 | Biến | Ý nghĩa |
 |---|---|
 | `DATABASE_PATH` | File SQLite, mặc định `./data/app.db` |
-| `ANTHROPIC_API_KEY` | Không bắt buộc. Có thì chấm Viết bằng Claude, không có thì dùng bộ chấm sơ bộ theo quy tắc |
-| `ANTHROPIC_MODEL` | Mặc định `claude-opus-5-5` |
+| `ANTHROPIC_API_KEY` | Không bắt buộc. Có thì chấm Viết và nhận xét Nói bằng Claude, không có thì dùng bộ chấm sơ bộ theo quy tắc. Phải là API key từ Claude Console, không dùng được gói Pro/Max |
+| `ANTHROPIC_MODEL` | Model chấm, mặc định `claude-opus-5-5`. Có thể đổi sang `claude-sonnet-5-6` hoặc `claude-haiku-5-5` cho rẻ hơn |
+| `AI_WRITING_PER_WEEK`, `AI_SPEAKING_PER_WEEK` | Số lượt chấm AI mỗi người mỗi tuần (thứ Hai đến Chủ nhật), mặc định 3 và 10. `0` là tắt, `-1` là không giới hạn |
+| `AI_TOTAL_PER_DAY` | Tổng lượt chấm AI của cả hệ thống mỗi ngày, mặc định 200 |
 | `APP_URL` | Địa chỉ công khai, dùng trong link email |
 | `RESEND_API_KEY`, `MAIL_FROM` | Gửi email quên mật khẩu, nhắc học. Bỏ trống thì email in ra log máy chủ (chạy trên máy: xem link đặt lại mật khẩu trong cửa sổ terminal) |
 | `CRON_SECRET` | Bảo vệ `POST /api/cron/reminders` (gọi mỗi giờ để gửi email nhắc) |
@@ -58,6 +60,9 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 - **Sổ lỗi**: mọi câu sai (bài học và kiểm tra) vào sổ, quay lại ngày mai rồi 3 ngày sau; đúng 2 lần cách quãng mới gạch. Làm sai thì về lại từ đầu.
 - **Kế hoạch hôm nay**: ôn thẻ đến hạn (tối đa 20) → lỗi đến hạn (tối đa 3) → bài mới hoặc kiểm tra cuối chặng → Viết (mỗi tuần một bài) → Nói, cắt theo số phút/ngày.
 - **Giữ chân**: lỡ đúng 1 ngày thì tự dùng thẻ đóng băng để giữ chuỗi; mỗi 7 ngày chuỗi được thêm 1 thẻ (giữ tối đa 2). Mục tiêu 6 ngày/tuần. 12 huy hiệu.
+- **Chấm bài** (`lib/grading.ts`): còn lượt thì gọi Claude (`lib/writingAI.ts`), hết lượt hoặc AI lỗi thì chấm sơ bộ và nói rõ lý do. Mỗi lần gọi ghi một dòng ở bảng `ai_usage` (người, model, token, kết quả); lượt lỗi không trừ của người học. Trang `/admin` hiện số lượt và chi phí ước tính 30 ngày.
+- **Chấm sơ bộ**: `lib/textCheck.ts` xem bài có đọc được như tiếng Anh không (tỉ lệ từ chức năng, từ đứng sai chỗ, lặp lại). Bài vô nghĩa chỉ được band 1.0–2.0, bài viết cụt hoặc lặp nhiều tối đa 4.0, và bài vô nghĩa không gửi cho AI.
+- **Chấm bằng Claude của người học** (`components/CopyForClaude.tsx`, `lib/claudePrompt.ts`): sau khi nộp, nút sao chép sẵn đề, bài làm và tiêu chí để dán vào claude.ai. App không gọi API và không nhận lại điểm.
 - **Ghi âm**: ghi bằng MediaRecorder cùng lúc với nhận dạng giọng nói (~32 kbps, tối đa 3 phút/bản, giữ 100 bản mới nhất mỗi người). Thông tin bản ghi ở bảng `recordings`; âm thanh nằm ở kho chọn bằng `AUDIO_STORE`: `db` (mặc định, bảng `audio_blobs` trong cùng file SQLite, chuyển cơ sở dữ liệu là âm thanh đi theo) hoặc `fs` (thư mục `AUDIO_DIR`). Thêm kho dịch vụ lưu file (S3, R2) chỉ cần viết thêm một `AudioStore` trong `lib/audioStore.ts`.
 - **Thi thử**: Nghe/Đọc chấm trên server, quy ra band theo thang 40 câu; Viết và Nói dùng bộ chấm có sẵn; band tổng = trung bình 4 kỹ năng làm tròn kiểu IELTS (.25 lên .5, .75 lên số nguyên). Mỗi đoạn nghe tối đa 2 lần.
 - **Audio thật**: câu ví dụ, từ mới, bài nghe, đề thi thử và câu hỏi Nói có file mp3 sẵn trong `public/audio/` (tạo bằng Kokoro TTS, mô hình giấy phép Apache 2.0, chạy offline). Tên file là mã băm của câu (`lib/audioKey.ts`); thiếu file thì app tự dùng giọng đọc của trình duyệt. Sau khi thêm hay sửa nội dung, tạo lại audio:

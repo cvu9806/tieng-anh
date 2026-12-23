@@ -4,6 +4,7 @@ import Writing from "@/components/Writing";
 import { requireUser } from "@/lib/auth";
 import { WRITING } from "@/content/practice";
 import { unlockAll } from "@/lib/admin";
+import { aiStatus } from "@/lib/aiUsage";
 
 export default async function WritingPage() {
   const u = await requireUser();
@@ -17,7 +18,7 @@ export default async function WritingPage() {
       <div className="topbar"><Link href="/practice" className="back">← Luyện</Link></div>
       <h1>Luyện Viết</h1>
       <p className="muted small">Chọn đề, viết, rồi nộp để nhận band ước tính và gợi ý sửa.</p>
-      <Writing prompts={prompts} aiOn={!!process.env.ANTHROPIC_API_KEY} />
+      <Writing prompts={prompts} ai={aiStatus(u, "write")} />
     </Shell>
   );
 }

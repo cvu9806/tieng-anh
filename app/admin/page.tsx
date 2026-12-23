@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Shell from "@/components/Shell";
 import { currentUser } from "@/lib/auth";
 import { funnel, isAdmin, lessonStats, overview, retention, stageDistribution, topMistakes } from "@/lib/admin";
+import { usageReport } from "@/lib/aiUsage";
 import { exercisesOf, sourceTitle } from "@/lib/learning";
 import { correctText } from "@/lib/grade";
 
@@ -18,6 +19,9 @@ export default async function Admin() {
   const lessons = lessonStats().filter((l) => l.learners > 0).sort((a, b) => a.passed / a.learners - b.passed / b.learners || a.avg - b.avg);
   const mistakes = topMistakes();
   const stages = stageDistribution();
+  const ai = usageReport(30);
+  const cap = (n: number | null) => (n === null ? "không giới hạn" : n === 0 ? "tắt" : String(n));
+  const aiCost = ai.rows.reduce((s, r) => s + (r.cost ?? 0), 0);
   const th = { textAlign: "left" as const, padding: "6px 8px", borderBottom: "1px solid var(--line)", fontSize: 13 };
   const td = { padding: "6px 8px", borderBottom: "1px solid var(--line)", fontSize: 13, verticalAlign: "top" as const };
 
@@ -54,6 +58,24 @@ export default async function Admin() {
       <div className="card">
         <h3>Người học theo chặng</h3>
         <div className="chips">{stages.map((s) => <span key={s.stage} className="chip">Chặng {s.stage}: {s.n}</span>)}</div>
+      </div>
+      <div className="card" style={{ overflowX: "auto" }}>
+        <h3>Chấm bài bằng AI</h3>
+        <p className="small muted">
+          {ai.on ? <>Đang bật, model <b>{ai.model}</b>.</> : <>Đang tắt vì chưa có ANTHROPIC_API_KEY. Khi bật sẽ dùng model <b>{ai.model}</b>.</>}{" "}
+          Mỗi người mỗi tuần: Viết {cap(ai.limits.write)}, Nói {cap(ai.limits.speak)}. Cả hệ thống mỗi ngày: {cap(ai.limits.totalPerDay)} (hôm nay đã dùng {ai.today}).
+        </p>
+        <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <thead><tr><th style={th}>30 ngày qua</th><th style={th}>Lượt</th><th style={th}>Không chấm được</th><th style={th}>Người</th><th style={th}>Token vào / ra</th><th style={th}>Ước tính</th></tr></thead>
+          <tbody>
+            {ai.rows.length === 0 && <tr><td style={td} colSpan={6}>Chưa có lượt nào.</td></tr>}
+            {ai.rows.map((r) => (
+              <tr key={r.model + r.kind}><td style={td}>{r.kind === "write" ? "Viết" : "Nói"}<br /><span className="tiny muted">{r.model}</span></td><td style={td}>{r.calls}</td><td style={td}>{r.failed}</td><td style={td}>{r.users}</td>
+                <td style={td}>{r.input.toLocaleString("vi-VN")} / {r.output.toLocaleString("vi-VN")}</td><td style={td}>{r.cost === null ? "không rõ giá" : `${r.cost.toFixed(2)} USD`}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        {ai.rows.length > 0 && <p className="tiny muted" style={{ margin: "8px 0 0" }}>Tổng khoảng {aiCost.toFixed(2)} USD theo giá niêm yết. Số tiền thật xem ở Claude Console.</p>}
       </div>
       <div className="card" style={{ overflowX: "auto" }}>
         <h3>Bài học (khó nhất lên đầu)</h3>

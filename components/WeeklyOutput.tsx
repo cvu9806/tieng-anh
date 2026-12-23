@@ -10,13 +10,15 @@ import { uploadRecording } from "@/lib/client/recorder";
 import { attachWeeklyRecording, submitWeeklyOutput, type WeeklyResult } from "@/app/actions";
 import type { SpeakingQuestion, WritingPrompt } from "@/content/practice";
 import type { OutputKind } from "@/lib/weekly";
+import { aiLabel, type AiStatus } from "@/lib/aiConfig";
+import CopyForClaude from "./CopyForClaude";
 
 type Props = {
   write: WritingPrompt; speakQ: SpeakingQuestion; speakMinWords: number; suggested: OutputKind;
-  phrases: string[]; watch: { name: string; tip: string } | null; aiOn: boolean; resubmit: boolean;
+  phrases: string[]; watch: { name: string; tip: string } | null; ai: Record<OutputKind, AiStatus>; resubmit: boolean;
 };
 
-export default function WeeklyOutput({ write, speakQ, speakMinWords, suggested, phrases, watch, aiOn, resubmit }: Props) {
+export default function WeeklyOutput({ write, speakQ, speakMinWords, suggested, phrases, watch, ai, resubmit }: Props) {
   const router = useRouter();
   const [kind, setKind] = useState<OutputKind>(suggested);
   const [text, setText] = useState("");
@@ -55,6 +57,7 @@ export default function WeeklyOutput({ write, speakQ, speakMinWords, suggested, 
           <h1 style={{ color: "#fff", marginBottom: 0 }}>{res.bandLow.toFixed(1)} – {res.bandHigh.toFixed(1)}</h1>
           <p className="tiny muted" style={{ marginBottom: 0 }}>{res.source === "ai" ? "Chấm bằng AI" : "Chấm sơ bộ theo quy tắc, chỉ để tham khảo"} · {res.words} từ</p>
         </div>
+        {res.notice && <p className="card small">{res.notice}</p>}
         {res.kind === "speak" && <MyVoice audio={d.audio} saved={saved} note="Bật “Lưu ghi âm” để giữ bản này trong hồ sơ." />}
         {res.phrases.length > 0 && (
           <div className="card">
@@ -74,6 +77,8 @@ export default function WeeklyOutput({ write, speakQ, speakMinWords, suggested, 
         {res.better && (
           <div className="card"><h3>Bản nói tốt hơn</h3><p className="small" style={{ marginBottom: 8 }}>{res.better}</p><button className="speak-btn" onClick={() => speak(res.better!)}>▶ Nghe</button></div>
         )}
+        <CopyForClaude kind={res.kind} task={res.kind === "write" ? write.task : question} text={body} minWords={res.kind === "write" ? write.minWords : undefined}
+          part={res.kind === "speak" ? speakQ.part : undefined} seconds={res.kind === "speak" ? d.secs : null} />
         <button className="btn block" style={{ marginTop: 12 }} onClick={() => { router.replace("/week"); router.refresh(); }}>Xem hồ sơ bài nộp</button>
         <Link href="/today" className="btn ghost block" style={{ marginTop: 8 }}>Về Hôm nay</Link>
       </div>
@@ -118,7 +123,7 @@ export default function WeeklyOutput({ write, speakQ, speakMinWords, suggested, 
       {kind === "write" ? (
         <div className="card" style={{ padding: 10 }}>
           <textarea aria-label="Bài viết" value={text} onChange={(e) => setText(e.target.value)} placeholder="Viết bài bằng tiếng Anh ở đây..." style={{ border: 0, minHeight: 220 }} />
-          <div className="row between small muted" style={{ padding: "0 4px" }}><span>{words} từ</span><span>{aiOn ? "Chấm bằng AI" : "Chấm sơ bộ"}</span></div>
+          <div className="row between small muted" style={{ padding: "0 4px" }}><span>{words} từ</span><span>{aiLabel("write", ai.write)}</span></div>
         </div>
       ) : (
         <>
@@ -132,7 +137,7 @@ export default function WeeklyOutput({ write, speakQ, speakMinWords, suggested, 
           <div className="card" style={{ padding: 10 }}>
             <textarea aria-label="Bài nói" style={{ minHeight: 160, border: 0 }} value={d.text} onChange={(e) => d.setText(e.target.value)}
               placeholder={d.supported === false ? "Trình duyệt này không nhận giọng nói. Bạn nói to rồi gõ lại bài nói ở đây." : "Lời bạn nói sẽ hiện ở đây. Có thể sửa nếu máy nghe nhầm."} />
-            <div className="row between small muted" style={{ padding: "0 4px" }}><span>{words} từ{d.secs ? ` · ${Math.round(d.secs)} giây` : ""}</span><span>{aiOn ? "Nhận xét bằng AI" : "Nhận xét sơ bộ"}</span></div>
+            <div className="row between small muted" style={{ padding: "0 4px" }}><span>{words} từ{d.secs ? ` · ${Math.round(d.secs)} giây` : ""}</span><span>{aiLabel("speak", ai.speak)}</span></div>
           </div>
           <MicHelp problem={d.problem} />
         </>
