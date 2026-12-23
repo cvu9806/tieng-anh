@@ -40,6 +40,7 @@ export default function StageTestClient({
               {r.promoted ? `Chúc mừng! Bạn đã lên ${nextName}.` : r.passed ? (stage === 7 ? "Bạn đã hoàn thành chặng cuối của lộ trình. Hãy luyện đề thi thử đủ 4 kỹ năng và đăng ký thi thật." : "Đạt yêu cầu.") : `Cần ${passPct}% để đạt. Các câu sai đã vào Sổ lỗi để bạn luyện lại.`}
             </p>
           </div>
+          {r.passed && <p className="tiny muted" style={{ marginTop: 10 }}>Bài này đo ngữ pháp, từ vựng và nghe, chưa đo Nói và Viết. Nhớ nộp Bài nộp tuần để luyện hai kỹ năng đó.</p>}
           <div className="card">
             <h3>Chi tiết</h3>
             {exercises.map((ex, i) => (

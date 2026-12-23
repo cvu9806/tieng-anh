@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import { requireUser } from "@/lib/auth";
-import { STAGES } from "@/content/stages";
+import { bandGoal, STAGES } from "@/content/stages";
 import { lessonsOfStage } from "@/content/lessons";
 import { STAGE_TESTS } from "@/content/stageTests";
 import { doneLessons, lessonStatuses } from "@/lib/learning";
@@ -42,7 +42,7 @@ export default async function PathPage() {
               <div className="row between">
                 <div>
                   <h3 style={{ marginBottom: 2 }}>{s.name}</h3>
-                  <p className="small muted" style={{ marginBottom: 0 }}>{s.level} · band {s.band} · khoảng {s.hours} giờ</p>
+                  <p className="small muted" style={{ marginBottom: 0 }}>{s.level} · {bandGoal(s)} · khoảng {s.hours} giờ</p>
                 </div>
                 {s.id < cur && <span className="chip green">Đã qua</span>}
                 {s.id === cur && <span className="chip">Đang học</span>}

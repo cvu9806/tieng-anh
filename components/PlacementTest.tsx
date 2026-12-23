@@ -4,6 +4,7 @@ import type { TestItem } from "@/content/types";
 import { isCorrect, type Answer } from "@/lib/grade";
 import { MAX_QUESTIONS, nextItem, type PlacementStep } from "@/lib/placement";
 import { submitPlacement } from "@/app/actions";
+import { newSalt } from "@/lib/options";
 import ExerciseView, { KIND_LABEL } from "./ExerciseView";
 
 type SR = { id: string; label: string; start: number };
@@ -15,6 +16,7 @@ export default function PlacementTest({ bank, selfReport }: { bank: TestItem[]; 
   const [current, setCurrent] = useState<number | null>(null);
   const [value, setValue] = useState<Answer>(null);
   const [pending, start] = useTransition();
+  const [salt, setSalt] = useState("");
 
   if (!sr) {
     return (
@@ -25,6 +27,7 @@ export default function PlacementTest({ bank, selfReport }: { bank: TestItem[]; 
           {selfReport.map((s) => (
             <button key={s.id} className="opt" onClick={() => {
               setSr(s);
+              setSalt(newSalt());
               setCurrent(nextItem(bank, s.start, [], Math.random));
             }}>{s.label}</button>
           ))}
@@ -60,7 +63,7 @@ export default function PlacementTest({ bank, selfReport }: { bank: TestItem[]; 
         <span className="small muted">{history.length + 1}/{MAX_QUESTIONS}</span>
       </div>
       <span className="tag">{KIND_LABEL[item.kind]}</span>
-      <ExerciseView key={current} ex={item} value={value} onChange={setValue} />
+      <ExerciseView key={current} ex={item} salt={salt} value={value} onChange={setValue} />
       <div style={{ marginTop: 24 }}>
         <button className="btn block" disabled={!hasValue} onClick={() => commit(value)}>Trả lời</button>
         <button className="btn ghost block" style={{ marginTop: 10 }} onClick={() => commit(null)}>Bỏ qua, tôi không biết</button>

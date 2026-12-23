@@ -3,15 +3,16 @@ import { useEffect, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { finishMatchGame } from "@/app/actions";
-import { speak, stableShuffle } from "./ExerciseView";
+import { speak } from "./ExerciseView";
+import { seededShuffle } from "@/lib/options";
 
 type Pair = { en: string; vi: string };
 const BEST_KEY = "match-best";
 
 export default function MatchGame({ pairs, source, seed }: { pairs: Pair[]; source: string; seed: string }) {
   const router = useRouter();
-  const left = useMemo(() => stableShuffle(pairs.map((_, i) => i), seed + "L"), [pairs, seed]);
-  const right = useMemo(() => stableShuffle(pairs.map((_, i) => i), seed + "R"), [pairs, seed]);
+  const left = useMemo(() => seededShuffle(pairs.map((_, i) => i), seed + "L"), [pairs, seed]);
+  const right = useMemo(() => seededShuffle(pairs.map((_, i) => i), seed + "R"), [pairs, seed]);
   const [selL, setSelL] = useState<number | null>(null);
   const [selR, setSelR] = useState<number | null>(null);
   const [gone, setGone] = useState<Set<number>>(new Set());

@@ -3,8 +3,9 @@ import Shell from "@/components/Shell";
 import { requireUser } from "@/lib/auth";
 import { countCards, doneLessons, freezesLeft, getStreak, lastDays, skillAccuracy, totals, userAchievements } from "@/lib/learning";
 import { ACHIEVEMENTS } from "@/lib/achievements";
-import { STAGES, stageById } from "@/content/stages";
-import { LESSONS } from "@/content/lessons";
+import { bandGoal, stageById } from "@/content/stages";
+import { LESSONS, lessonsOfStage } from "@/content/lessons";
+import { mockBandRange } from "@/lib/mock";
 import { all, one } from "@/lib/db";
 import FinishLine from "@/components/FinishLine";
 import { memoryStats } from "@/lib/review";
@@ -74,8 +75,11 @@ export default async function Progress() {
     "SELECT overall, finished_at FROM mock_attempts WHERE user_id = ? AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 5", u.id);
   const got = new Set(userAchievements(u.id).map((a) => a.code));
   const freezes = freezesLeft(u.id);
-  const totalHours = STAGES.reduce((a, x) => a + x.hours, 0);
-  const passedHours = STAGES.filter((x) => x.id < s.id).reduce((a, x) => a + x.hours, 0);
+  // Band chỉ lấy từ đề thi thử đủ 4 kỹ năng. Chặng đang học là vị trí trên lộ trình, không phải band của người học.
+  const lastFull = mocks.find((m) => m.overall != null);
+  const band = lastFull ? mockBandRange(lastFull.overall!) : null;
+  const stageLessons = lessonsOfStage(s.id);
+  const stageDone = stageLessons.filter((l) => done.has(l.id)).length;
 
   return (
     <Shell>
@@ -85,11 +89,11 @@ export default async function Progress() {
       </div>
 
       <div className="card blue">
-        <p className="small muted" style={{ marginBottom: 2 }}>Trình độ ước tính hiện tại</p>
-        <h2 style={{ color: "#fff", marginBottom: 2 }}>Band {s.band}</h2>
-        <p className="small muted">{s.name} · mục tiêu {u.target_band?.toFixed(1) ?? "?"}</p>
-        <div className="progress"><span style={{ width: `${Math.max(3, (passedHours / totalHours) * 100)}%` }} /></div>
-        <p className="tiny muted" style={{ marginTop: 6, marginBottom: 0 }}>Đã qua {passedHours}/{totalHours} giờ của lộ trình. Band hiển thị theo khoảng vì đây là ước tính, chưa phải điểm thi.</p>
+        <p className="small muted" style={{ marginBottom: 2 }}>Bạn đang học</p>
+        <h2 style={{ color: "#fff", marginBottom: 2 }}>{s.name}</h2>
+        <p className="small muted">Chặng này: {bandGoal(s)} · mục tiêu của bạn: {u.target_band?.toFixed(1) ?? "?"}</p>
+        <div className="progress"><span style={{ width: `${Math.max(3, (stageDone / Math.max(1, stageLessons.length)) * 100)}%` }} /></div>
+        <p className="tiny muted" style={{ marginTop: 6, marginBottom: 0 }}>Đã xong {stageDone}/{stageLessons.length} bài học của chặng.</p>
       </div>
 
       <FinishLine stage={s.id} targetBand={u.target_band ?? 6.5} goalMinutes={u.minutes_per_day ?? 15} minutes28={r28.m} activeDays28={r28.d}
@@ -97,10 +101,11 @@ export default async function Progress() {
 
       <Link href="/mock" className="card row" style={{ color: "inherit", display: "flex" }}>
         <span style={{ fontSize: 28 }}>📝</span>
-        <span className="grow"><b>Thi thử IELTS</b><br />
-          <span className="small muted">{mocks.length
-            ? `Gần nhất: band ${mocks[0].overall?.toFixed(1) ?? "–"}${mocks.length > 1 ? ` · trước đó ${mocks.slice(1).map((m) => m.overall?.toFixed(1) ?? "–").join(", ")}` : ""}`
-            : "Chưa làm đề nào. Làm một đề để biết band thật của bạn."}</span>
+        <span className="grow"><b>{band ? `Band ước tính: ${band.low.toFixed(1)} – ${band.high.toFixed(1)}` : "Chưa có band ước tính"}</b><br />
+          <span className="small muted">{band
+            ? `Theo đề thi thử ngày ${lastFull!.finished_at.slice(8, 10)}/${lastFull!.finished_at.slice(5, 7)}.${mocks.length > 1 ? ` Các lần gần đây: ${mocks.map((m) => m.overall?.toFixed(1) ?? "–").join(", ")}.` : ""} Đề rút gọn nên chưa phải điểm thi thật.`
+            : s.id < 4 ? "Band có ý nghĩa từ Chặng 4. Khi đó làm một đề thi thử đủ 4 kỹ năng để biết mình ở đâu."
+            : "Làm một đề thi thử đủ 4 kỹ năng (Nghe, Đọc, Viết, Nói) để biết mình đang ở đâu."}</span>
         </span>
         <span className="muted">›</span>
       </Link>

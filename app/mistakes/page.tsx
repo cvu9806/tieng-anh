@@ -66,5 +66,5 @@ function Item({ m, type }: { m: import("@/lib/learning").Mistake; type?: ErrorTy
   const ex = exercisesOf(m.source)[m.ex_index];
   if (!ex) return null;
   const meta = `${type ? `${ERROR_TYPES[type].icon} ${ERROR_TYPES[type].name} · ` : ""}${sourceTitle(m.source)} · sai ${m.times} lần · đúng ${m.correct_streak}/${MISTAKE_NEEDED} · lần trước bạn chọn “${m.user_answer}”`;
-  return <MistakeRetry id={m.id} ex={ex} meta={meta} />;
+  return <MistakeRetry id={m.id} ex={ex} meta={meta} salt={m.due} />;
 }

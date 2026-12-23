@@ -34,6 +34,11 @@ export function overallBand(s: MockScores): number | null {
   return roundIelts((xs as number[]).reduce((a, b) => a + b, 0) / 4);
 }
 
+/** Khoảng band để hiển thị từ một lượt thi thử. Đề rút gọn ít câu nên sai số khoảng nửa band mỗi phía. */
+export function mockBandRange(overall: number): { low: number; high: number } {
+  return { low: Math.max(0, overall - 0.5), high: Math.min(9, overall + 0.5) };
+}
+
 /** Kỹ năng yếu nhất, để gợi ý luyện tiếp. */
 export function weakestSkill(s: MockScores): keyof MockScores | null {
   let best: keyof MockScores | null = null;

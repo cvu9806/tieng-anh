@@ -3,22 +3,10 @@ import { useEffect, useMemo, useState } from "react";
 import type { Exercise } from "@/content/types";
 import type { Answer } from "@/lib/grade";
 import { speakText } from "@/lib/client/voice";
+import { optionOrder, seededShuffle } from "@/lib/options";
 
 export function speak(text: string, rate = 0.9) {
   return speakText(text, rate);
-}
-
-// Xáo trộn ổn định theo nội dung để server và client hiển thị giống nhau.
-export function stableShuffle<T>(arr: T[], seed: string): T[] {
-  let h = 0;
-  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    h = (h * 1103515245 + 12345) >>> 0;
-    const j = h % (i + 1);
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
 }
 
 export const KIND_LABEL: Record<Exercise["kind"], string> = {
@@ -30,11 +18,13 @@ export const KIND_LABEL: Record<Exercise["kind"], string> = {
 
 /**
  * Hiển thị một câu hỏi. `reveal` = đã kiểm tra (tô màu đúng/sai, khóa thao tác).
+ * `salt` = hạt giống của lượt làm, để thứ tự lựa chọn đổi giữa các lượt. `value` luôn là chỉ số gốc của lựa chọn.
  */
 export default function ExerciseView({
-  ex, value, onChange, reveal, autoFocus = true,
-}: { ex: Exercise; value: Answer; onChange: (a: Answer) => void; reveal?: boolean; autoFocus?: boolean }) {
+  ex, value, onChange, reveal, autoFocus = true, salt = "",
+}: { salt?: string; ex: Exercise; value: Answer; onChange: (a: Answer) => void; reveal?: boolean; autoFocus?: boolean }) {
   const [ttsOk, setTtsOk] = useState(true);
+  const order = useMemo(() => ("options" in ex ? optionOrder(ex, salt) : []), [ex, salt]);
   useEffect(() => { setTtsOk(typeof window !== "undefined" && "speechSynthesis" in window); }, []);
 
   if (ex.kind === "mcq" || ex.kind === "listen") {
@@ -51,7 +41,8 @@ export default function ExerciseView({
         )}
         <p className="q-prompt">{ex.prompt}</p>
         <div className="opts" role="radiogroup">
-          {ex.options.map((o, i) => {
+          {order.map((i) => {
+            const o = ex.options[i];
             let cls = "opt";
             if (reveal) {
               if (i === ex.answer) cls += " right";
@@ -88,7 +79,7 @@ export default function ExerciseView({
 }
 
 function OrderView({ ex, value, onChange, reveal }: { ex: Extract<Exercise, { kind: "order" }>; value: Answer; onChange: (a: Answer) => void; reveal?: boolean }) {
-  const bank = useMemo(() => stableShuffle(ex.words.map((w, i) => ({ w, i })), ex.answer), [ex]);
+  const bank = useMemo(() => seededShuffle(ex.words.map((w, i) => ({ w, i })), ex.answer), [ex]);
   const [picked, setPicked] = useState<number[]>([]);
   useEffect(() => { if (value === null) setPicked([]); }, [value]);
   const update = (p: number[]) => {

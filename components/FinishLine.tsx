@@ -24,8 +24,8 @@ export default function FinishLine({
   if (hours === 0) {
     return (
       <div className="card orange">
-        <h3>Bạn đã ở chặng của band {targetBand.toFixed(1)}</h3>
-        <p className="small" style={{ marginBottom: 0 }}>Hoàn thành chặng hiện tại là chạm mục tiêu. Muốn đi xa hơn, nâng band mục tiêu trong <a href="/settings">Cài đặt</a>.</p>
+        <h3>Bạn đã qua các chặng tới band {targetBand.toFixed(1)}</h3>
+        <p className="small" style={{ marginBottom: 0 }}>Làm một <a href="/mock">đề thi thử</a> đủ 4 kỹ năng để kiểm chứng. Muốn đi xa hơn, nâng band mục tiêu trong <a href="/settings">Cài đặt</a>.</p>
       </div>
     );
   }
@@ -37,7 +37,7 @@ export default function FinishLine({
         bạn sẽ tới nơi sau khoảng <b>{humanDuration(weeks)}</b> (khoảng {eta.slice(5, 7)}/{eta.slice(0, 4)}).
       </p>
       {examLine && <p className="small" style={{ marginBottom: 6 }}>{examLine}</p>}
-      <p className="tiny muted" style={{ marginBottom: 0 }}>Ước tính theo số giờ chuẩn của từng chặng. Học đều mỗi ngày quan trọng hơn học dồn.</p>
+      <p className="tiny muted" style={{ marginBottom: 0 }}>Ước tính theo số giờ thường cần cho từng chặng, gồm cả nghe, đọc, nói thêm ngoài app; riêng bài học trong app ngắn hơn nhiều. Học đều mỗi ngày quan trọng hơn học dồn.</p>
     </div>
   );
 }

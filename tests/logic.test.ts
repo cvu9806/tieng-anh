@@ -51,10 +51,10 @@ test("xếp chặng: làm đúng hết lên cao, sai hết về 0", () => {
   const mid = run(1, (l) => l <= 3);
   assert.ok(mid.r.stage >= 2 && mid.r.stage <= 3, `mid=${mid.r.stage}`);
   // nghe yếu kéo trần xuống
-  const h = [{ index: PLACEMENT.findIndex((x) => x.level === 6 && x.skill === "vocab"), correct: true },
-    { index: PLACEMENT.findIndex((x) => x.level === 6 && x.skill === "grammar"), correct: true },
-    { index: PLACEMENT.findIndex((x) => x.level === 2 && x.skill === "listening"), correct: false },
-    { index: PLACEMENT.findIndex((x) => x.level === 1 && x.skill === "listening"), correct: true }];
+  const h = PLACEMENT.map((x, index) => ({ x, index })).filter(({ x }) => x.skill !== "listening" && x.level >= 3 && x.level <= 6).map(({ index }) => ({ index, correct: true }));
+  h.push({ index: PLACEMENT.findIndex((x) => x.level === 2 && x.skill === "listening"), correct: false },
+    { index: PLACEMENT.findIndex((x) => x.level === 1 && x.skill === "listening"), correct: true });
+  assert.ok(placeStage(PLACEMENT, h).rawStage >= 5);
   assert.equal(placeStage(PLACEMENT, h).stage, 2);
 });
 
@@ -378,7 +378,7 @@ test("chủ đề từ vựng: đủ chặng, không trùng, kiểm tra nhanh h�
     assert.equal(new Set(q.map((x) => x.word)).size, q.length, "mỗi câu một từ khác nhau");
     for (const x of q) {
       if (x.kind === "meaning") { assert.equal(x.options.length, 4); assert.equal(x.options[x.answer], t.words[x.word].vi); assert.equal(new Set(x.options).size, 4); }
-      else assert.equal(recallMatch(x.answer, t.words[x.word].en), "right");
+      else assert.equal(recallMatch(String(x.answer), t.words[x.word].en), "right");
     }
   }
   assert.equal(hintOf("work-life balance"), "w _ _ _ _ _ _ _ _   b _ _ _ _ _ _");
@@ -617,4 +617,63 @@ test("kế hoạch hôm nay: bài nộp tuần và luyện lỗi", () => {
   assert.ok(drill.some((x) => x.key === "drill" && !x.done));
   const done = buildPlan({ ...base, drill: { ready: false, doneThisWeek: true, today: true } });
   assert.ok(done.some((x) => x.key === "drill" && x.done));
+});
+
+import { optionOrder } from "../lib/options.ts";
+import { chanceCorrect, stagePosterior } from "../lib/placement.ts";
+import { mockBandRange } from "../lib/mock.ts";
+import { rng } from "../lib/retrieval.ts";
+import { TFNG } from "../content/reading.ts";
+
+test("xáo lựa chọn: đủ chỉ số, ổn định theo hạt giống, giữ thứ tự quy ước", () => {
+  const q = { prompt: "x", options: ["a1", "b1", "c1", "d1"] };
+  assert.deepEqual([...optionOrder(q, "s")].sort(), [0, 1, 2, 3]);
+  assert.deepEqual(optionOrder(q, "s"), optionOrder(q, "s"));
+  assert.ok(new Set(Array.from({ length: 40 }, (_, i) => optionOrder(q, `s${i}`).join())).size > 8, "lượt khác thì thứ tự khác");
+  assert.deepEqual(optionOrder({ prompt: "x", options: TFNG }, "s"), [0, 1, 2]);
+  assert.deepEqual(optionOrder({ prompt: "x", options: ["A", "B", "C"] }, "s"), [0, 1, 2]);
+  assert.deepEqual(optionOrder({ prompt: "x", options: ["i. One", "ii. Two", "iii. Three"] }, "s"), [0, 1, 2]);
+  for (let i = 0; i < 20; i++) assert.equal(optionOrder({ prompt: "x", options: ["Cả hai", "Lee", "Garcia"] }, `${i}`)[2], 0);
+});
+
+test("xáo lựa chọn: đáp án đúng rải đều các vị trí", () => {
+  const qs = [...LESSONS.flatMap((l) => l.exercises), ...Object.values(STAGE_TESTS).flat(), ...PLACEMENT]
+    .filter((e) => (e.kind === "mcq" || e.kind === "listen") && e.options.length === 3) as { prompt: string; options: string[]; answer: number }[];
+  const pos = [0, 0, 0];
+  for (const q of qs) for (let i = 0; i < 5; i++) pos[optionOrder(q, `luot${i}`).indexOf(q.answer)]++;
+  const n = pos.reduce((a, b) => a + b, 0);
+  for (const p of pos) assert.ok(p / n > 0.27 && p / n < 0.4, `lệch vị trí: ${pos.join("/")}`);
+});
+
+test("xếp chặng: đoán mò không lên cao, người có trình độ thật được xếp đúng tầm", () => {
+  const rand = rng(20261223);
+  const place = (start: number, answer: (it: (typeof PLACEMENT)[number]) => boolean) => {
+    const h: { index: number; correct: boolean }[] = [];
+    for (let nx = nextItem(PLACEMENT, start, h, rand); nx !== null; nx = nextItem(PLACEMENT, start, h, rand)) h.push({ index: nx, correct: answer(PLACEMENT[nx]) });
+    return placeStage(PLACEMENT, h).stage;
+  };
+  const N = 300;
+  let high = 0;
+  for (let i = 0; i < N; i++) if (place(4, (it) => "options" in it && rand() < 1 / it.options.length) >= 2) high++;
+  assert.ok(high / N < 0.05, `đoán mò lên từ chặng 2: ${high}/${N}`);
+  for (let t = 0; t <= 7; t++) {
+    let near = 0;
+    for (let i = 0; i < N; i++) if (Math.abs(place(3, (it) => rand() < chanceCorrect(it, t)) - t) <= 1) near++;
+    assert.ok(near / N > 0.85, `chặng ${t}: ${near}/${N} lần xếp lệch không quá 1 chặng`);
+  }
+  const post = stagePosterior(PLACEMENT, []);
+  assert.ok(post.every((p) => Math.abs(p - 1 / 8) < 1e-9));
+});
+
+test("xếp chặng: cứ 3 câu có câu tự điền và câu nghe, mỗi mức có câu tự điền", () => {
+  for (let L = 0; L <= 7; L++) assert.ok(PLACEMENT.some((x) => x.level === L && x.kind === "fill"), `mức ${L}`);
+  const h: { index: number; correct: boolean }[] = [];
+  for (let nx = nextItem(PLACEMENT, 3, h, rng(1)); nx !== null; nx = nextItem(PLACEMENT, 3, h, rng(h.length + 2))) h.push({ index: nx, correct: h.length % 2 === 0 });
+  const kinds = h.map((x) => PLACEMENT[x.index].kind);
+  assert.ok(kinds.filter((k) => k === "fill").length >= 3 && kinds.filter((k) => k === "listen").length >= 3, kinds.join());
+});
+
+test("band từ đề thi thử hiển thị theo khoảng", () => {
+  assert.deepEqual(mockBandRange(6), { low: 5.5, high: 6.5 });
+  assert.deepEqual(mockBandRange(9), { low: 8.5, high: 9 });
 });
