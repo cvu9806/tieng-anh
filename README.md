@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 33 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 43 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -21,8 +21,10 @@ Biến môi trường (xem `.env.example`):
 | Biến | Ý nghĩa |
 |---|---|
 | `DATABASE_PATH` | File SQLite, mặc định `./data/app.db` |
-| `ANTHROPIC_API_KEY` | Không bắt buộc. Có thì chấm Viết bằng Claude, không có thì dùng bộ chấm sơ bộ theo quy tắc |
-| `ANTHROPIC_MODEL` | Mặc định `claude-opus-5-5` |
+| `ANTHROPIC_API_KEY` | Không bắt buộc. Có thì chấm Viết và nhận xét Nói bằng Claude, không có thì dùng bộ chấm sơ bộ theo quy tắc. Phải là API key từ Claude Console, không dùng được gói Pro/Max |
+| `ANTHROPIC_MODEL` | Model chấm, mặc định `claude-opus-5-5`. Có thể đổi sang `claude-sonnet-5-6` hoặc `claude-haiku-5-5` cho rẻ hơn |
+| `AI_WRITING_PER_WEEK`, `AI_SPEAKING_PER_WEEK` | Số lượt chấm AI mỗi người mỗi tuần (thứ Hai đến Chủ nhật), mặc định 3 và 10. `0` là tắt, `-1` là không giới hạn |
+| `AI_TOTAL_PER_DAY` | Tổng lượt chấm AI của cả hệ thống mỗi ngày, mặc định 200 |
 | `APP_URL` | Địa chỉ công khai, dùng trong link email |
 | `RESEND_API_KEY`, `MAIL_FROM` | Gửi email quên mật khẩu, nhắc học. Bỏ trống thì email in ra log máy chủ (chạy trên máy: xem link đặt lại mật khẩu trong cửa sổ terminal) |
 | `CRON_SECRET` | Bảo vệ `POST /api/cron/reminders` (gọi mỗi giờ để gửi email nhắc) |
@@ -52,6 +54,9 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 
 ## Quy tắc chính
 
+- **Chấm bài** (`lib/grading.ts`): còn lượt thì gọi Claude (`lib/writingAI.ts`), hết lượt hoặc AI lỗi thì chấm sơ bộ và nói rõ lý do. Mỗi lần gọi ghi một dòng ở bảng `ai_usage` (người, model, token, kết quả); lượt lỗi không trừ của người học. Trang `/admin` hiện số lượt và chi phí ước tính 30 ngày.
+- **Chấm sơ bộ**: `lib/textCheck.ts` xem bài có đọc được như tiếng Anh không (tỉ lệ từ chức năng, từ đứng sai chỗ, lặp lại). Bài vô nghĩa chỉ được band 1.0–2.0, bài viết cụt hoặc lặp nhiều tối đa 4.0, và bài vô nghĩa không gửi cho AI.
+- **Chấm bằng Claude của người học** (`components/CopyForClaude.tsx`, `lib/claudePrompt.ts`): sau khi nộp, nút sao chép sẵn đề, bài làm và tiêu chí để dán vào claude.ai. App không gọi API và không nhận lại điểm.
 - **Xếp chặng**: tự khai mức → câu hỏi thích ứng (đúng lên một mức, sai xuống một mức), tối đa 14 câu. Chặng = mức cao nhất có ít nhất 2 câu đúng ở mức đó trở lên, không cao hơn (mức nghe đúng cao nhất + 1).
 - **Mở khóa**: chặng hiện tại mở bài lần lượt; chặng trước mở hết để ôn; chặng sau khóa. Qua bài khi đúng từ 60%.
 - **Lên chặng**: kiểm tra cuối chặng đạt từ 70%. Có thể thi vượt trước khi học hết bài.

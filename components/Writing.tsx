@@ -3,14 +3,18 @@ import { useState, useTransition } from "react";
 import type { WritingPrompt } from "@/content/practice";
 import type { WritingFeedback } from "@/lib/writingHeuristic";
 import { submitWriting } from "@/app/actions";
+import { aiLabel, type AiStatus } from "@/lib/aiConfig";
+import CopyForClaude from "./CopyForClaude";
 
-export default function Writing({ prompts, aiOn }: { prompts: WritingPrompt[]; aiOn: boolean }) {
+export default function Writing({ prompts, ai }: { prompts: WritingPrompt[]; ai: AiStatus }) {
   const [pid, setPid] = useState(prompts[0]?.id);
   const [text, setText] = useState("");
   const [fb, setFb] = useState<WritingFeedback | null>(null);
+  const [graded, setGraded] = useState("");
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const p = prompts.find((x) => x.id === pid)!;
+  const status = fb?.aiLeft !== undefined ? { ...ai, left: fb.aiLeft } : ai;
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
 
   return (
@@ -31,12 +35,12 @@ export default function Writing({ prompts, aiOn }: { prompts: WritingPrompt[]; a
         <textarea aria-label="Bài viết" value={text} onChange={(e) => setText(e.target.value)} placeholder="Viết bài bằng tiếng Anh ở đây..." style={{ border: 0 }} />
         <div className="row between small muted" style={{ padding: "0 4px" }}>
           <span>{words} từ</span>
-          <span>{aiOn ? "Chấm bằng AI" : "Chấm sơ bộ"}</span>
+          <span>{aiLabel("write", status)}</span>
         </div>
       </div>
       {err && <div className="error" style={{ marginTop: 12 }}>{err}</div>}
       <button className="btn block" style={{ marginTop: 12 }} disabled={words < 5 || pending}
-        onClick={() => start(async () => { try { setErr(null); setFb(await submitWriting(p.id, text)); } catch { setErr("Nộp chưa được, thử lại nhé."); } })}>
+        onClick={() => start(async () => { try { setErr(null); setFb(await submitWriting(p.id, text)); setGraded(text); } catch { setErr("Nộp chưa được, thử lại nhé."); } })}>
         {pending ? "Đang chấm..." : "Nộp bài"}
       </button>
 
@@ -47,6 +51,7 @@ export default function Writing({ prompts, aiOn }: { prompts: WritingPrompt[]; a
             <h1 style={{ color: "#fff", marginBottom: 0 }}>{fb.bandLow.toFixed(1)} – {fb.bandHigh.toFixed(1)}</h1>
             <p className="tiny muted" style={{ marginBottom: 0 }}>{fb.source === "ai" ? "Chấm bằng AI" : "Chấm sơ bộ theo quy tắc, chỉ để tham khảo"} · {fb.words} từ</p>
           </div>
+          {fb.notice && <p className="card small">{fb.notice}</p>}
           <div className="card">
             <h3>Theo tiêu chí</h3>
             {fb.criteria.map((c) => (
@@ -61,6 +66,7 @@ export default function Writing({ prompts, aiOn }: { prompts: WritingPrompt[]; a
               <ul className="small" style={{ margin: 0, paddingLeft: 18 }}>{fb.suggestions.map((s) => <li key={s} style={{ marginBottom: 6 }}>{s}</li>)}</ul>
             </div>
           )}
+          <CopyForClaude kind="write" task={p.task} text={graded} minWords={p.minWords} />
           {p.model && (
             <details className="card" open>
               <summary style={{ cursor: "pointer" }}><b>Bài mẫu tham khảo · {p.model.band}</b></summary>

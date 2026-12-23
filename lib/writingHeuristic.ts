@@ -1,4 +1,6 @@
 // Chấm Viết sơ bộ theo quy tắc (không dùng AI). Chỉ để gợi ý, không thay thế giám khảo.
+import { checkEnglish } from "./textCheck.ts";
+
 const LINKERS = ["and", "but", "because", "so", "then", "however", "although", "therefore", "moreover", "firstly", "finally", "in addition", "for example", "on the other hand", "as a result", "while", "whereas"];
 
 export type WritingFeedback = {
@@ -6,6 +8,10 @@ export type WritingFeedback = {
   criteria: { name: string; note: string; ok: boolean }[];
   suggestions: string[];
   source: "heuristic" | "ai";
+  /** Vì sao bài này không được chấm bằng AI (hết lượt, AI lỗi). */
+  notice?: string;
+  /** Số lượt chấm AI còn lại trong tuần; null là không giới hạn, không có là AI đang tắt. */
+  aiLeft?: number | null;
 };
 
 export function gradeWritingHeuristic(text: string, minWords: number): WritingFeedback {
@@ -46,7 +52,19 @@ export function gradeWritingHeuristic(text: string, minWords: number): WritingFe
   if (mechOk) score += 0.5; else suggestions.push("Viết hoa chữ I và chữ đầu mỗi câu.");
 
   // Đề ngắn (chặng đầu) không đủ để ước lượng band cao: chặn trần 5.0.
-  const cap = minWords < 150 ? 4.5 : 6;
+  // Bài thiếu nhiều so với yêu cầu cũng vậy: viết hay 60 từ cho đề 250 từ thì thi thật vẫn bị band thấp.
+  const share = minWords ? words / minWords : 1;
+  const cap = Math.min(minWords < 150 ? 4.5 : 6, share < 0.5 ? 3 : share < 0.8 ? 4.5 : 9);
+  // Đủ số từ và có từ nối chưa phải là bài tốt: bài không đọc được như tiếng Anh thì không được band cao.
+  const check = checkEnglish(clean);
+  if (check.level !== "ok") {
+    criteria.unshift({ name: "Câu tiếng Anh", ok: false, note: check.reason! });
+    suggestions.unshift(check.level === "nonsense"
+      ? "Máy chưa đọc ra câu tiếng Anh hoàn chỉnh trong bài. Viết lại bằng những câu ngắn: ai, làm gì, ở đâu, khi nào."
+      : "Đọc lại từng câu: mỗi câu cần có chủ ngữ và động từ, và không lặp lại câu đã viết.");
+    const low = check.level === "nonsense" ? 1 : Math.max(2, Math.min(3, score - 1));
+    return { bandLow: low, bandHigh: low + 1, words, criteria, suggestions, source: "heuristic" };
+  }
   const bandLow = Math.max(2, Math.min(cap, score - 1));
   const bandHigh = Math.min(cap + 0.5, bandLow + 1);
   return { bandLow, bandHigh, words, criteria, suggestions, source: "heuristic" };

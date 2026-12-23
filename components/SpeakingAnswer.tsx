@@ -8,6 +8,8 @@ import { gradeSpeakingAnswer } from "@/app/actions";
 import type { SpeakingFeedback } from "@/lib/speakingFeedback";
 import { speak } from "./ExerciseView";
 import type { SpeakingQuestion } from "@/content/practice";
+import { aiLabel, type AiStatus } from "@/lib/aiConfig";
+import CopyForClaude from "./CopyForClaude";
 
 const PART_TIP = {
   1: "Trả lời 2–3 câu: trả lời thẳng, nêu lý do, thêm ví dụ.",
@@ -15,7 +17,7 @@ const PART_TIP = {
   3: "Trả lời 4–6 câu: ý chính → lý do → ví dụ chung → so sánh hoặc dự đoán (That said, ...).",
 } as const;
 
-export default function SpeakingAnswer({ questions: all, defaultPart }: { questions: SpeakingQuestion[]; defaultPart: 1 | 2 | 3 }) {
+export default function SpeakingAnswer({ questions: all, ai, defaultPart }: { questions: SpeakingQuestion[]; ai: AiStatus; defaultPart: 1 | 2 | 3 }) {
   const [part, setPart] = useState<1 | 2 | 3>(defaultPart);
   const questions = all.filter((q) => q.part === part);
   const [qi, setQi] = useState(0);
@@ -24,6 +26,8 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
   const { supported, text, setText, secs } = d;
   const rec = d.recording;
   const [fb, setFb] = useState<SpeakingFeedback | null>(null);
+  const [graded, setGraded] = useState<{ text: string; secs: number | null }>({ text: "", secs: null });
+  const [left, setLeft] = useState(ai.left);
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const [saved, setSaved] = useState<"no" | "saving" | "saved" | "failed">("no");
@@ -82,6 +86,8 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
           try {
             const f = await gradeSpeakingAnswer(cur.id, text, secs);
             setFb(f);
+            setGraded({ text, secs });
+            if (f.aiLeft !== undefined) setLeft(f.aiLeft);
             if (d.audio && d.saveAudio && saved !== "saved") {
               setSaved("saving");
               const id = await uploadRecording(d.audio, { kind: "answer", ref: `Part ${cur.part}: ${cur.q}`, transcript: text, band: Math.floor(((f.bandLow + f.bandHigh) / 2) * 2) / 2 });
@@ -91,6 +97,7 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
         })}>
         {pending ? "Đang nhận xét..." : "Nhận xét câu trả lời"}
       </button>
+      <p className="tiny muted center" style={{ marginTop: 6 }}>{aiLabel("speak", { ...ai, left })}</p>
       {fb && (
         <div style={{ marginTop: 14 }}>
           <div className="card blue center">
@@ -98,10 +105,12 @@ export default function SpeakingAnswer({ questions: all, defaultPart }: { questi
             <h1 style={{ color: "#fff", marginBottom: 0 }}>{fb.bandLow.toFixed(1)} – {fb.bandHigh.toFixed(1)}</h1>
             <p className="tiny muted" style={{ marginBottom: 0 }}>{fb.source === "ai" ? "Nhận xét bằng AI" : "Nhận xét sơ bộ theo quy tắc"} · {fb.words} từ{fb.wpm ? ` · ${fb.wpm} từ/phút` : ""}</p>
           </div>
+          {fb.notice && <p className="card small">{fb.notice}</p>}
           <div className="card">
             {fb.points.map((p) => <div key={p.name} className="example small row"><span>{p.ok ? "✅" : "⚠️"}</span><span className="grow"><b>{p.name}:</b> {p.note}</span></div>)}
           </div>
           {fb.suggestions.length > 0 && <div className="card"><h3>Gợi ý</h3><ul className="small" style={{ margin: 0, paddingLeft: 18 }}>{fb.suggestions.map((s) => <li key={s}>{s}</li>)}</ul></div>}
+          <CopyForClaude kind="speak" part={cur.part} task={cur.cue ? `${cur.q} You should say: ${cur.cue.join("; ")}.` : cur.q} text={graded.text} seconds={graded.secs} />
           {cur.sample && (
             <div className="card">
               <h3>Câu trả lời mẫu</h3>

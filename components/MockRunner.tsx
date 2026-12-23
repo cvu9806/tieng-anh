@@ -13,6 +13,8 @@ import MicHelp from "./MicHelp";
 import { blocksMic } from "@/lib/client/mic";
 import { uploadRecording } from "@/lib/client/recorder";
 import MyVoice from "./MyVoice";
+import CopyForClaude from "./CopyForClaude";
+import { aiLabel, type AiKind, type AiStatus } from "@/lib/aiConfig";
 
 type Step = "intro" | "listening" | "reading" | "writing" | "speaking" | "done";
 type Sec = { correct: number; total: number; band: number; results: boolean[] };
@@ -37,7 +39,7 @@ function useElapsed(active: boolean) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 }
 
-export default function MockRunner({ mock, aiOn }: { mock: MockTest; aiOn: boolean }) {
+export default function MockRunner({ mock, ai }: { mock: MockTest; ai: Record<AiKind, AiStatus> }) {
   const [step, setStep] = useState<Step>("intro");
   const [attemptId, setAttemptId] = useState<number | null>(null);
   const [lAns, setLAns] = useState<Answer[]>([]);
@@ -47,6 +49,7 @@ export default function MockRunner({ mock, aiOn }: { mock: MockTest; aiOn: boole
   const [wText, setWText] = useState("");
   const [wFb, setWFb] = useState<(WritingFeedback & { band: number }) | null>(null);
   const [sFb, setSFb] = useState<(SpeakingFeedback | null)[]>(() => mock.speaking.map(() => null));
+  const [sText, setSText] = useState<{ text: string; secs: number | null }[]>([]);
   const [final, setFinal] = useState<Final | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [pending, start] = useTransition();
@@ -72,7 +75,7 @@ export default function MockRunner({ mock, aiOn }: { mock: MockTest; aiOn: boole
         </div>
         <p className="tiny muted" style={{ marginTop: 10 }}>
           Đề rút gọn, ngắn hơn đề thật (đề thật 2 giờ 45 phút). Band chỉ là ước tính để biết mình đang ở đâu.
-          {aiOn ? " Viết và Nói được chấm bằng AI." : " Viết và Nói được chấm sơ bộ theo quy tắc."}
+          {" "}Viết: {aiLabel("write", ai.write).toLowerCase().replace(" ai", " AI")}. Nói: {aiLabel("speak", ai.speak).toLowerCase().replace(" ai", " AI")}.
         </p>
         {err && <div className="error">{err}</div>}
         <button className="btn block" style={{ marginTop: 12 }} disabled={pending}
@@ -162,6 +165,7 @@ export default function MockRunner({ mock, aiOn }: { mock: MockTest; aiOn: boole
           <SpeakQ key={i} idx={i} q={q} done={!!sFb[i]} pending={pending}
             onSubmit={(text, secs) => go(async () => {
               const fb = await gradeMockSpeaking(attemptId!, i, text, secs);
+              setSText((prev) => { const x = [...prev]; x[i] = { text, secs }; return x; });
               setSFb((prev) => prev.map((x, k) => (k === i ? fb : x)));
             })} />
         ))}
@@ -201,8 +205,10 @@ export default function MockRunner({ mock, aiOn }: { mock: MockTest; aiOn: boole
       {wFb && (
         <div className="card">
           <h3>Nhận xét bài Viết · {wFb.bandLow.toFixed(1)}–{wFb.bandHigh.toFixed(1)}</h3>
+          {wFb.notice && <p className="small muted">{wFb.notice}</p>}
           {wFb.criteria.map((c) => <div key={c.name} className="example small row"><span>{c.ok ? "✅" : "⚠️"}</span><span className="grow"><b>{c.name}:</b> {c.note}</span></div>)}
           {wFb.suggestions.length > 0 && <ul className="small" style={{ marginBottom: 0, paddingLeft: 18 }}>{wFb.suggestions.map((s) => <li key={s}>{s}</li>)}</ul>}
+          <CopyForClaude compact kind="write" task={mock.writing.task} text={wText} minWords={mock.writing.minWords} />
         </div>
       )}
       <div className="card">
@@ -210,7 +216,9 @@ export default function MockRunner({ mock, aiOn }: { mock: MockTest; aiOn: boole
         {mock.speaking.map((q, i) => sFb[i] && (
           <div key={i} className="example small">
             <b>Part {q.part} · {sFb[i]!.bandLow.toFixed(1)}–{sFb[i]!.bandHigh.toFixed(1)}</b>
+            {sFb[i]!.notice && <p className="muted" style={{ margin: "4px 0 0" }}>{sFb[i]!.notice}</p>}
             {sFb[i]!.suggestions.length > 0 && <ul style={{ margin: "4px 0 0", paddingLeft: 18 }}>{sFb[i]!.suggestions.map((s) => <li key={s}>{s}</li>)}</ul>}
+            {sText[i] && <CopyForClaude compact kind="speak" part={q.part} task={q.cue ? `${q.q} You should say: ${q.cue.join("; ")}.` : q.q} text={sText[i].text} seconds={sText[i].secs} />}
           </div>
         ))}
       </div>

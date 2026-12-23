@@ -1,8 +1,11 @@
 // Nhận xét sơ bộ cho câu trả lời Speaking Part 1/2/3 (không dùng AI): độ dài, lý do, ví dụ, từ lặp, câu phức.
+import { checkEnglish } from "./textCheck.ts";
+
 export type SpeakingFeedback = {
   bandLow: number; bandHigh: number; words: number; wpm: number | null;
   points: { name: string; ok: boolean; note: string }[];
   suggestions: string[]; better?: string; source: "heuristic" | "ai";
+  notice?: string; aiLeft?: number | null;
 };
 
 // Độ dài tối thiểu theo phần thi: Part 1 2–3 câu, Part 2 nói 1–2 phút, Part 3 4–6 câu.
@@ -33,6 +36,13 @@ export function speakingHeuristic(transcript: string, seconds: number | null, pa
   if (!reason) suggestions.push("Giải thích vì sao: because it helps me..., so I...");
   if (!example) suggestions.push("Thêm chi tiết thật: For example, every Saturday I...");
   const score = points.filter((p) => p.ok).length;
+  const check = checkEnglish(transcript);
+  if (check.level !== "ok") {
+    points.unshift({ name: "Câu tiếng Anh", ok: false, note: check.reason! });
+    suggestions.unshift("Nói lại bằng những câu ngắn, đủ chủ ngữ và động từ. Nếu máy nghe nhầm, sửa lại phần chữ trước khi nộp.");
+    const low = check.level === "nonsense" ? 1 : 3;
+    return { bandLow: low, bandHigh: low + 1, words, wpm, points, suggestions, source: "heuristic" };
+  }
   const bandLow = Math.min(part === 1 ? 5.5 : 6.5, 3.5 + score * 0.5);
   return { bandLow, bandHigh: bandLow + 0.5, words, wpm, points, suggestions, source: "heuristic" };
 }
