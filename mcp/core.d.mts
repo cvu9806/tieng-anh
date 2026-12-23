@@ -1,0 +1,10 @@
+export type ToolResult = { content: { type: "text"; text: string }[]; isError?: boolean };
+export type RpcResponse = { jsonrpc: "2.0"; id: string | number | null; result?: unknown; error?: { code: number; message: string } };
+export type ToolDef = { name: string; title: string; description: string; inputSchema: Record<string, unknown>; annotations: Record<string, boolean> };
+export const SERVER_INFO: { name: string; title: string; version: string };
+export const ERROR_TYPE_IDS: string[];
+export const INSTRUCTIONS: string;
+export const TOOLS: ToolDef[];
+export function rpcError(id: string | number | null, code: number, message: string): RpcResponse;
+export function toolText(text: string, isError?: boolean): ToolResult;
+export function handleRpc(msg: unknown, callTool: (name: string, args: Record<string, unknown>) => Promise<ToolResult>): Promise<RpcResponse | null>;

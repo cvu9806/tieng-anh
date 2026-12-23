@@ -14,7 +14,7 @@ export default async function WritingPage() {
     .sort((a, b) => (a.stage > st ? 1 : 0) - (b.stage > st ? 1 : 0) || b.stage - a.stage);
   return (
     <Shell>
-      <div className="topbar"><Link href="/practice" className="back">← Luyện</Link></div>
+      <div className="topbar"><Link href="/practice" className="back">← Luyện</Link><Link href="/practice/writing/history" className="small">Bài đã nộp</Link></div>
       <h1>Luyện Viết</h1>
       <p className="muted small">Chọn đề, viết, rồi nộp để nhận band ước tính và gợi ý sửa.</p>
       <Writing prompts={prompts} aiOn={!!process.env.ANTHROPIC_API_KEY} />
