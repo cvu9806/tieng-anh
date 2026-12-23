@@ -18,6 +18,7 @@ export type User = {
   email_reminders: number;
 };
 
+const USER_COLS = "u.id, u.email, u.name, u.target_band, u.minutes_per_day, u.exam_date, u.reminder_time, u.stage, u.placed_at, u.xp, u.email_reminders";
 const COOKIE = "sid";
 const DAYS = 30;
 
@@ -58,12 +59,16 @@ export async function currentUser(): Promise<User | null> {
   const t = (await cookies()).get(COOKIE)?.value;
   if (!t) return null;
   const u = one<User>(
-    `SELECT u.id, u.email, u.name, u.target_band, u.minutes_per_day, u.exam_date, u.reminder_time, u.stage, u.placed_at, u.xp, u.email_reminders
+    `SELECT ${USER_COLS}
      FROM sessions s JOIN users u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > ?`,
     t,
     new Date().toISOString(),
   );
   return u ?? null;
+}
+
+export function userById(id: number): User | null {
+  return one<User>(`SELECT ${USER_COLS} FROM users u WHERE u.id = ?`, id) ?? null;
 }
 
 /** Bắt buộc đăng nhập; mặc định còn bắt buộc đã đặt mục tiêu và đã xếp chặng. */

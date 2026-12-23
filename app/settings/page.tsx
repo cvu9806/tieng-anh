@@ -1,4 +1,5 @@
 import VoiceSettings from "@/components/VoiceSettings";
+import ClaudeConnect from "@/components/ClaudeConnect";
 import Link from "next/link";
 import Shell from "@/components/Shell";
 import GoalsForm from "@/components/GoalsForm";
@@ -33,6 +34,8 @@ export default async function Settings({ searchParams }: { searchParams: Promise
           <button className="btn ghost sm">{u.email_reminders ? "Tắt" : "Bật"}</button>
         </form>
       </div>
+      <h2 style={{ marginTop: 20 }}>Kết nối Claude</h2>
+      <ClaudeConnect userId={u.id} />
       {isAdmin(u) && <Link href="/admin" className="btn ghost block" style={{ marginTop: 20 }}>Trang quản trị</Link>}
       <form action={logout} style={{ marginTop: 20 }}>
         <button className="btn ghost block">Đăng xuất</button>

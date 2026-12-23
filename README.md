@@ -44,6 +44,7 @@ Khi đưa web lên dịch vụ có https thì không cần bước này.
 app/            các màn hình (Next.js App Router) và app/actions.ts (xử lý phía server)
 components/     thành phần giao diện: chạy bài tập, thẻ ôn tập, Nói, Viết...
 content/        nội dung học: 8 chặng, 120 bài (mỗi chặng 0–7 có 15 bài), 6 đề thi thử (content/mock.ts, mock-more.ts), ngân hàng câu xếp chặng, bài kiểm tra cuối chặng 0–7 (mỗi chặng 20 câu, mỗi lần thi bốc ngẫu nhiên 15 câu)
+mcp/            máy chủ MCP để kết nối với Claude (core.mjs dùng chung, server.mjs chạy trên máy người dùng)
 lib/            logic: đăng nhập, cơ sở dữ liệu, chấm bài, xếp chặng, ôn tập ngắt quãng, chuỗi ngày
 tests/          test logic (node --test)
 ```
@@ -80,6 +81,21 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 - **Quản trị**: `/admin` cho email trong `ADMIN_EMAILS` (phân cách bằng dấu phẩy): người dùng, tỉ lệ quay lại ngày 1/7/30, phễu, bài khó nhất, câu sai nhiều nhất.
 - **Ôn tập**: từ mới của bài đã qua thành thẻ; lịch kiểu SM-2 rút gọn (1 → 4 → ~10 ngày...).
 - **Chuỗi ngày**: tính theo giờ Việt Nam, ngày nào có điểm là có học.
+
+## Kết nối với Claude (MCP)
+
+Người học hỏi Claude "hôm nay tôi học gì?", nhờ soạn bài luyện đúng lỗi hay sai, hoặc viết bài ngay trong Claude rồi lưu nhận xét về app. Phần Claude xử lý tính vào gói Claude của họ, app không cần API key.
+
+**Cài** (Claude Desktop trên cùng máy với app): mở app → Cài đặt → **Kết nối Claude** → tải `chang-english.mcpb` → mở tệp bằng Claude → Install. App phải đang chạy thì Claude mới lấy được dữ liệu. Tệp chứa mã riêng của tài khoản; thu hồi ở cùng chỗ.
+
+| Công cụ | Việc |
+|---|---|
+| `get_today_plan` | Kế hoạch hôm nay (dùng chung `lib/todayPlan.ts` với trang Hôm nay), chuỗi ngày, mục tiêu tuần |
+| `get_mistakes` | Sổ lỗi: loại lỗi hay gặp, từng câu sai và đáp án |
+| `get_writing_tasks` | Đề Viết hợp chặng |
+| `save_writing_feedback` | Lưu bài và nhận xét vào bảng `writings`, xem ở `/practice/writing/history`. Lưu lại cùng một bài thì cập nhật, không cộng điểm hai lần |
+
+Cách chạy: Claude Desktop mở `mcp/server.mjs` (stdin/stdout, không cần gói ngoài), tệp này gọi `POST /api/mcp` của app kèm mã kết nối. `/api/mcp` cũng là máy chủ MCP kiểu Streamable HTTP nên công cụ nào gửi được header `Authorization: Bearer <mã>` thì kết nối thẳng được. Mã chỉ lưu bản băm (bảng `claude_tokens`, tối đa 5 mã mỗi người). Muốn dùng trên claude.ai và điện thoại thì app cần địa chỉ https công khai và đăng nhập OAuth, chưa làm.
 
 ## Chưa làm trong MVP
 

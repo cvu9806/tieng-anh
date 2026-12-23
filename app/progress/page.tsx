@@ -207,6 +207,7 @@ export default async function Progress() {
         <div className="card">
           <h3>Bài Viết gần đây</h3>
           {writings.map((w, i) => <p key={i} className="small" style={{ marginBottom: 4 }}>{w.created_at.slice(0, 10)} · band ước tính {w.band_low}–{w.band_high}</p>)}
+          <Link href="/practice/writing/history" className="small">Xem bài và nhận xét →</Link>
         </div>
       )}
 
