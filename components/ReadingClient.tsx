@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import type { ReadingSection } from "@/content/reading";
 import { TYPE_TIPS } from "@/content/readingTips";
 import type { Answer } from "@/lib/grade";
+import { optionOrder } from "@/lib/options";
 import { speak } from "./ExerciseView";
 import { splitTurns, stopSpeaking } from "@/lib/client/voice";
 
@@ -105,7 +106,8 @@ export default function ReadingClient({ r, submit: send, audio, backHref = "/pra
                   <p style={{ marginBottom: 6 }}><b>{i + 1}.</b> {q.prompt}</p>
                   {q.kind === "mcq" ? (
                     <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-                      {q.options.map((o, k) => {
+                      {optionOrder(q).map((k) => {
+                        const o = q.options[k];
                         const short = s.type === "headings" ? o.split(".")[0] : o;
                         const cls = results ? (k === q.answer && (res || answers[i] === k) ? "right" : answers[i] === k && !res ? "wrong" : answers[i] === k ? "sel" : "") : answers[i] === k ? "sel" : "";
                         return (

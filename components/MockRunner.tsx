@@ -102,7 +102,7 @@ export default function MockRunner({ mock, aiOn }: { mock: MockTest; aiOn: boole
         {parts.map((p, pi) => {
           const base = offset;
           offset += p.questions.length;
-          return <PartView key={`${step}-${pi}`} part={p} listening={isL} base={base} answers={ans}
+          return <PartView key={`${step}-${pi}`} part={p} listening={isL} base={base} answers={ans} salt={String(attemptId)}
             onChange={(k, a) => setAns((prev) => prev.map((x, j) => (j === k ? a : x)))} />;
         })}
         {err && <div className="error">{err}</div>}
@@ -224,7 +224,8 @@ export default function MockRunner({ mock, aiOn }: { mock: MockTest; aiOn: boole
   );
 }
 
-function PartView({ part, listening, base, answers, onChange }: {
+function PartView({ part, listening, base, answers, onChange, salt }: {
+  salt: string;
   part: MockPart; listening: boolean; base: number; answers: Answer[]; onChange: (k: number, a: Answer) => void;
 }) {
   const [plays, setPlays] = useState(0);
@@ -244,7 +245,7 @@ function PartView({ part, listening, base, answers, onChange }: {
       {part.questions.map((q, j) => (
         <div key={j} className="mock-q" style={{ marginTop: 18 }}>
           <p className="tiny muted" style={{ marginBottom: 4 }}>Câu {base + j + 1}</p>
-          <ExerciseView ex={q} value={answers[base + j] ?? null} onChange={(a) => onChange(base + j, a)} autoFocus={false} />
+          <ExerciseView ex={q} value={answers[base + j] ?? null} onChange={(a) => onChange(base + j, a)} autoFocus={false} salt={salt} />
         </div>
       ))}
     </div>

@@ -21,3 +21,6 @@ export const STAGES: Stage[] = [
 ];
 
 export const stageById = (id: number) => STAGES.find((s) => s.id === id)!;
+
+/** Câu nói về band của chặng. Chặng 0 là phần nền, chưa quy ra band nên không ghi "hướng tới band dưới 2.5". */
+export const bandGoal = (s: Stage) => (s.id === 0 ? "phần nền, chưa tính band" : `hướng tới band ${s.band}`);

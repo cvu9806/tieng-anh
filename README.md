@@ -13,7 +13,7 @@ npm install
 npm run build
 npm start            # mở http://localhost:3100 (đổi cổng: npm start -- -p 4000)
 # hoặc khi phát triển: npm run dev
-npm test             # 33 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
+npm test             # 43 bài test logic: chấm bài, xếp chặng, ôn tập, chuỗi ngày, Nói, Viết, ước tính lộ trình, sổ lỗi, đóng băng chuỗi, kế hoạch ngày, huy hiệu
 ```
 
 Biến môi trường (xem `.env.example`):
@@ -52,7 +52,9 @@ Thêm bài học: thêm phần tử vào `content/lessons-*.ts` theo kiểu `Les
 
 ## Quy tắc chính
 
-- **Xếp chặng**: tự khai mức → câu hỏi thích ứng (đúng lên một mức, sai xuống một mức), tối đa 14 câu. Chặng = mức cao nhất có ít nhất 2 câu đúng ở mức đó trở lên, không cao hơn (mức nghe đúng cao nhất + 1).
+- **Xếp chặng**: tự khai mức → câu hỏi thích ứng (đúng lên một mức, sai xuống một mức), tối đa 14 câu. Cứ 3 câu có 1 câu tự điền và 1 câu nghe. Chặng tính bằng xác suất từ mọi câu đúng và sai, có trừ phần đoán mò (`stagePosterior` trong `lib/placement.ts`), và không cao hơn (mức nghe đúng cao nhất + 1).
+- **Thứ tự lựa chọn**: câu trắc nghiệm được xáo khi hiển thị, đổi theo từng lượt làm (`lib/options.ts`). Đáp án gửi lên và lưu lại vẫn là chỉ số gốc trong `content/`, nên khi soạn câu không cần lo vị trí đáp án đúng. True/False/Not Given, chữ cái đoạn văn và tiêu đề đánh số giữ nguyên thứ tự.
+- **Band**: chỉ hiện band ước tính khi có đề thi thử đủ 4 kỹ năng (khoảng ± 0,5). Chặng đang học chỉ là vị trí trên lộ trình
 - **Mở khóa**: chặng hiện tại mở bài lần lượt; chặng trước mở hết để ôn; chặng sau khóa. Qua bài khi đúng từ 60%.
 - **Lên chặng**: kiểm tra cuối chặng đạt từ 70%. Có thể thi vượt trước khi học hết bài.
 - **Sổ lỗi**: mọi câu sai (bài học và kiểm tra) vào sổ, quay lại ngày mai rồi 3 ngày sau; đúng 2 lần cách quãng mới gạch. Làm sai thì về lại từ đầu.

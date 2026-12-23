@@ -2,7 +2,7 @@ import Link from "next/link";
 import Shell from "@/components/Shell";
 import { requireUser } from "@/lib/auth";
 import { one } from "@/lib/db";
-import { stageById, STAGES } from "@/content/stages";
+import { bandGoal, stageById, STAGES } from "@/content/stages";
 import { lessonsOfStage } from "@/content/lessons";
 
 export default async function PlacementResult() {
@@ -21,14 +21,15 @@ export default async function PlacementResult() {
       <div className="card blue" style={{ marginTop: 10 }}>
         <p className="muted small" style={{ marginBottom: 4 }}>Bạn bắt đầu ở</p>
         <h1>{s.name}</h1>
-        <p style={{ marginBottom: 0 }}>Trình độ {s.level} · tương đương band {s.band}</p>
+        <p style={{ marginBottom: 0 }}>Trình độ {s.level} · {bandGoal(s)}</p>
       </div>
       {!d.skipped && d.total != null && (
         <div className="card">
           <p style={{ marginBottom: 6 }}>Bạn trả lời đúng <b>{d.correct}/{d.total}</b> câu.</p>
           {d.rawStage > d.stage && (
-            <p className="small muted" style={{ marginBottom: 0 }}>Phần đọc và ngữ pháp của bạn tới chặng {d.rawStage}, nhưng phần nghe còn yếu hơn, nên mình xếp bạn ở chặng {d.stage} để nghe theo kịp.</p>
+            <p className="small muted" style={{ marginBottom: 6 }}>Phần đọc, từ vựng và ngữ pháp của bạn tới chặng {d.rawStage}, nhưng phần nghe còn yếu hơn, nên mình xếp bạn ở chặng {d.stage} để nghe theo kịp.</p>
           )}
+          <p className="tiny muted" style={{ marginBottom: 0 }}>Bài này đo từ vựng, ngữ pháp, đọc và nghe, chưa đo Nói và Viết.{s.id < 7 && " Thấy chặng này quá dễ thì vào Lộ trình, chọn Thi vượt chặng."}</p>
         </div>
       )}
       <div className="card">
@@ -40,7 +41,7 @@ export default async function PlacementResult() {
         <p className="small" style={{ marginBottom: 0 }}>
           Với {u.minutes_per_day ?? 15} phút mỗi ngày, 6 ngày mỗi tuần, bạn xong chặng này trong khoảng <b>{stageWeeks} tuần</b>.
           Cả chặng đường tới 8.5+ còn khoảng {remainingHours} giờ học; theo nhịp chuẩn 8 giờ mỗi tuần là khoảng <b>{fullWeeksStd} tuần</b>.
-          Đây là ước tính thô theo số giờ của từng chặng.
+          Đây là ước tính thô, gồm cả thời gian nghe, đọc, nói thêm ngoài app.
         </p>
       </div>
       {!hasContent && (

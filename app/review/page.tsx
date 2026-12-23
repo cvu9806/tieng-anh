@@ -28,7 +28,7 @@ export default async function Review({ searchParams }: { searchParams: Promise<{
       {m && ex && (
         <div style={{ marginTop: 20 }}>
           <h2>Thêm một lỗi cũ</h2>
-          <MistakeRetry id={m.id} ex={ex} />
+          <MistakeRetry id={m.id} ex={ex} salt={m.due} />
         </div>
       )}
     </Shell>

@@ -2,12 +2,14 @@
 import { useState, useTransition } from "react";
 import type { Exercise } from "@/content/types";
 import { correctText, isCorrect, type Answer } from "@/lib/grade";
+import { newSalt } from "@/lib/options";
 import ExerciseView, { KIND_LABEL } from "./ExerciseView";
 
 export type RunnerResult = { correct: number; total: number; score: number };
 
 /**
  * Chạy lần lượt các câu: chọn → Kiểm tra (phản hồi ngay) → Tiếp.
+ * Chỉ dựng sau khi người học bấm bắt đầu (không dựng ở server), nên tạo hạt giống ngẫu nhiên ngay tại đây được.
  * Hết câu thì gửi toàn bộ đáp án cho server chấm lại và ghi nhận.
  */
 export default function ExerciseRunner<R extends RunnerResult>({
@@ -18,6 +20,7 @@ export default function ExerciseRunner<R extends RunnerResult>({
   renderDone: (r: R, answers: Answer[]) => React.ReactNode;
   feedbackMode?: "instant" | "exam";
 }) {
+  const [salt] = useState(newSalt);
   const [i, setI] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>(() => exercises.map(() => null));
   const [checked, setChecked] = useState(false);
@@ -49,7 +52,7 @@ export default function ExerciseRunner<R extends RunnerResult>({
         <span className="small muted">{i + 1}/{exercises.length}</span>
       </div>
       <span className="tag">{KIND_LABEL[ex.kind]}</span>
-      <ExerciseView key={i} ex={ex} value={value} onChange={setValue} reveal={feedbackMode === "instant" && checked} />
+      <ExerciseView key={i} ex={ex} salt={salt} value={value} onChange={setValue} reveal={feedbackMode === "instant" && checked} />
       {err && <div className="error" style={{ marginTop: 16 }}>{err}</div>}
 
       {feedbackMode === "instant" && checked ? (

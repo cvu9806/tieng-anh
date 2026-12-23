@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import type { Roleplay } from "@/content/roleplays";
 import { finishRoleplay } from "@/app/actions";
-import { speak, stableShuffle } from "./ExerciseView";
+import { speak } from "./ExerciseView";
+import { newSalt, seededShuffle } from "@/lib/options";
 import { stopSpeaking } from "@/lib/client/voice";
 
 type Line = { who: "them" | "me"; text: string };
@@ -11,6 +12,7 @@ const LABEL = { best: "Rất tự nhiên 👍", ok: "Hiểu được, nhưng ch�
 
 export default function RoleplayClient({ rp }: { rp: Roleplay }) {
   const [started, setStarted] = useState(false);
+  const [salt, setSalt] = useState(""); // đổi mỗi lượt để làm lại không nhớ theo vị trí
   const [step, setStep] = useState(0);
   const [lines, setLines] = useState<Line[]>([]);
   const [picked, setPicked] = useState<number | null>(null); // lựa chọn đang xem góp ý
@@ -19,11 +21,11 @@ export default function RoleplayClient({ rp }: { rp: Roleplay }) {
   const [, start] = useTransition();
   const end = useRef<HTMLDivElement>(null);
   const st = rp.steps[step];
-  const order = useMemo(() => (st ? stableShuffle(st.choices.map((_, i) => i), st.say) : []), [st]);
+  const order = useMemo(() => (st ? seededShuffle(st.choices.map((_, i) => i), salt + st.say) : []), [st, salt]);
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [lines, picked, result]);
   useEffect(() => () => stopSpeaking(), []);
 
-  const begin = () => { setStarted(true); setLines([{ who: "them", text: rp.steps[0].say }]); speak(rp.steps[0].say); };
+  const begin = () => { setSalt(newSalt()); setStarted(true); setLines([{ who: "them", text: rp.steps[0].say }]); speak(rp.steps[0].say); };
   const choose = (i: number) => {
     setPicked(i);
     if (first.length === step) setFirst([...first, i]);
